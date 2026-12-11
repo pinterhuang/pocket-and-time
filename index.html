@@ -94,6 +94,25 @@
             box-shadow: 0 3px 10px rgba(250, 176, 5, 0.35);
         }
 
+        /* 橫向握持建議提示條（僅在手機直向時顯示） */
+        .portrait-tip {
+            display: none;
+            background: rgba(255, 212, 59, 0.14);
+            border-bottom: 1px solid rgba(255, 212, 59, 0.35);
+            color: #ffe066;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 5px 10px;
+            letter-spacing: 0.4px;
+        }
+
+        @media (orientation: portrait) and (max-width: 768px) {
+            .portrait-tip {
+                display: block;
+            }
+        }
+
         /* 掌機主舞台容器 */
         .console-stage {
             flex: 1;
@@ -106,7 +125,7 @@
         iframe#gameFrame {
             width: 100%;
             height: calc(100vh - 58px);
-            min-height: 640px;
+            min-height: 460px;
             border: none;
             display: block;
         }
@@ -121,7 +140,7 @@
                 font-size: 0.76rem;
             }
             iframe#gameFrame {
-                height: calc(100vh - 96px);
+                height: calc(100vh - 118px);
             }
         }
     </style>
@@ -142,6 +161,8 @@
         </nav>
     </header>
 
+    <div class="portrait-tip">📱 建議將手機「橫向握持」遊玩，雙手拇指操作手感更佳！</div>
+
     <main class="console-stage">
         <iframe id="gameFrame" title="RETROTRON Pocket & Time 掌機遊戲視窗"></iframe>
     </main>
@@ -158,35 +179,34 @@
     <style>
         :root { --casing-gold: #d6c38d; --casing-gold-light: #e9dcb4; --casing-gold-dark: #a6915c; --casing-burgundy: #591c21; --casing-burgundy-dark: #3a1014; --lcd-bg: #9ca58b; --lcd-bg-dark: #889277; --btn-red: #c92a2a; --btn-red-light: #e03131; --btn-red-dark: #861818; }
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-        body { margin: 0; padding: 12px; min-height: 100vh; background: radial-gradient(circle at 50% 35%, #2b2927 0%, #141312 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f1efe9; overflow-x: hidden; }
-        .handheld-casing { position: relative; width: 100%; max-width: 880px; background: linear-gradient(145deg, var(--casing-burgundy) 0%, var(--casing-burgundy-dark) 100%); border-radius: 28px; padding: 16px; box-shadow: 0 28px 60px rgba(0,0,0,0.75), inset 0 2px 3px rgba(255,255,255,0.25); border: 3px solid #2b0b0e; }
-        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px), linear-gradient(180deg, var(--casing-gold-light) 0%, var(--casing-gold) 45%, var(--casing-gold-dark) 100%); border-radius: 18px; padding: 14px 18px 18px 18px; border: 2px solid #756236; display: grid; grid-template-columns: 145px 1fr 145px; gap: 14px; align-items: center; }
-        .screw { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5eedc, #8c7a4b); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
-        .screw.tl { top: 8px; left: 8px; } .screw.tr { top: 8px; right: 8px; } .screw.bl { bottom: 8px; left: 8px; } .screw.br { bottom: 8px; right: 8px; }
-        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 4px 0; gap: 10px; }
+        body { margin: 0; padding: clamp(4px, 1.5vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #2b2927 0%, #141312 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f1efe9; overflow-x: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 880px; background: linear-gradient(145deg, var(--casing-burgundy) 0%, var(--casing-burgundy-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.8vw, 16px); box-shadow: 0 28px 60px rgba(0,0,0,0.75), inset 0 2px 3px rgba(255,255,255,0.25); border: 2px solid #2b0b0e; }
+        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px), linear-gradient(180deg, var(--casing-gold-light) 0%, var(--casing-gold) 45%, var(--casing-gold-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.8vw, 16px); border: 2px solid #756236; display: grid; grid-template-columns: clamp(68px, 16.5vw, 145px) 1fr clamp(68px, 16.5vw, 145px); gap: clamp(6px, 1.6vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5eedc, #8c7a4b); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1.2vw, 10px); }
         .brand-logo { text-align: center; }
-        .nintendo-pill { display: inline-block; border: 2px solid var(--casing-burgundy); color: var(--casing-burgundy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.62rem; padding: 1px 7px; border-radius: 999px; margin-bottom: 4px; }
-        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.85rem; color: #241c11; line-height: 1.05; }
-        .gw-sub { font-size: 0.65rem; font-weight: 900; color: var(--casing-burgundy); margin-top: 2px; }
-        .dpad-vertical-box { background: rgba(89, 28, 33, 0.12); border: 1.5px solid rgba(89, 28, 33, 0.35); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .dpad-horizontal-box { background: rgba(89, 28, 33, 0.12); border: 1.5px solid rgba(89, 28, 33, 0.35); border-radius: 16px; padding: 10px 8px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-        .btn-label { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; font-weight: 900; color: #3a2b18; }
-        .red-rubber-btn { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 3px solid #2e1d12; box-shadow: 0 6px 0 #4a1212, 0 9px 12px rgba(0,0,0,0.45), inset 0 3px 4px rgba(255,255,255,0.45); cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; touch-action: manipulation; }
-        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(5px); box-shadow: 0 1px 0 #4a1212; }
-        .screen-bezel { background: linear-gradient(180deg, #3b1418 0%, #240b0d 100%); border-radius: 14px; padding: 10px 12px 12px 12px; border: 2px solid #5c4926; display: flex; flex-direction: column; }
-        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 6px 4px; color: #e9dcb4; font-size: 0.72rem; font-weight: 900; }
-        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #f3c64f; font-size: 0.82rem; }
-        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 8px; overflow: hidden; border: 3px solid #1a1d17; box-shadow: inset 0 4px 10px rgba(0,0,0,0.48); }
+        .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-burgundy); color: var(--casing-burgundy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 7px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.85rem); color: #241c11; line-height: 1.05; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.65rem); font-weight: 900; color: var(--casing-burgundy); margin-top: 1px; }
+        .dpad-vertical-box { background: rgba(89, 28, 33, 0.12); border: 1.5px solid rgba(89, 28, 33, 0.35); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px); display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4vw, 12px); width: 100%; }
+        .dpad-horizontal-box { background: rgba(89, 28, 33, 0.12); border: 1.5px solid rgba(89, 28, 33, 0.35); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
+        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.85vw, 0.6rem); font-weight: 900; color: #3a2b18; }
+        .red-rubber-btn { width: clamp(27px, 6.2vw, 54px); height: clamp(27px, 6.2vw, 54px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #2e1d12; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #4a1212, 0 5px 8px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.45); cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(0.62rem, 1.4vw, 1.1rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #4a1212; }
+        .screen-bezel { background: linear-gradient(180deg, #3b1418 0%, #240b0d 100%); border-radius: clamp(8px, 1.6vw, 14px); padding: clamp(5px, 1.2vw, 10px) clamp(6px, 1.4vw, 12px); border: 2px solid #5c4926; display: flex; flex-direction: column; min-width: 0; }
+        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 2px clamp(3px, 0.7vw, 6px) 2px; color: #e9dcb4; font-size: clamp(0.42rem, 0.95vw, 0.72rem); font-weight: 900; }
+        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #f3c64f; font-size: clamp(0.46rem, 1.1vw, 0.82rem); white-space: nowrap; }
+        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #1a1d17; box-shadow: inset 0 4px 10px rgba(0,0,0,0.48); }
         canvas#lcdCanvas { width: 100%; height: 100%; display: block; }
-        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px 8px; width: 100%; background: rgba(0,0,0,0.08); padding: 7px; border-radius: 10px; border: 1px solid rgba(82,65,28,0.35); }
-        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .metal-pill-btn { width: 44px; height: 17px; border-radius: 999px; background: linear-gradient(180deg, #f0f0f0 0%, #b8b8b8 55%, #8a8a8a 100%); border: 1.5px solid #332b1e; box-shadow: 0 2.5px 0 #4a4031; cursor: pointer; }
-        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(2px); background: linear-gradient(180deg, #ffd43b 0%, #fab005 100%); }
-        .acl-pin-btn { width: 18px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #777, #333); border: 1.5px solid #221c14; cursor: pointer; }
-        .sys-label { font-family: 'Orbitron', sans-serif; font-size: 0.52rem; font-weight: 900; color: #2c2112; }
-        .hint-bar { margin-top: 10px; font-size: 0.8rem; color: #e9dcb4; opacity: 0.85; text-align: center; }
-        @media (max-width: 780px) { .faceplate { grid-template-columns: 1fr; gap: 10px; } .left-panel, .right-panel { flex-direction: row; } .dpad-vertical-box { flex-direction: row; } .system-buttons-grid { width: auto; grid-template-columns: repeat(3, 1fr); } .dpad-horizontal-box { width: auto; } }
+        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.8vw, 7px) clamp(3px, 0.9vw, 8px); width: 100%; background: rgba(0,0,0,0.08); padding: clamp(4px, 0.8vw, 7px); border-radius: 8px; border: 1px solid rgba(82,65,28,0.35); }
+        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { width: clamp(24px, 5vw, 44px); height: clamp(10px, 2vw, 17px); border-radius: 999px; background: linear-gradient(180deg, #f0f0f0 0%, #b8b8b8 55%, #8a8a8a 100%); border: 1px solid #332b1e; box-shadow: 0 2px 0 #4a4031; cursor: pointer; padding: 0; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffd43b 0%, #fab005 100%); }
+        .acl-pin-btn { width: clamp(11px, 2.1vw, 18px); height: clamp(11px, 2vw, 17px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #777, #333); border: 1px solid #221c14; cursor: pointer; padding: 0; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #2c2112; }
+        .hint-bar { margin-top: 8px; font-size: clamp(0.68rem, 1.6vw, 0.8rem); color: #e9dcb4; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
 </head>
 <body>
@@ -380,34 +400,33 @@
     <style>
         :root { --casing-navy: #14284b; --casing-navy-dark: #0a1529; --casing-navy-light: #234175; --silver-light: #eef2f5; --silver-mid: #cfd6dc; --silver-dark: #9ba5ae; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e03131; --btn-red-dark: #7d1414; }
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-        body { margin: 0; padding: 12px; min-height: 100vh; background: radial-gradient(circle at 50% 35%, #242933 0%, #101318 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #eef2f5; overflow-x: hidden; }
-        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-navy-light) 0%, var(--casing-navy) 35%, var(--casing-navy-dark) 100%); border-radius: 28px; padding: 16px; box-shadow: 0 28px 60px rgba(0,0,0,0.78), inset 0 2px 3px rgba(255,255,255,0.28); border: 3px solid #070e1c; }
-        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 3px), linear-gradient(180deg, var(--silver-light) 0%, var(--silver-mid) 50%, var(--silver-dark) 100%); border-radius: 18px; padding: 14px 18px 18px 18px; border: 2px solid #5c6773; display: grid; grid-template-columns: 152px 1fr 152px; gap: 14px; align-items: center; }
-        .screw { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #7d8792); }
-        .screw.tl { top: 8px; left: 8px; } .screw.tr { top: 8px; right: 8px; } .screw.bl { bottom: 8px; left: 8px; } .screw.br { bottom: 8px; right: 8px; }
-        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 4px 0; gap: 10px; }
+        body { margin: 0; padding: clamp(4px, 1.5vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #242933 0%, #101318 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #eef2f5; overflow-x: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-navy-light) 0%, var(--casing-navy) 35%, var(--casing-navy-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.8vw, 16px); box-shadow: 0 28px 60px rgba(0,0,0,0.78), inset 0 2px 3px rgba(255,255,255,0.28); border: 2px solid #070e1c; }
+        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 3px), linear-gradient(180deg, var(--silver-light) 0%, var(--silver-mid) 50%, var(--silver-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.8vw, 16px); border: 2px solid #5c6773; display: grid; grid-template-columns: clamp(70px, 17vw, 152px) 1fr clamp(70px, 17vw, 152px); gap: clamp(6px, 1.6vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #7d8792); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1.2vw, 10px); }
         .brand-logo { text-align: center; }
-        .nintendo-pill { display: inline-block; border: 2px solid var(--casing-navy); color: var(--casing-navy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.62rem; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; }
-        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.84rem; color: #162238; line-height: 1.08; }
-        .gw-sub { font-size: 0.64rem; font-weight: 900; color: var(--casing-navy); margin-top: 2px; }
-        .control-pod { background: rgba(20,40,75,0.09); border: 1.5px solid rgba(20,40,75,0.28); border-radius: 16px; padding: 10px 8px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .btn-label { font-family: 'Orbitron', sans-serif; font-size: 0.58rem; font-weight: 900; color: #1c2b45; }
-        .red-rubber-btn { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 3px solid #261616; box-shadow: 0 6px 0 #471010; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.9rem; touch-action: manipulation; }
-        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(5px); box-shadow: 0 1px 0 #471010; }
-        .screen-bezel { background: linear-gradient(180deg, #1b3258 0%, #0f1d36 100%); border-radius: 14px; padding: 10px 12px 12px 12px; border: 2px solid #495a73; display: flex; flex-direction: column; }
-        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 6px 4px; color: #dce4ec; font-size: 0.72rem; font-weight: 900; }
-        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: 0.84rem; }
-        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 8px; overflow: hidden; border: 3px solid #181c16; }
+        .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-navy); color: var(--casing-navy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 8px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.84rem); color: #162238; line-height: 1.08; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.64rem); font-weight: 900; color: var(--casing-navy); margin-top: 1px; }
+        .control-pod { background: rgba(20,40,75,0.09); border: 1.5px solid rgba(20,40,75,0.28); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
+        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.8vw, 0.58rem); font-weight: 900; color: #1c2b45; }
+        .red-rubber-btn { width: clamp(27px, 6.2vw, 54px); height: clamp(27px, 6.2vw, 54px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #261616; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #471010; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.44rem, 1.05vw, 0.9rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #471010; }
+        .screen-bezel { background: linear-gradient(180deg, #1b3258 0%, #0f1d36 100%); border-radius: clamp(8px, 1.6vw, 14px); padding: clamp(5px, 1.2vw, 10px) clamp(6px, 1.4vw, 12px); border: 2px solid #495a73; display: flex; flex-direction: column; min-width: 0; }
+        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 2px clamp(3px, 0.7vw, 6px) 2px; color: #dce4ec; font-size: clamp(0.42rem, 0.95vw, 0.72rem); font-weight: 900; }
+        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: clamp(0.46rem, 1.1vw, 0.84rem); white-space: nowrap; }
+        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
         canvas#lcdCanvas { width: 100%; height: 100%; display: block; }
-        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px 8px; width: 100%; background: rgba(20,40,75,0.08); padding: 7px; border-radius: 10px; border: 1px solid rgba(20,40,75,0.25); }
-        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .metal-pill-btn { width: 44px; height: 17px; border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #c8d0d8 55%, #8d97a1 100%); border: 1.5px solid #243042; box-shadow: 0 2.5px 0 #3a4659; cursor: pointer; }
-        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(2px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
-        .acl-pin-btn { width: 18px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #7d8792, #2b323b); border: 1.5px solid #18202c; cursor: pointer; }
-        .sys-label { font-family: 'Orbitron', sans-serif; font-size: 0.52rem; font-weight: 900; color: #1c2b45; }
-        .hint-bar { margin-top: 10px; font-size: 0.8rem; color: #dce4ec; opacity: 0.85; text-align: center; }
-        @media (max-width: 780px) { .faceplate { grid-template-columns: 1fr; gap: 10px; } .left-panel, .right-panel { flex-direction: row; } .control-pod { width: auto; } .system-buttons-grid { width: auto; grid-template-columns: repeat(3, 1fr); } }
+        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.8vw, 7px) clamp(3px, 0.9vw, 8px); width: 100%; background: rgba(20,40,75,0.08); padding: clamp(4px, 0.8vw, 7px); border-radius: 8px; border: 1px solid rgba(20,40,75,0.25); }
+        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { width: clamp(24px, 5vw, 44px); height: clamp(10px, 2vw, 17px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #c8d0d8 55%, #8d97a1 100%); border: 1px solid #243042; box-shadow: 0 2px 0 #3a4659; cursor: pointer; padding: 0; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { width: clamp(11px, 2.1vw, 18px); height: clamp(11px, 2vw, 17px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #7d8792, #2b323b); border: 1px solid #18202c; cursor: pointer; padding: 0; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #1c2b45; }
+        .hint-bar { margin-top: 8px; font-size: clamp(0.68rem, 1.6vw, 0.8rem); color: #dce4ec; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
 </head>
 <body>
@@ -615,34 +634,33 @@
     <style>
         :root { --casing-red: #b51d24; --casing-red-light: #d92b33; --casing-red-dark: #750e13; --champagne-light: #f3e6c3; --champagne-mid: #dec996; --champagne-dark: #b59d65; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-        body { margin: 0; padding: 12px; min-height: 100vh; background: radial-gradient(circle at 50% 35%, #2b2422 0%, #120f0e 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f3e6c3; overflow-x: hidden; }
-        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-red-light) 0%, var(--casing-red) 35%, var(--casing-red-dark) 100%); border-radius: 28px; padding: 16px; box-shadow: 0 28px 60px rgba(0,0,0,0.8); border: 3px solid #3d0609; }
-        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--champagne-light) 0%, var(--champagne-mid) 50%, var(--champagne-dark) 100%); border-radius: 18px; padding: 14px 18px 20px 18px; border: 2px solid #7a6434; display: grid; grid-template-columns: 148px 1fr 148px; gap: 14px; align-items: center; }
-        .screw { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffdf5, #8c7744); }
-        .screw.tl { top: 8px; left: 8px; } .screw.tr { top: 8px; right: 8px; } .screw.bl { bottom: 8px; left: 8px; } .screw.br { bottom: 8px; right: 8px; }
-        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 4px 0; gap: 8px; }
+        body { margin: 0; padding: clamp(4px, 1.5vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #2b2422 0%, #120f0e 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f3e6c3; overflow-x: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-red-light) 0%, var(--casing-red) 35%, var(--casing-red-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.8vw, 16px); box-shadow: 0 28px 60px rgba(0,0,0,0.8); border: 2px solid #3d0609; }
+        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--champagne-light) 0%, var(--champagne-mid) 50%, var(--champagne-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.8vw, 18px); border: 2px solid #7a6434; display: grid; grid-template-columns: clamp(68px, 16.5vw, 148px) 1fr clamp(68px, 16.5vw, 148px); gap: clamp(6px, 1.6vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffdf5, #8c7744); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1vw, 8px); }
         .brand-logo { text-align: center; }
-        .nintendo-pill { display: inline-block; border: 2px solid var(--casing-red-dark); color: var(--casing-red-dark); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.62rem; padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; }
-        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.84rem; color: #2b1d0e; line-height: 1.08; }
-        .gw-sub { font-size: 0.64rem; font-weight: 900; color: var(--casing-red-dark); margin-top: 2px; }
-        .control-pod { background: rgba(117,14,19,0.09); border: 1.5px solid rgba(117,14,19,0.28); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; width: 100%; }
-        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .btn-label { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; font-weight: 900; color: #362310; }
-        .red-rubber-btn { width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 3.5px solid #2b1414; box-shadow: 0 7px 0 #4a0d0d; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.25rem; touch-action: manipulation; }
-        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(6px); box-shadow: 0 1px 0 #4a0d0d; }
-        .screen-bezel { background: linear-gradient(180deg, #5e1116 0%, #38080b 100%); border-radius: 14px; padding: 10px 12px 12px 12px; border: 2px solid #7d6738; display: flex; flex-direction: column; }
-        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 6px 4px; color: #f3e6c3; font-size: 0.72rem; font-weight: 900; }
-        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: 0.84rem; }
-        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 8px; overflow: hidden; border: 3px solid #181c16; }
+        .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-red-dark); color: var(--casing-red-dark); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 8px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.84rem); color: #2b1d0e; line-height: 1.08; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.64rem); font-weight: 900; color: var(--casing-red-dark); margin-top: 1px; }
+        .control-pod { background: rgba(117,14,19,0.09); border: 1.5px solid rgba(117,14,19,0.28); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(6px, 1.3vw, 10px); display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.85vw, 0.62rem); font-weight: 900; color: #362310; }
+        .red-rubber-btn { width: clamp(34px, 7.6vw, 66px); height: clamp(34px, 7.6vw, 66px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2.5px solid #2b1414; box-shadow: 0 clamp(3px, 0.8vw, 7px) 0 #4a0d0d; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.75rem, 1.6vw, 1.25rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #4a0d0d; }
+        .screen-bezel { background: linear-gradient(180deg, #5e1116 0%, #38080b 100%); border-radius: clamp(8px, 1.6vw, 14px); padding: clamp(5px, 1.2vw, 10px) clamp(6px, 1.4vw, 12px); border: 2px solid #7d6738; display: flex; flex-direction: column; min-width: 0; }
+        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 2px clamp(3px, 0.7vw, 6px) 2px; color: #f3e6c3; font-size: clamp(0.42rem, 0.95vw, 0.72rem); font-weight: 900; }
+        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: clamp(0.46rem, 1.1vw, 0.84rem); white-space: nowrap; }
+        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
         canvas#lcdCanvas { width: 100%; height: 100%; display: block; }
-        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 8px; width: 100%; background: rgba(117,14,19,0.08); padding: 6px; border-radius: 10px; border: 1px solid rgba(117,14,19,0.25); }
-        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .metal-pill-btn { width: 44px; height: 16px; border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1.5px solid #362818; box-shadow: 0 2.5px 0 #57452a; cursor: pointer; }
-        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(2px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
-        .acl-pin-btn { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #8c7744, #332914); border: 1.5px solid #241c0d; cursor: pointer; }
-        .sys-label { font-family: 'Orbitron', sans-serif; font-size: 0.52rem; font-weight: 900; color: #362310; }
-        .hint-bar { margin-top: 10px; font-size: 0.8rem; color: #f3e6c3; opacity: 0.85; text-align: center; }
-        @media (max-width: 780px) { .faceplate { grid-template-columns: 1fr; gap: 10px; } .left-panel, .right-panel { flex-direction: row; } .control-pod { width: auto; } .system-buttons-grid { width: auto; grid-template-columns: repeat(3, 1fr); } }
+        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.7vw, 6px) clamp(3px, 0.9vw, 8px); width: 100%; background: rgba(117,14,19,0.08); padding: clamp(3px, 0.7vw, 6px); border-radius: 8px; border: 1px solid rgba(117,14,19,0.25); }
+        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { width: clamp(24px, 5vw, 44px); height: clamp(10px, 1.9vw, 16px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1px solid #362818; box-shadow: 0 2px 0 #57452a; cursor: pointer; padding: 0; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { width: clamp(11px, 2vw, 17px); height: clamp(11px, 2vw, 17px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #8c7744, #332914); border: 1px solid #241c0d; cursor: pointer; padding: 0; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #362310; }
+        .hint-bar { margin-top: 8px; font-size: clamp(0.68rem, 1.6vw, 0.8rem); color: #f3e6c3; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
 </head>
 <body>
@@ -851,44 +869,43 @@
     <style>
         :root { --shell-blue: #102a4c; --shell-blue-light: #1f487e; --shell-blue-dark: #081629; --gold-light: #f4e7c5; --gold-mid: #dec996; --gold-dark: #b39b62; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-        body { margin: 0; padding: 10px; min-height: 100vh; background: radial-gradient(circle at 50% 35%, #192638 0%, #0b1017 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4e7c5; overflow-x: hidden; }
+        body { margin: 0; padding: clamp(4px, 1.2vw, 10px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #192638 0%, #0b1017 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4e7c5; overflow-x: hidden; }
         .clamshell-unit { width: 100%; max-width: 780px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 25px 45px rgba(0,0,0,0.8)); }
-        .shell-half { position: relative; width: 100%; background: linear-gradient(145deg, var(--shell-blue-light) 0%, var(--shell-blue) 40%, var(--shell-blue-dark) 100%); padding: 12px; border: 3px solid #050d1a; }
-        .shell-top { border-radius: 24px 24px 12px 12px; } .shell-bottom { border-radius: 12px 12px 24px 24px; }
-        .clamshell-hinge { width: 96%; height: 16px; background: linear-gradient(180deg, #091526 0%, #1d3f6e 45%, #0a182b 100%); border-left: 3px solid #050d1a; border-right: 3px solid #050d1a; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
-        .hinge-knuckle { width: 54px; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #e9d8a6, #9c8650); border: 1.5px solid #3a2e14; }
-        .hinge-ribbon { font-family: 'Orbitron', sans-serif; font-size: 0.52rem; font-weight: 900; color: rgba(244,231,197,0.65); letter-spacing: 2px; }
-        .gold-faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%); border-radius: 14px; padding: 9px 14px; border: 2px solid #756031; }
-        .top-plate-grid { display: grid; grid-template-columns: 128px 1fr 128px; gap: 12px; align-items: center; }
-        .bottom-plate-grid { display: grid; grid-template-columns: 138px 1fr 138px; gap: 12px; align-items: center; }
+        .shell-half { position: relative; width: 100%; background: linear-gradient(145deg, var(--shell-blue-light) 0%, var(--shell-blue) 40%, var(--shell-blue-dark) 100%); padding: clamp(6px, 1.5vw, 12px); border: 2px solid #050d1a; }
+        .shell-top { border-radius: clamp(14px, 3vw, 24px) clamp(14px, 3vw, 24px) 10px 10px; } .shell-bottom { border-radius: 10px 10px clamp(14px, 3vw, 24px) clamp(14px, 3vw, 24px); }
+        .clamshell-hinge { width: 96%; height: clamp(10px, 2vw, 16px); background: linear-gradient(180deg, #091526 0%, #1d3f6e 45%, #0a182b 100%); border-left: 2px solid #050d1a; border-right: 2px solid #050d1a; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(12px, 3vw, 24px); }
+        .hinge-knuckle { width: clamp(32px, 7vw, 54px); height: clamp(8px, 1.5vw, 12px); border-radius: 4px; background: linear-gradient(180deg, #e9d8a6, #9c8650); border: 1px solid #3a2e14; }
+        .hinge-ribbon { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.75vw, 0.52rem); font-weight: 900; color: rgba(244,231,197,0.65); letter-spacing: 1px; white-space: nowrap; }
+        .gold-faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%); border-radius: clamp(8px, 1.8vw, 14px); padding: clamp(5px, 1.2vw, 9px) clamp(6px, 1.8vw, 14px); border: 2px solid #756031; }
+        .top-plate-grid { display: grid; grid-template-columns: clamp(64px, 16vw, 128px) 1fr clamp(64px, 16vw, 128px); gap: clamp(5px, 1.5vw, 12px); align-items: center; }
+        .bottom-plate-grid { display: grid; grid-template-columns: clamp(68px, 17vw, 138px) 1fr clamp(68px, 17vw, 138px); gap: clamp(5px, 1.5vw, 12px); align-items: center; }
         .brand-box { text-align: center; }
-        .brand-pill { display: inline-block; border: 2px solid var(--shell-blue); color: var(--shell-blue); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.58rem; padding: 1px 7px; border-radius: 999px; margin-bottom: 4px; }
-        .pt-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.82rem; color: #16263d; line-height: 1.08; }
-        .pt-sub { font-size: 0.6rem; font-weight: 900; color: var(--shell-blue); margin-top: 3px; }
-        .lcd-bezel { background: linear-gradient(180deg, #102a4c 0%, #09182c 100%); border-radius: 12px; padding: 6px 10px 8px 10px; border: 2px solid #756031; }
-        .lcd-strip { display: flex; justify-content: space-between; align-items: center; font-size: 0.64rem; font-weight: 900; color: #f4e7c5; padding: 0 3px 3px 3px; }
-        .lcd-strip-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: 0.74rem; }
-        .lcd-glass { position: relative; width: 100%; aspect-ratio: 16 / 7.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 7px; overflow: hidden; border: 3px solid #181c16; }
+        .brand-pill { display: inline-block; border: 1.5px solid var(--shell-blue); color: var(--shell-blue); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.34rem, 0.8vw, 0.58rem); padding: 1px clamp(4px, 0.9vw, 7px); border-radius: 999px; margin-bottom: 2px; }
+        .pt-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.44rem, 1.1vw, 0.82rem); color: #16263d; line-height: 1.08; }
+        .pt-sub { font-size: clamp(0.36rem, 0.85vw, 0.6rem); font-weight: 900; color: var(--shell-blue); margin-top: 2px; }
+        .lcd-bezel { background: linear-gradient(180deg, #102a4c 0%, #09182c 100%); border-radius: clamp(7px, 1.5vw, 12px); padding: clamp(4px, 0.9vw, 6px) clamp(5px, 1.2vw, 10px); border: 2px solid #756031; min-width: 0; }
+        .lcd-strip { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.38rem, 0.85vw, 0.64rem); font-weight: 900; color: #f4e7c5; padding: 0 2px 2px 2px; }
+        .lcd-strip-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: clamp(0.42rem, 1vw, 0.74rem); white-space: nowrap; }
+        .lcd-glass { position: relative; width: 100%; aspect-ratio: 16 / 7.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
         canvas.lcd-canvas { width: 100%; height: 100%; display: block; }
-        .sys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 6px; background: rgba(16,42,76,0.08); padding: 6px; border-radius: 10px; border: 1px solid rgba(16,42,76,0.25); }
-        .sys-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .metal-pill-btn { width: 42px; height: 15px; border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1.5px solid #2b2416; box-shadow: 0 2px 0 #4d4026; cursor: pointer; }
-        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(2px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
-        .acl-pin-btn { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #8c7744, #332914); border: 1.5px solid #241c0d; cursor: pointer; }
-        .sys-label { font-family: 'Orbitron', sans-serif; font-size: 0.48rem; font-weight: 900; color: #1c2b45; }
-        .dpad-pod { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .cross-pad { width: 96px; height: 96px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-        .dpad-arm { background: linear-gradient(180deg, #3c4047 0%, #1f2226 100%); border: 2px solid #0d0f12; color: #dce2eb; font-size: 0.75rem; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
-        .dpad-arm:active, .dpad-arm.pressed { transform: translateY(2px); background: #141619; }
-        .dpad-up { grid-column: 2; grid-row: 1; border-radius: 6px 6px 0 0; } .dpad-left { grid-column: 1; grid-row: 2; border-radius: 6px 0 0 6px; }
+        .sys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2px, 0.6vw, 5px) clamp(3px, 0.8vw, 6px); background: rgba(16,42,76,0.08); padding: clamp(3px, 0.8vw, 6px); border-radius: 8px; border: 1px solid rgba(16,42,76,0.25); }
+        .sys-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { width: clamp(22px, 5vw, 42px); height: clamp(9px, 1.8vw, 15px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1px solid #2b2416; box-shadow: 0 2px 0 #4d4026; cursor: pointer; padding: 0; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { width: clamp(10px, 2vw, 16px); height: clamp(10px, 2vw, 16px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #8c7744, #332914); border: 1px solid #241c0d; cursor: pointer; padding: 0; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.3rem, 0.68vw, 0.48rem); font-weight: 900; color: #1c2b45; }
+        .dpad-pod { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .cross-pad { width: clamp(54px, 12.2vw, 96px); height: clamp(54px, 12.2vw, 96px); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+        .dpad-arm { background: linear-gradient(180deg, #3c4047 0%, #1f2226 100%); border: 1.5px solid #0d0f12; color: #dce2eb; font-size: clamp(0.52rem, 1.1vw, 0.75rem); font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 0; }
+        .dpad-arm:active, .dpad-arm.pressed { transform: translateY(1.5px); background: #141619; }
+        .dpad-up { grid-column: 2; grid-row: 1; border-radius: 5px 5px 0 0; } .dpad-left { grid-column: 1; grid-row: 2; border-radius: 5px 0 0 5px; }
         .dpad-center { grid-column: 2; grid-row: 2; background: #25282e; }
-        .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 6px 6px 0; } .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 6px 6px; }
-        .action-pod { display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgba(16,42,76,0.08); border: 1.5px solid rgba(16,42,76,0.25); border-radius: 16px; padding: 10px 14px; }
-        .red-rubber-btn { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 3.5px solid #2b1414; box-shadow: 0 6px 0 #4a0d0d; cursor: pointer; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.76rem; touch-action: manipulation; }
-        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(5px); box-shadow: 0 1px 0 #4a0d0d; }
-        .ctrl-caption { font-family: 'Orbitron', sans-serif; font-size: 0.56rem; font-weight: 900; color: #1c2b45; }
-        .hint-bar { margin-top: 8px; font-size: 0.78rem; color: #f4e7c5; opacity: 0.85; text-align: center; }
-        @media (max-width: 720px) { .top-plate-grid, .bottom-plate-grid { grid-template-columns: 1fr; } .sys-grid { grid-template-columns: repeat(5, 1fr); } .bottom-plate-grid { display: flex; flex-wrap: wrap; justify-content: space-around; } .bottom-plate-grid .lcd-bezel { order: -1; width: 100%; } }
+        .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 5px 5px 0; } .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 5px 5px; }
+        .action-pod { display: flex; flex-direction: column; align-items: center; gap: 3px; background: rgba(16,42,76,0.08); border: 1.5px solid rgba(16,42,76,0.25); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(6px, 1.3vw, 10px) clamp(6px, 1.6vw, 14px); }
+        .red-rubber-btn { width: clamp(34px, 7.8vw, 62px); height: clamp(34px, 7.8vw, 62px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2.5px solid #2b1414; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #4a0d0d; cursor: pointer; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1vw, 0.76rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #4a0d0d; }
+        .ctrl-caption { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.78vw, 0.56rem); font-weight: 900; color: #1c2b45; }
+        .hint-bar { margin-top: 6px; font-size: clamp(0.66rem, 1.5vw, 0.78rem); color: #f4e7c5; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
 </head>
 <body>
