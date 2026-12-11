@@ -112,6 +112,7 @@
         .console-stage {
             flex: 1;
             width: 100%;
+            min-height: calc(100vh - 82px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -122,17 +123,16 @@
         iframe#gameFrame {
             width: 100%;
             height: calc(100vh - 82px);
-            min-height: 440px;
             border: none;
             display: block;
             background: #121318;
             transition: transform 0.25s ease;
         }
 
-        /* 強制橫向旋轉 90 度模式（方便直向鎖定手機雙手橫握） */
+        /* 強制橫向旋轉 90 度模式（透過 JS 動態量測實際可視區域尺寸，確保上下左右完整顯示不被裁切） */
         body.rotated-landscape {
             overflow: hidden;
-            height: 100vh;
+            height: 100dvh;
         }
 
         body.rotated-landscape .portrait-tip {
@@ -140,19 +140,19 @@
         }
 
         body.rotated-landscape .console-stage {
-            position: fixed;
-            top: 52px;
-            left: 0;
+            flex: 1;
             width: 100vw;
-            height: calc(100vh - 52px);
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
         }
 
         body.rotated-landscape iframe#gameFrame {
             position: absolute;
-            width: calc(100vh - 52px);
-            height: 100vw;
+            top: 50%;
+            left: 50%;
             min-height: 0;
-            transform: rotate(90deg);
+            transform: translate(-50%, -50%) rotate(90deg);
             transform-origin: center center;
         }
 
@@ -189,8 +189,11 @@
                 padding: 4px 8px;
                 font-size: 0.72rem;
             }
+            .console-stage {
+                min-height: calc(100vh - 106px);
+            }
             iframe#gameFrame {
-                height: calc(100vh - 112px);
+                height: calc(100vh - 106px);
             }
         }
     </style>
@@ -948,8 +951,30 @@
 
     <script>
         const gameFrame = document.getElementById('gameFrame');
+        const consoleStage = document.querySelector('.console-stage');
         const cartButtons = document.querySelectorAll('.cart-btn');
         const rotateToggleBtn = document.getElementById('rotateToggleBtn');
+
+        // 精準同步 iframe 尺寸，確保旋轉 90 度後寬高完全貼合剩餘可視區域、左右絕不裁切
+        function syncStageDimensions() {
+            const isRotated = document.body.classList.contains('rotated-landscape');
+            if (isRotated && consoleStage) {
+                const rect = consoleStage.getBoundingClientRect();
+                const availW = Math.max(260, Math.floor(rect.width));
+                const availH = Math.max(320, Math.floor(rect.height));
+                // 旋轉 90 度後，iframe 的原始寬度對應螢幕垂直高度(availH)，原始高度對應螢幕水平寬度(availW)
+                gameFrame.style.width = `${availH}px`;
+                gameFrame.style.height = `${availW}px`;
+                gameFrame.style.transform = 'translate(-50%, -50%) rotate(90deg)';
+            } else {
+                gameFrame.style.width = '';
+                gameFrame.style.height = '';
+                gameFrame.style.transform = '';
+            }
+            try {
+                gameFrame.contentWindow.dispatchEvent(new Event('resize'));
+            } catch (e) {}
+        }
 
         function loadCartridge(gameKey) {
             const tpl = document.getElementById(`tpl-${gameKey}`);
@@ -962,6 +987,7 @@
             // 透過 srcdoc 載入獨立掌機環境，確保各遊戲音效與狀態完全隔離不衝突
             gameFrame.srcdoc = tpl.innerHTML.trim();
             gameFrame.onload = () => {
+                syncStageDimensions();
                 try {
                     gameFrame.contentWindow.focus();
                 } catch (e) {}
@@ -977,10 +1003,13 @@
             const isRotated = document.body.classList.toggle('rotated-landscape');
             rotateToggleBtn.classList.toggle('active', isRotated);
             rotateToggleBtn.textContent = isRotated ? '📱 恢復直向' : '🔄 橫向旋轉';
-            try {
-                gameFrame.contentWindow.dispatchEvent(new Event('resize'));
-            } catch (e) {}
+            requestAnimationFrame(syncStageDimensions);
         });
+
+        window.addEventListener('resize', syncStageDimensions);
+        if (window.ResizeObserver && consoleStage) {
+            new ResizeObserver(syncStageDimensions).observe(consoleStage);
+        }
 
         // 預設載入第一款《貓抓老鼠》
         loadCartridge('cat');
