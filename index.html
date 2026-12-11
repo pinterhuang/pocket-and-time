@@ -422,8 +422,8 @@
                 this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.046)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.11); });
                 for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.165, Math.min(W,H)*0.026, 0, Math.PI*2); c.fill(); });
                 this.drawSegment(ctx, true, c => { const cx=W*0.5,cy=H*0.56,cw=W*0.13,ch=H*0.16; c.beginPath(); c.moveTo(cx-cw*0.5,cy+ch*0.45); c.lineTo(cx+cw*0.5,cy+ch*0.45); c.lineTo(cx+cw*0.42,cy-ch*0.15); c.lineTo(cx-cw*0.25,cy-ch*0.48); c.closePath(); c.fill(); });
-                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
-                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.05)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '👑 NEW RECORD!', W*0.5, H*0.27); c.textAlign = 'left'; });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.048)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '* NEW RECORD *', W*0.5, H*0.27); c.textAlign = 'left'; });
                 for (let l = 0; l < 4; l++) {
                     const isR = (l===2||l===3), isB = (l===1||l===3), act = forceAll || (this.mode!==MODES.GAME_OVER && this.catLane===l), sw = forceAll || (this.catSwipeTimer>0 && this.catSwipeLane===l);
                     this.drawSegment(ctx, act, c => { c.save(); c.translate(isR?W*0.625:W*0.375, isB?H*0.725:H*0.355); const s = Math.min(W,H)*0.0031; c.scale((isR?1:-1)*s, s); c.beginPath(); c.roundRect(-12,-4,22,24,8); c.fill(); c.beginPath(); c.arc(2,-13,11,0,Math.PI*2); c.fill(); c.beginPath(); c.moveTo(-7,-18); c.lineTo(-5,-29); c.lineTo(1,-21); c.moveTo(3,-21); c.lineTo(9,-29); c.lineTo(11,-18); c.fill(); if(sw){c.lineWidth=4;c.beginPath();c.moveTo(8,0);c.lineTo(25,-6);c.stroke();} c.restore(); });
@@ -710,8 +710,8 @@
                 this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
                 this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
                 for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.148, Math.min(W,H)*0.024, 0, Math.PI*2); c.fill(); });
-                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
-                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText(banner || '👑 NEW RECORD!', W*0.67, H*0.31); });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText(banner || '* NEW RECORD *', W*0.66, H*0.31); });
                 this.drawSegment(ctx, true, c => { c.save(); c.translate(W*0.42, H*0.225); const s = Math.min(W,H)*0.0028; c.scale(s,s); c.beginPath(); c.arc(0,0,16,Math.PI,0); c.lineTo(14,10); c.lineTo(-14,10); c.fill(); c.fillRect(-9,-24,18,9); c.restore(); });
                 const yPos = [H*0.34, H*0.45, H*0.56, H*0.67];
                 for (let l = 0; l < 4; l++) {
@@ -969,8 +969,8 @@
                 this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
                 this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
                 for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.152, Math.min(W,H)*0.025, Math.PI, 0); c.fill(); });
-                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
-                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText(banner || '👑 NEW RECORD!', W*0.67, H*0.305); });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText(banner || '* NEW RECORD *', W*0.66, H*0.305); });
                 HIGH_WINDOW_PATH.forEach((n, idx) => { const m = this.jumpers.find(j => j.pathType==='HIGH' && j.step===idx); this.drawHumanSprite(ctx, W*n.nx, H*n.ny, W, H, n.pose, forceAll || Boolean(m && !m.isCat)); this.drawCatSprite(ctx, W*n.nx, H*n.ny, W, H, n.pose, forceAll || Boolean(m && m.isCat)); });
                 const ms = MID_WINDOW_PATH[0], mm = this.jumpers.find(j => j.pathType==='MID' && j.step===0);
                 this.drawHumanSprite(ctx, W*ms.nx, H*ms.ny, W, H, ms.pose, forceAll || Boolean(mm && !mm.isCat)); this.drawCatSprite(ctx, W*ms.nx, H*ms.ny, W, H, ms.pose, forceAll || Boolean(mm && mm.isCat));
@@ -1268,8 +1268,8 @@
                 this.drawSegment(ctx, true, c => { c.font = `900 ${Math.floor(H*0.07)}px "Orbitron", sans-serif`; c.fillText('O₂', W*0.84, H*0.44); });
                 for (let o = 0; o < 6; o++) this.drawSegment(ctx, forceAll || o < this.oxygen, c => { c.beginPath(); c.arc(W*0.895, H*0.86 - o*(H*0.088), Math.min(W,H)*0.032, 0, Math.PI*2); c.fill(); });
                 this.drawSegment(ctx, true, c => { c.beginPath(); c.moveTo(W*0.06,H*0.47); c.lineTo(W*0.23,H*0.47); c.lineTo(W*0.20,H*0.57); c.lineTo(W*0.08,H*0.57); c.fill(); });
-                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
-                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '👑 NEW RECORD!', W*0.52, H*0.36); c.textAlign = 'left'; });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '* NEW RECORD *', W*0.52, H*0.36); c.textAlign = 'left'; });
                 Object.entries(DIVER_SLOTS).forEach(([id, sl]) => { if (sl.screen==='TOP') this.drawDiverSprite(ctx, W*sl.nx, H*sl.ny, W, H, forceAll || (this.mode!==MODES.GAME_OVER && this.diverSlotId===id), false, this.diverFacing, this.bagPearls); });
             }
             renderBottomScreen() {
@@ -1557,8 +1557,8 @@
                 this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
                 this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
                 for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.148, Math.min(W,H)*0.024, 0, Math.PI*2); c.fill(); });
-                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
-                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '👑 NEW RECORD!', W*0.5, H*0.23); c.textAlign = 'left'; });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '* NEW RECORD *', W*0.5, H*0.23); c.textAlign = 'left'; });
                 // Left Orbital Recycler Pod
                 this.drawSegment(ctx, true, c => { c.save(); c.translate(W*0.10, H*0.64); const s = Math.min(W,H)*0.003; c.scale(s,s); c.beginPath(); c.roundRect(-16,-20,32,48,6); c.fill(); c.fillStyle='#97a086'; c.fillRect(-10,-12,20,16); c.restore(); });
                 this.drawSegment(ctx, forceAll || this.recycleFlashTimer > 0, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText('+RECYCLE!', W*0.04, H*0.46); });
