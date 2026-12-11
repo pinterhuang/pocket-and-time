@@ -132,7 +132,8 @@
         /* 強制橫向旋轉 90 度模式（透過 JS 動態量測實際可視區域尺寸，確保上下左右完整顯示不被裁切） */
         body.rotated-landscape {
             overflow: hidden;
-            height: 100dvh;
+            height: 100svh;
+            max-height: 100dvh;
         }
 
         body.rotated-landscape .portrait-tip {
@@ -244,7 +245,8 @@
         .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-burgundy); color: var(--casing-burgundy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 7px); border-radius: 999px; margin-bottom: 2px; }
         .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.85rem); color: #241c11; line-height: 1.05; }
         .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.65rem); font-weight: 900; color: var(--casing-burgundy); margin-top: 1px; }
-        .dpad-vertical-box, .dpad-horizontal-box { background: rgba(89,28,33,0.12); border: 1.5px solid rgba(89,28,33,0.35); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
+        .dpad-vertical-box { background: rgba(89,28,33,0.12); border: 1.5px solid rgba(89,28,33,0.35); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(6px, 1.2vw, 10px) clamp(4px, 1vw, 10px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.2vw, 12px); width: 100%; }
+        .dpad-horizontal-box { background: rgba(89,28,33,0.12); border: 1.5px solid rgba(89,28,33,0.35); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
         .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.85vw, 0.6rem); font-weight: 900; color: #3a2b18; }
         .red-rubber-btn { position: relative; width: clamp(32px, 7vw, 56px); height: clamp(32px, 7vw, 56px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #2e1d12; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #4a1212, 0 5px 8px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.45); cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(0.68rem, 1.5vw, 1.15rem); touch-action: manipulation; padding: 0; }
@@ -427,7 +429,48 @@
                     this.drawSegment(ctx, act, c => { c.save(); c.translate(isR?W*0.625:W*0.375, isB?H*0.725:H*0.355); const s = Math.min(W,H)*0.0031; c.scale((isR?1:-1)*s, s); c.beginPath(); c.roundRect(-12,-4,22,24,8); c.fill(); c.beginPath(); c.arc(2,-13,11,0,Math.PI*2); c.fill(); c.beginPath(); c.moveTo(-7,-18); c.lineTo(-5,-29); c.lineTo(1,-21); c.moveTo(3,-21); c.lineTo(9,-29); c.lineTo(11,-18); c.fill(); if(sw){c.lineWidth=4;c.beginPath();c.moveTo(8,0);c.lineTo(25,-6);c.stroke();} c.restore(); });
                     for (let st = 0; st < MAX_STEPS; st++) {
                         const fm = this.mice.find(m => m.lane===l && m.step===st), mAct = forceAll || Boolean(fm);
-                        this.drawSegment(ctx, mAct, c => { const p = st/(MAX_STEPS-1), x = isR ? W*0.89 - p*W*0.23 : W*0.11 + p*W*0.23; c.save(); c.translate(x, isB?H*0.765:H*0.395); const s = Math.min(W,H)*0.0026; c.scale((isR?-1:1)*s, s); c.beginPath(); c.ellipse(0,2,15,9,0,0,Math.PI*2); c.fill(); c.beginPath(); c.moveTo(10,-4); c.lineTo(23,3); c.lineTo(10,8); c.fill(); c.beginPath(); c.arc(7,-8,6.5,0,Math.PI*2); c.fill(); c.restore(); });
+                        this.drawSegment(ctx, mAct, c => {
+                            const p = st/(MAX_STEPS-1), x = isR ? W*0.89 - p*W*0.23 : W*0.11 + p*W*0.23;
+                            const stepBob = (st % 2 === 0) ? 1.8 : -1.8;
+                            c.save();
+                            c.translate(x, isB?H*0.765:H*0.395);
+                            const s = Math.min(W,H)*0.0026;
+                            c.scale((isR?-1:1)*s, s);
+                            c.lineCap = 'round';
+                            // 拱背鼠身與尖吻頭部一體輪廓
+                            c.beginPath();
+                            c.moveTo(-14, 9);
+                            c.quadraticCurveTo(-14, -5, -2, -5);
+                            c.quadraticCurveTo(8, -5, 22, 4);
+                            c.quadraticCurveTo(12, 9, -14, 9);
+                            c.closePath();
+                            c.fill();
+                            // 雙大圓耳 (經典米奇式雙耳剪影)
+                            c.beginPath();
+                            c.arc(4, -9, 5.8, 0, Math.PI*2);
+                            c.arc(9.5, -7.5, 4.8, 0, Math.PI*2);
+                            c.fill();
+                            // 挖空小眼睛與鼻尖
+                            c.fillStyle = '#97a086';
+                            c.beginPath();
+                            c.arc(13, 1.2, 1.6, 0, Math.PI*2);
+                            c.fill();
+                            // 捲曲細長鼠尾、小腳與鬍鬚
+                            c.strokeStyle = mAct ? '#191f16' : 'rgba(25,31,22,0.085)';
+                            c.lineWidth = 2.4;
+                            c.beginPath();
+                            c.moveTo(-13, 6);
+                            c.bezierCurveTo(-24, 6, -26, -7 + stepBob, -19, -9 + stepBob);
+                            c.moveTo(-7, 9); c.lineTo(-9 + stepBob, 13.5);
+                            c.moveTo(6, 9); c.lineTo(8 - stepBob, 13.5);
+                            c.stroke();
+                            c.lineWidth = 1.4;
+                            c.beginPath();
+                            c.moveTo(19, 3); c.lineTo(25, 1);
+                            c.moveTo(19, 5); c.lineTo(25, 6);
+                            c.stroke();
+                            c.restore();
+                        });
                     }
                 }
                 if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.88)'; ctx.roundRect(W*0.24,H*0.43,W*0.52,H*0.25,8); ctx.fill(); ctx.strokeStyle = '#191f16'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#191f16'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.54); ctx.font = `700 ${Math.floor(H*0.04)}px "Noto Sans TC", sans-serif`; ctx.fillText(`最高紀錄: ${this.highScore} | 按 GAME A / B 再玩一次`, W*0.5, H*0.625); ctx.restore(); }
@@ -466,7 +509,26 @@
 
     <template id="tpl-chef">
 <!DOCTYPE html>
-<!-- ... existing code ... -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 章魚料理長 (OCTO-CHEF)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --casing-navy: #14284b; --casing-navy-dark: #0a1529; --casing-navy-light: #234175; --silver-light: #eef2f5; --silver-mid: #cfd6dc; --silver-dark: #9ba5ae; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e03131; --btn-red-dark: #7d1414; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.5vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #242933 0%, #101318 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #eef2f5; overflow-x: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-navy-light) 0%, var(--casing-navy) 35%, var(--casing-navy-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.8vw, 16px); box-shadow: 0 28px 60px rgba(0,0,0,0.78); border: 2px solid #070e1c; }
+        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, rgba(0,0,0,0.02) 1px, rgba(0,0,0,0.02) 3px), linear-gradient(180deg, var(--silver-light) 0%, var(--silver-mid) 50%, var(--silver-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.8vw, 16px); border: 2px solid #5c6773; display: grid; grid-template-columns: clamp(70px, 17vw, 152px) 1fr clamp(70px, 17vw, 152px); gap: clamp(6px, 1.6vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #7d8792); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1.2vw, 10px); }
+        .brand-logo { text-align: center; }
+        .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-navy); color: var(--casing-navy); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 8px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.84rem); color: #162238; line-height: 1.08; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.64rem); font-weight: 900; color: var(--casing-navy); margin-top: 1px; }
+        .control-pod { background: rgba(20,40,75,0.09); border: 1.5px solid rgba(20,40,75,0.28); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
         .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.8vw, 0.58rem); font-weight: 900; color: #1c2b45; }
         .red-rubber-btn { position: relative; width: clamp(32px, 7vw, 56px); height: clamp(32px, 7vw, 56px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #261616; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #471010; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.44rem, 1.05vw, 0.9rem); touch-action: manipulation; padding: 0; }
@@ -487,12 +549,115 @@
         .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #1c2b45; }
         .hint-bar { margin-top: 8px; font-size: clamp(0.68rem, 1.6vw, 0.8rem); color: #dce4ec; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
-<!-- ... existing code ... -->
+</head>
+<body>
+    <main class="handheld-casing">
+        <div class="faceplate">
+            <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+            <section class="left-panel">
+                <div class="brand-logo"><div class="nintendo-pill">RETROTRON</div><div class="gw-title">POCKET &amp; TIME</div><div class="gw-sub">WIDE SCREEN · 章魚料理長</div></div>
+                <div class="control-pod">
+                    <div class="tactile-btn-wrap"><button id="btnLeft" class="red-rubber-btn">◀</button><span class="btn-label">LEFT</span></div>
+                    <div class="tactile-btn-wrap"><button id="btnRight" class="red-rubber-btn">▶</button><span class="btn-label">RIGHT</span></div>
+                </div>
+            </section>
+            <section class="screen-bezel">
+                <div class="screen-header-strip"><span>MODEL OC-81</span><span class="game-title-banner">★ OCTO-CHEF ★ 章魚料理長</span><span id="soundIndicator">♪ ON</span></div>
+                <div class="lcd-glass-frame"><canvas id="lcdCanvas"></canvas></div>
+            </section>
+            <section class="right-panel">
+                <div class="system-buttons-grid">
+                    <div class="sys-btn-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                    <div class="sys-btn-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                    <div class="sys-btn-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                    <div class="sys-btn-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                    <div class="sys-btn-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                </div>
+                <div class="control-pod">
+                    <div class="tactile-btn-wrap"><button id="btnFlip" class="red-rubber-btn">FLIP</button><span class="btn-label">FLIP</span></div>
+                    <div class="tactile-btn-wrap"><button id="btnServe" class="red-rubber-btn">SERVE</button><span class="btn-label">SERVE</span></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div class="hint-bar">←/→ 移動大廚 · FLIP 翻炒兩次變全黑全熟後，按 SERVE 裝盤上菜！</div>
+    <script>
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?740:620, 0.026, 'square', 0.042); }
+            playMove() { this.playTone(1180, 0.028, 'square', 0.055); }
+            playPanSwing() { this.playTone(920, 0.035, 'square', 0.055); }
+            playBounce(st) { const f = st===1?1318:1661; this.playTone(f, 0.045, 'square', 0.085, 0); this.playTone(f*1.25, 0.055, 'square', 0.085, 0.045); }
+            playServe() { [1046,1318,1568,2093].forEach((n,i) => this.playTone(n, 0.05, 'square', 0.09, i*0.045)); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { this.playTone(290, 0.11, 'sawtooth', 0.11, 0); this.playTone(195, 0.24, 'sawtooth', 0.12, 0.12); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,311].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', GAME_OVER: 'GAME_OVER' };
+        const FOOD_TYPES = ['SAUSAGE', 'EGG', 'FISH'];
+        class OctoChefGame {
+            constructor(canvas) {
+                this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(localStorage.getItem('gw_octo_chef_hi') || '0', 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.chefLane = 1; this.panFlipTimer = 0; this.serveTossTimer = 0;
+                this.octoActiveLane = 0; this.octoTossTimer = 0; this.foods = [];
+                this.dogSnapLane = -1; this.dogSnapTimer = 0;
+                this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.lastFrameTime = performance.now(); this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvas(); window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            resizeCanvas() { const r = this.canvas.parentElement.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); this.canvas.width = Math.max(320, Math.floor(r.width * d)); this.canvas.height = Math.max(200, Math.floor(r.height * d)); }
+            startGame(mode) { this.sound.init(); this.mode = mode; this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.foods = []; this.chefLane = 1; this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.updateModeButtonsUI(); this.sound.playStart(); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.foods = [{ lane: 0, y: 1, dir: 1, bounces: 0, type: 'SAUSAGE' }, { lane: 2, y: 2, dir: -1, bounces: 2, type: 'FISH' }]; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.foods = []; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveChef(d) { if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) return; const n = Math.max(0, Math.min(3, this.chefLane + d)); if (n !== this.chefLane) { this.chefLane = n; this.sound.playMove(); this.tryCatchAtPan(false); } }
+            triggerFlipAction() { if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) return; this.panFlipTimer = 200; this.sound.playPanSwing(); this.tryCatchAtPan(true); }
+            triggerServeAction() {
+                if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) return; this.panFlipTimer = 220; let any = false;
+                for (let i = this.foods.length - 1; i >= 0; i--) { const f = this.foods[i]; if (f.lane === this.chefLane && (f.y === 3 || f.y === 2)) { if (f.bounces >= 2) this.completeServeFood(i); else this.bounceFood(f); any = true; } }
+                if (!any) this.sound.playPanSwing();
+            }
+            tryCatchAtPan(early) {
+                for (let i = this.foods.length - 1; i >= 0; i--) { const f = this.foods[i]; if (f.lane === this.chefLane && ((f.y === 3 && f.dir === 1) || (early && f.y === 2 && f.dir === 1))) { if (f.bounces >= 2) this.completeServeFood(i); else this.bounceFood(f); } }
+            }
+            bounceFood(f) { f.bounces = Math.min(2, f.bounces + 1); f.dir = -1; f.y = Math.max(1, f.y - 1); this.panFlipTimer = 190; this.addScore(5); this.sound.playBounce(f.bounces); }
+            completeServeFood(idx) { this.foods.splice(idx, 1); this.serveTossTimer = 340; this.panFlipTimer = 220; this.addScore(15); this.sound.playServe(); }
+            addScore(pts) {
+                const prev = this.score, pH = Math.floor(prev/300), pLv = Math.min(9, 1+Math.floor(prev/100));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score/300), nLv = Math.min(9, 1+Math.floor(this.score/100)); this.level = nLv;
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; localStorage.setItem('gw_octo_chef_hi', String(this.highScore)); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            advanceGameTick() {
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                for (let i = this.foods.length - 1; i >= 0; i--) {
+                    const f = this.foods[i];
+                    if (f.dir === -1) { f.y--; if (f.y <= 0) { f.y = 0; f.dir = 1; } }
+                    else {
+                        f.y++;
+                        if (f.y === 3 && f.lane === this.chefLane) { if (f.bounces >= 2) this.completeServeFood(i); else this.bounceFood(f); continue; }
+                        if (f.y >= 4) { const dl = f.lane; this.foods.splice(i, 1); this.misses++; this.dogSnapLane = dl; this.dogSnapTimer = 650; this.sound.playMiss(); if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); return; } }
+                    }
+                }
                 if (this.spawnCooldown > 0) this.spawnCooldown--;
                 else {
                     const maxItems = this.mode === MODES.GAME_B ? Math.min(5, 2+Math.floor(this.score/100)) : Math.min(3, 1+Math.floor(this.score/90));
                     if (this.foods.length < maxItems) {
-                        // 防無解衝突：確保新拋出食材抵達平底鍋高度 (3拍後) 不會與其他爐台食材同時落地
                         const candPanTick = this.tickCount + 3;
                         const conflict = this.foods.some(f => {
                             const fPanTick = this.tickCount + (f.dir === 1 ? (3 - f.y) : (f.y + 3));
@@ -504,7 +669,65 @@
                 }
             }
             update(now) {
-<!-- ... existing code ... -->
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','panFlipTimer','serveTossTimer','octoTossTimer','dogSnapTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B) {
+                    this.tickAccumulator += dt;
+                    const interval = Math.max(210, (this.mode === MODES.GAME_B ? 500 : 660) - Math.min(290, Math.floor(this.score/25)*14));
+                    if (this.tickAccumulator >= interval) { this.tickAccumulator -= interval; this.advanceGameTick(); }
+                } else if (this.mode === MODES.TIME) {
+                    this.demoTimer += dt;
+                    if (this.demoTimer >= 720) { this.demoTimer = 0; this.foods.forEach(f => { f.y += f.dir; if (f.y <= 0) { f.y = 0; f.dir = 1; } else if (f.y >= 3) { f.y = 3; f.dir = -1; f.bounces = (f.bounces + 1)%3; this.chefLane = f.lane; this.panFlipTimer = 200; } }); }
+                }
+                this.render(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.08)'; ctx.strokeStyle = 'rgba(24,30,21,0.08)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2.2, w * 0.18), hh = h / 2;
+                const coords = [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]];
+                coords.forEach((r, i) => this.drawSegment(ctx, segs[i] === 1, c => { c.beginPath(); c.roundRect(r[0], r[1], r[2], r[3], t*0.4); c.fill(); }));
+            }
+            getLaneCenterX(W, l) { return W * 0.17 + l * (W * 0.165); }
+            render() {
+                const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.38)'; ctx.lineWidth = Math.max(2, W*0.0038);
+                ctx.beginPath(); ctx.moveTo(W*0.08,H*0.25); ctx.lineTo(W*0.74,H*0.25); ctx.moveTo(W*0.04,H*0.94); ctx.lineTo(W*0.96,H*0.94); ctx.moveTo(W*0.77,H*0.68); ctx.lineTo(W*0.96,H*0.68); ctx.lineTo(W*0.96,H*0.94); ctx.stroke(); ctx.restore();
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME A', W*0.045, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME B', W*0.045, H*0.147); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText('TIME', W*0.22, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText(`LV.${this.level}`, W*0.22, H*0.147); });
+                let disp = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const d = new Date(); disp = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`; colon = d.getSeconds()%2===0; } else if (forceAll) { disp = '8888'; colon = true; }
+                for (let i = 0; i < 4; i++) this.drawSevenSegmentDigit(ctx, W*0.39 + i*(W*0.04*1.32) + (i>=2?W*0.009:0), H*0.055, W*0.04, H*0.098, disp[i]);
+                this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
+                for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.148, Math.min(W,H)*0.024, 0, Math.PI*2); c.fill(); });
+                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText(banner || '👑 NEW RECORD!', W*0.67, H*0.31); });
+                this.drawSegment(ctx, true, c => { c.save(); c.translate(W*0.42, H*0.225); const s = Math.min(W,H)*0.0028; c.scale(s,s); c.beginPath(); c.arc(0,0,16,Math.PI,0); c.lineTo(14,10); c.lineTo(-14,10); c.fill(); c.fillRect(-9,-24,18,9); c.restore(); });
+                const yPos = [H*0.34, H*0.45, H*0.56, H*0.67];
+                for (let l = 0; l < 4; l++) {
+                    const lx = this.getLaneCenterX(W, l);
+                    for (let y = 0; y < 4; y++) {
+                        const found = this.foods.find(f => f.lane===l && f.y===y), act = forceAll || Boolean(found), cooked = forceAll || (found ? found.bounces>=2 : false);
+                        this.drawSegment(ctx, act, c => { c.save(); c.translate(lx, yPos[y]); const s = Math.min(W,H)*0.0029; c.scale(s,s); c.lineWidth = 3.2; c.beginPath(); c.roundRect(-14,-6,28,12,6); if (!act || cooked) c.fill(); else c.stroke(); c.restore(); });
+                    }
+                    const cAct = forceAll || (this.mode !== MODES.GAME_OVER && this.chefLane === l), flip = forceAll || (this.panFlipTimer > 0 && this.chefLane === l);
+                    this.drawSegment(ctx, cAct, c => { c.save(); c.translate(lx, H*0.77); const s = Math.min(W,H)*0.0032; c.scale(s,s); c.beginPath(); c.roundRect(-12,-2,22,26,7); c.fill(); c.beginPath(); c.arc(-2,-12,10,0,Math.PI*2); c.fill(); c.fillRect(-10,-31,16,11); if (flip) c.fillRect(10,-22,26,6); else c.fillRect(14,-2,26,6); c.restore(); });
+                }
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.ellipse(W*0.865, H*0.655, W*0.06, H*0.015, 0, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.serveTossTimer > 0, c => { c.beginPath(); c.arc(W*0.865, H*0.61, W*0.032, Math.PI, 0); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.dogSnapTimer > 0, c => { const dx = this.dogSnapTimer>0 && this.dogSnapLane>=0 ? this.getLaneCenterX(W, this.dogSnapLane) : W*0.85; c.beginPath(); c.roundRect(dx-16, H*0.87, 32, 16, 6); c.fill(); });
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.9)'; ctx.roundRect(W*0.22,H*0.42,W*0.56,H*0.26,8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.53); ctx.font = `700 ${Math.floor(H*0.04)}px "Noto Sans TC", sans-serif`; ctx.fillText(`最高紀錄: ${this.highScore} | 按 GAME A / B 再玩一次`, W*0.5, H*0.62); ctx.restore(); }
+            }
             bindEvents() {
                 const bp = (id, fn) => {
                     const el = document.getElementById(id);
@@ -539,7 +762,26 @@
 
     <template id="tpl-fire">
 <!DOCTYPE html>
-<!-- ... existing code ... -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 救火小隊 (FIRE BRIGADE)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --casing-red: #b51d24; --casing-red-light: #d92b33; --casing-red-dark: #750e13; --champagne-light: #f3e6c3; --champagne-mid: #dec996; --champagne-dark: #b59d65; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.5vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #2b2422 0%, #120f0e 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f3e6c3; overflow-x: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, var(--casing-red-light) 0%, var(--casing-red) 35%, var(--casing-red-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.8vw, 16px); box-shadow: 0 28px 60px rgba(0,0,0,0.8); border: 2px solid #3d0609; }
+        .faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--champagne-light) 0%, var(--champagne-mid) 50%, var(--champagne-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.8vw, 16px); border: 2px solid #7a6434; display: grid; grid-template-columns: clamp(68px, 16.5vw, 148px) 1fr clamp(68px, 16.5vw, 148px); gap: clamp(6px, 1.6vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffdf5, #8c7744); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1.1vw, 8px); }
+        .brand-logo { text-align: center; }
+        .nintendo-pill { display: inline-block; border: 1.5px solid var(--casing-red-dark); color: var(--casing-red-dark); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 8px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.84rem); color: #2b1d0e; line-height: 1.08; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.64rem); font-weight: 900; color: var(--casing-red-dark); margin-top: 1px; }
+        .control-pod { background: rgba(117,14,19,0.09); border: 1.5px solid rgba(117,14,19,0.28); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(6px, 1.3vw, 10px); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
         .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
         .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.85vw, 0.62rem); font-weight: 900; color: #362310; }
         .red-rubber-btn { position: relative; width: clamp(38px, 8.2vw, 66px); height: clamp(38px, 8.2vw, 66px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2.5px solid #2b1414; box-shadow: 0 clamp(3px, 0.8vw, 7px) 0 #4a0d0d; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.75rem, 1.6vw, 1.25rem); touch-action: manipulation; padding: 0; }
@@ -560,7 +802,186 @@
         .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #362310; }
         .hint-bar { margin-top: 8px; font-size: clamp(0.68rem, 1.6vw, 0.8rem); color: #f3e6c3; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
-<!-- ... existing code ... -->
+</head>
+<body>
+    <main class="handheld-casing">
+        <div class="faceplate">
+            <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+            <section class="left-panel">
+                <div class="brand-logo"><div class="nintendo-pill">RETROTRON</div><div class="gw-title">POCKET &amp; TIME</div><div class="gw-sub">WIDE SCREEN · 救火小隊</div></div>
+                <div class="control-pod"><div class="tactile-btn-wrap"><button id="btnLeft" class="red-rubber-btn">◀</button><span class="btn-label">LEFT</span></div></div>
+            </section>
+            <section class="screen-bezel">
+                <div class="screen-header-strip"><span>MODEL FR-81</span><span class="game-title-banner">★ FIRE BRIGADE ★ 救火小隊</span><span id="soundIndicator">♪ ON</span></div>
+                <div class="lcd-glass-frame"><canvas id="lcdCanvas"></canvas></div>
+            </section>
+            <section class="right-panel">
+                <div class="system-buttons-grid">
+                    <div class="sys-btn-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                    <div class="sys-btn-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                    <div class="sys-btn-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                    <div class="sys-btn-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                    <div class="sys-btn-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                </div>
+                <div class="control-pod"><div class="tactile-btn-wrap"><button id="btnRight" class="red-rubber-btn">▶</button><span class="btn-label">RIGHT</span></div></div>
+            </section>
+        </div>
+    </main>
+    <div class="hint-bar">左鍵 ◀ / 右鍵 ▶ 移動消防員彈跳網，連續彈跳 3 次送入右側救護車！</div>
+    <script>
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?720:600, 0.025, 'square', 0.04); }
+            playMove() { this.playTone(1150, 0.028, 'square', 0.055); }
+            playBounce(idx) { const f = [1046,1318,1568][Math.min(2,idx)]; this.playTone(f, 0.045, 'square', 0.09, 0); this.playTone(f*1.25, 0.055, 'square', 0.09, 0.045); }
+            playRescue() { [1318,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.095, i*0.05)); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { [310,215,165].forEach((n,i) => this.playTone(n, 0.14, 'sawtooth', 0.11, i*0.13)); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,294].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', GAME_OVER: 'GAME_OVER' };
+        const HIGH_WINDOW_PATH = [
+            { nx: 0.16, ny: 0.34, bounceStation: -1, pose: 'JUMP' }, { nx: 0.22, ny: 0.51, bounceStation: -1, pose: 'FALL' }, { nx: 0.28, ny: 0.72, bounceStation: 0, pose: 'BOUNCE' },
+            { nx: 0.34, ny: 0.45, bounceStation: -1, pose: 'BOUNCE' }, { nx: 0.41, ny: 0.36, bounceStation: -1, pose: 'JUMP' }, { nx: 0.47, ny: 0.52, bounceStation: -1, pose: 'FALL' },
+            { nx: 0.52, ny: 0.72, bounceStation: 1, pose: 'BOUNCE' }, { nx: 0.58, ny: 0.48, bounceStation: -1, pose: 'BOUNCE' }, { nx: 0.64, ny: 0.40, bounceStation: -1, pose: 'JUMP' },
+            { nx: 0.70, ny: 0.54, bounceStation: -1, pose: 'FALL' }, { nx: 0.75, ny: 0.72, bounceStation: 2, pose: 'BOUNCE' }, { nx: 0.81, ny: 0.52, bounceStation: -1, pose: 'BOUNCE' }, { nx: 0.87, ny: 0.58, bounceStation: -1, pose: 'DIVE' }
+        ];
+        const MID_WINDOW_PATH = [{ nx: 0.18, ny: 0.54, bounceStation: -1, pose: 'JUMP' }, { nx: 0.28, ny: 0.72, bounceStation: 0, pose: 'BOUNCE' }, ...HIGH_WINDOW_PATH.slice(3)];
+        const STATION_X = [0.28, 0.52, 0.75];
+        class FireBrigadeGame {
+            constructor(canvas) {
+                this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(localStorage.getItem('gw_fire_brigade_hi') || '0', 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.station = 0; this.trampolineDipTimer = 0; this.jumpers = []; this.crashEffect = null;
+                this.ambulanceFlashTimer = 0; this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.lastFrameTime = performance.now(); this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvas(); window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            resizeCanvas() { const r = this.canvas.parentElement.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); this.canvas.width = Math.max(320, Math.floor(r.width * d)); this.canvas.height = Math.max(200, Math.floor(r.height * d)); }
+            startGame(mode) { this.sound.init(); this.mode = mode; this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.jumpers = []; this.station = 0; this.crashEffect = null; this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.updateModeButtonsUI(); this.sound.playStart(); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.crashEffect = null; this.jumpers = [{ pathType: 'HIGH', step: 1, isCat: false }, { pathType: 'HIGH', step: 7, isCat: true }]; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.jumpers = []; this.crashEffect = null; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveFirefighters(d) { if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) return; const n = Math.max(0, Math.min(2, this.station + d)); if (n !== this.station) { this.station = n; this.sound.playMove(); } }
+            getPathArray(t) { return t === 'MID' ? MID_WINDOW_PATH : HIGH_WINDOW_PATH; }
+            computeFutureLandings(pathType, currentStep, baseTick) {
+                const path = this.getPathArray(pathType), out = [];
+                for (let s = currentStep; s < path.length; s++) if (path[s].bounceStation >= 0) out.push({ tick: baseTick + (s - currentStep), station: path[s].bounceStation });
+                return out;
+            }
+            isSpawnScheduleSafe(candType) {
+                const cand = this.computeFutureLandings(candType, 0, this.tickCount);
+                for (const ex of this.jumpers) {
+                    const exL = this.computeFutureLandings(ex.pathType, ex.step, this.tickCount);
+                    for (const c of cand) for (const e of exL) { const diff = Math.abs(c.tick - e.tick); if (diff === 0 || (c.station !== e.station && diff < 2)) return false; }
+                }
+                return true;
+            }
+            addScore(pts) {
+                const prev = this.score, pH = Math.floor(prev/300), pLv = Math.min(9, 1+Math.floor(prev/100));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score/300), nLv = Math.min(9, 1+Math.floor(this.score/100)); this.level = nLv;
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; localStorage.setItem('gw_fire_brigade_hi', String(this.highScore)); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            advanceGameTick() {
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                for (let i = this.jumpers.length - 1; i >= 0; i--) {
+                    const j = this.jumpers[i], path = this.getPathArray(j.pathType), node = path[j.step];
+                    if (node && node.bounceStation >= 0) {
+                        if (this.station === node.bounceStation) { this.trampolineDipTimer = 180; this.addScore(j.isCat ? 30 : 10); this.sound.playBounce(node.bounceStation); }
+                        else { const ms = node.bounceStation; this.jumpers.splice(i, 1); this.misses++; this.crashEffect = { station: ms, timer: 750 }; this.sound.playMiss(); if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); return; } continue; }
+                    }
+                    j.step++;
+                    if (j.step >= path.length) { this.jumpers.splice(i, 1); this.ambulanceFlashTimer = 520; this.addScore(j.isCat ? 100 : 50); this.sound.playRescue(); }
+                }
+                if (this.spawnCooldown > 0) this.spawnCooldown--;
+                else {
+                    const maxSim = this.mode === MODES.GAME_B ? Math.min(4, 2+Math.floor(this.score/150)) : Math.min(3, 1+Math.floor(this.score/120));
+                    if (this.jumpers.length < maxSim) {
+                        const cands = this.mode === MODES.GAME_B ? (Math.random()<0.5?['MID','HIGH']:['HIGH','MID']) : ['HIGH'];
+                        const safe = cands.find(t => !this.jumpers.some(ex => ex.step <= 1) && this.isSpawnScheduleSafe(t));
+                        if (safe) { this.jumpers.push({ pathType: safe, step: 0, isCat: this.mode===MODES.GAME_B && Math.random()<0.22 }); this.spawnCooldown = this.mode===MODES.GAME_B ? 2 : 3; }
+                        else this.spawnCooldown = 1;
+                    }
+                }
+            }
+            update(now) {
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','trampolineDipTimer','ambulanceFlashTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.crashEffect) { this.crashEffect.timer -= dt; if (this.crashEffect.timer <= 0) this.crashEffect = null; }
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B) {
+                    this.tickAccumulator += dt;
+                    const interval = Math.max(200, (this.mode === MODES.GAME_B ? 440 : 560) - Math.min(230, Math.floor(this.score/30)*12));
+                    if (this.tickAccumulator >= interval) { this.tickAccumulator -= interval; this.advanceGameTick(); }
+                } else if (this.mode === MODES.TIME) {
+                    this.demoTimer += dt;
+                    if (this.demoTimer >= 620) { this.demoTimer = 0; this.jumpers.forEach(j => { const p = this.getPathArray(j.pathType); j.step = (j.step+1)%p.length; if (p[j.step].bounceStation >= 0) { this.station = p[j.step].bounceStation; this.trampolineDipTimer = 180; } }); }
+                }
+                this.render(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.08)'; ctx.strokeStyle = 'rgba(24,30,21,0.08)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2.2, w * 0.18), hh = h / 2;
+                const coords = [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]];
+                coords.forEach((r, i) => this.drawSegment(ctx, segs[i] === 1, c => { c.beginPath(); c.roundRect(r[0], r[1], r[2], r[3], t*0.4); c.fill(); }));
+            }
+            drawHumanSprite(ctx, x, y, W, H, pose, act) {
+                const s = Math.min(W, H) * 0.0029;
+                this.drawSegment(ctx, act, c => { c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = 'round'; c.beginPath(); c.arc(0,-13,5.5,0,Math.PI*2); c.fill(); c.beginPath(); c.roundRect(-4.5,-6,9,13,3); c.fill(); c.lineWidth = 3.6; c.beginPath(); if (pose==='BOUNCE'){c.moveTo(-4,-4);c.lineTo(-14,-12);c.moveTo(4,-4);c.lineTo(14,-12);c.moveTo(-3,6);c.lineTo(-11,15);c.moveTo(3,6);c.lineTo(11,15);} else {c.moveTo(-4,-3);c.lineTo(-12,-9);c.moveTo(4,-3);c.lineTo(12,3);c.moveTo(-3,6);c.lineTo(-7,15);c.moveTo(3,6);c.lineTo(9,13);} c.stroke(); c.restore(); });
+            }
+            drawCatSprite(ctx, x, y, W, H, pose, act) {
+                const s = Math.min(W, H) * 0.0028;
+                this.drawSegment(ctx, act, c => { c.save(); c.translate(x + W*0.011, y - H*0.018); c.scale(s, s); c.beginPath(); c.ellipse(0,2,10.5,6.5,-0.15,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(8,-6,6,0,Math.PI*2); c.fill(); c.beginPath(); c.moveTo(4,-10);c.lineTo(5,-17);c.lineTo(9,-12);c.moveTo(9,-12);c.lineTo(13,-17);c.lineTo(13,-9);c.fill(); c.restore(); });
+            }
+            render() {
+                const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.42)'; ctx.lineWidth = Math.max(2, W*0.0038);
+                ctx.beginPath(); ctx.moveTo(W*0.04,H*0.22); ctx.lineTo(W*0.145,H*0.22); ctx.lineTo(W*0.145,H*0.92); ctx.moveTo(W*0.03,H*0.92); ctx.lineTo(W*0.97,H*0.92); ctx.stroke(); ctx.restore();
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME A', W*0.045, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME B', W*0.045, H*0.147); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText('TIME', W*0.22, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText(`LV.${this.level}`, W*0.22, H*0.147); });
+                let disp = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const d = new Date(); disp = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`; colon = d.getSeconds()%2===0; } else if (forceAll) { disp = '8888'; colon = true; }
+                for (let i = 0; i < 4; i++) this.drawSevenSegmentDigit(ctx, W*0.39 + i*(W*0.04*1.32) + (i>=2?W*0.009:0), H*0.055, W*0.04, H*0.098, disp[i]);
+                this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
+                for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.152, Math.min(W,H)*0.025, Math.PI, 0); c.fill(); });
+                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText(banner || '👑 NEW RECORD!', W*0.67, H*0.305); });
+                HIGH_WINDOW_PATH.forEach((n, idx) => { const m = this.jumpers.find(j => j.pathType==='HIGH' && j.step===idx); this.drawHumanSprite(ctx, W*n.nx, H*n.ny, W, H, n.pose, forceAll || Boolean(m && !m.isCat)); this.drawCatSprite(ctx, W*n.nx, H*n.ny, W, H, n.pose, forceAll || Boolean(m && m.isCat)); });
+                const ms = MID_WINDOW_PATH[0], mm = this.jumpers.find(j => j.pathType==='MID' && j.step===0);
+                this.drawHumanSprite(ctx, W*ms.nx, H*ms.ny, W, H, ms.pose, forceAll || Boolean(mm && !mm.isCat)); this.drawCatSprite(ctx, W*ms.nx, H*ms.ny, W, H, ms.pose, forceAll || Boolean(mm && mm.isCat));
+                for (let st = 0; st < 3; st++) {
+                    const act = forceAll || (this.mode !== MODES.GAME_OVER && this.station === st), dip = forceAll || (this.trampolineDipTimer > 0 && this.station === st);
+                    this.drawSegment(ctx, act, c => { c.save(); c.translate(W*STATION_X[st], H*0.845); const s = Math.min(W,H)*0.0031; c.scale(s,s); [-1,1].forEach(sd => { c.beginPath(); c.roundRect(sd*22-5,-10,10,18,3); c.fill(); c.beginPath(); c.arc(sd*22,-17,5,0,Math.PI*2); c.fill(); }); c.lineWidth = 4; c.beginPath(); c.moveTo(-13,-2); if (dip) c.quadraticCurveTo(0,10,13,-2); else c.lineTo(13,-2); c.stroke(); c.restore(); });
+                }
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.roundRect(W*0.85, H*0.74, W*0.11, H*0.13, 6); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.ambulanceFlashTimer > 0, c => { c.beginPath(); c.arc(W*0.905, H*0.71, Math.min(W,H)*0.025, Math.PI, 0); c.fill(); });
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.9)'; ctx.roundRect(W*0.22,H*0.42,W*0.56,H*0.26,8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.53); ctx.font = `700 ${Math.floor(H*0.04)}px "Noto Sans TC", sans-serif`; ctx.fillText(`最高紀錄: ${this.highScore} | 按 GAME A / B 再玩一次`, W*0.5, H*0.62); ctx.restore(); }
+            }
             bindEvents() {
                 const bp = (id, fn) => {
                     const el = document.getElementById(id);
@@ -595,7 +1016,35 @@
 
     <template id="tpl-diver">
 <!DOCTYPE html>
-<!-- ... existing code ... -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 深海潛水夫 (PEARL DIVER)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --shell-blue: #102a4c; --shell-blue-light: #1f487e; --shell-blue-dark: #081629; --gold-light: #f4e7c5; --gold-mid: #dec996; --gold-dark: #b39b62; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.2vw, 10px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #192638 0%, #0b1017 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4e7c5; overflow-x: hidden; }
+        .clamshell-unit { width: 100%; max-width: 780px; display: flex; flex-direction: column; align-items: center; }
+        .shell-half { position: relative; width: 100%; background: linear-gradient(145deg, var(--shell-blue-light) 0%, var(--shell-blue) 40%, var(--shell-blue-dark) 100%); padding: clamp(6px, 1.4vw, 12px); border: 2px solid #050d1a; }
+        .shell-top { border-radius: clamp(14px, 2.8vw, 24px) clamp(14px, 2.8vw, 24px) 10px 10px; }
+        .shell-bottom { border-radius: 10px 10px clamp(14px, 2.8vw, 24px) clamp(14px, 2.8vw, 24px); }
+        .clamshell-hinge { width: 96%; height: clamp(10px, 2vw, 16px); background: linear-gradient(180deg, #091526 0%, #1d3f6e 45%, #0a182b 100%); border-left: 2px solid #050d1a; border-right: 2px solid #050d1a; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+        .hinge-knuckle { width: clamp(32px, 7vw, 52px); height: clamp(8px, 1.6vw, 13px); border-radius: 3px; background: linear-gradient(180deg, #e9d8a6, #9c8650); }
+        .hinge-ribbon { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.8vw, 0.55rem); font-weight: 900; color: rgba(244,231,197,0.65); letter-spacing: 1.5px; }
+        .gold-faceplate { position: relative; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 3px), linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%); border-radius: clamp(8px, 1.8vw, 14px); padding: clamp(6px, 1.3vw, 10px) clamp(8px, 1.6vw, 14px); border: 2px solid #756031; }
+        .top-plate-grid { display: grid; grid-template-columns: clamp(64px, 15vw, 128px) 1fr clamp(64px, 15vw, 128px); gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+        .bottom-plate-grid { display: grid; grid-template-columns: clamp(70px, 16vw, 138px) 1fr clamp(70px, 16vw, 138px); gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+        .brand-box { text-align: center; }
+        .brand-pill { display: inline-block; border: 1.5px solid var(--shell-blue); color: var(--shell-blue); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.34rem, 0.85vw, 0.58rem); padding: 1px clamp(4px, 0.8vw, 7px); border-radius: 999px; margin-bottom: 2px; }
+        .pt-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.44rem, 1.1vw, 0.82rem); color: #16263d; line-height: 1.08; }
+        .pt-sub { font-size: clamp(0.36rem, 0.85vw, 0.6rem); font-weight: 900; color: var(--shell-blue); margin-top: 2px; }
+        .lcd-bezel { background: linear-gradient(180deg, #102a4c 0%, #09182c 100%); border-radius: clamp(8px, 1.5vw, 12px); padding: clamp(4px, 1vw, 7px) clamp(6px, 1.3vw, 10px); border: 2px solid #756031; min-width: 0; }
+        .lcd-strip { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.38rem, 0.9vw, 0.66rem); font-weight: 900; color: #f4e7c5; padding: 0 2px 3px 2px; }
+        .lcd-strip-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: clamp(0.42rem, 1vw, 0.76rem); }
+        .lcd-glass { position: relative; width: 100%; aspect-ratio: 16 / 7.6; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
+        canvas.lcd-canvas { width: 100%; height: 100%; display: block; }
         .sys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2px, 0.6vw, 5px) clamp(3px, 0.8vw, 6px); background: rgba(16,42,76,0.08); padding: clamp(3px, 0.8vw, 6px); border-radius: 8px; border: 1px solid rgba(16,42,76,0.25); }
         .sys-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
         .metal-pill-btn { position: relative; width: clamp(25px, 5.4vw, 42px); height: clamp(12px, 2.2vw, 17px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1px solid #2b2416; box-shadow: 0 2px 0 #4d4026; cursor: pointer; padding: 0; touch-action: manipulation; }
@@ -619,7 +1068,222 @@
         .ctrl-caption { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.78vw, 0.56rem); font-weight: 900; color: #1c2b45; }
         .hint-bar { margin-top: 6px; font-size: clamp(0.66rem, 1.5vw, 0.78rem); color: #f4e7c5; opacity: 0.85; text-align: center; padding: 0 8px; }
     </style>
-<!-- ... existing code ... -->
+</head>
+<body>
+    <main class="clamshell-unit">
+        <section class="shell-half shell-top">
+            <div class="gold-faceplate">
+                <div class="top-plate-grid">
+                    <div class="brand-box"><div class="brand-pill">RETROTRON</div><div class="pt-title">POCKET &amp; TIME</div><div class="pt-sub">MULTI SCREEN · 深海潛水夫</div></div>
+                    <div class="lcd-bezel">
+                        <div class="lcd-strip"><span>UPPER DECK</span><span class="lcd-strip-banner">★ PEARL DIVER ★</span><span id="soundIndicator">♪ ON</span></div>
+                        <div class="lcd-glass"><canvas id="topLcdCanvas" class="lcd-canvas"></canvas></div>
+                    </div>
+                    <div class="sys-grid">
+                        <div class="sys-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                        <div class="sys-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                        <div class="sys-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                        <div class="sys-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                        <div class="sys-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clamshell-hinge"><div class="hinge-knuckle"></div><div class="hinge-ribbon">DUAL LCD · MODEL PD-82</div><div class="hinge-knuckle"></div></div>
+        <section class="shell-half shell-bottom">
+            <div class="gold-faceplate">
+                <div class="bottom-plate-grid">
+                    <div class="dpad-pod">
+                        <div class="cross-pad">
+                            <button id="btnUp" class="dpad-arm dpad-up">▲</button><button id="btnLeft" class="dpad-arm dpad-left">◀</button><div class="dpad-center"></div><button id="btnRight" class="dpad-arm dpad-right">▶</button><button id="btnDown" class="dpad-arm dpad-down">▼</button>
+                        </div>
+                        <span class="ctrl-caption">+ CONTROL PAD</span>
+                    </div>
+                    <div class="lcd-bezel">
+                        <div class="lcd-strip"><span>ABYSS CAVE</span><span>O₂ &amp; TREASURE</span></div>
+                        <div class="lcd-glass"><canvas id="bottomLcdCanvas" class="lcd-canvas"></canvas></div>
+                    </div>
+                    <div class="action-pod"><button id="btnGrab" class="red-rubber-btn">GRAB</button><span class="ctrl-caption">GRAB</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="hint-bar">十字鍵下潛至海底硨磲貝按 GRAB 採珍珠，趁 O₂ 耗盡前游回上螢幕小船換分！</div>
+    <script>
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?440:370, 0.032, 'square', 0.045); }
+            playSwim() { this.playTone(980, 0.03, 'square', 0.055); }
+            playGrabPearl(cnt) { const b = 1175 + cnt*120; this.playTone(b, 0.045, 'square', 0.09, 0); this.playTone(b*1.33, 0.06, 'square', 0.09, 0.045); }
+            playDeposit() { [1046,1318,1568,2093].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.09, i*0.05)); }
+            playLowOxygen() { this.playTone(1760, 0.03, 'square', 0.06, 0); this.playTone(1760, 0.03, 'square', 0.06, 0.06); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { this.playTone(300, 0.12, 'sawtooth', 0.11, 0); this.playTone(190, 0.25, 'sawtooth', 0.12, 0.13); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,294].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', GAME_OVER: 'GAME_OVER' };
+        const DIVER_SLOTS = {
+            T0_0: { screen: 'TOP', nx: 0.22, ny: 0.44, up: null, down: 'T1_0', left: null, right: 'T0_1', isBoat: true },
+            T0_1: { screen: 'TOP', nx: 0.46, ny: 0.46, up: null, down: 'T1_1', left: 'T0_0', right: 'T0_2' },
+            T0_2: { screen: 'TOP', nx: 0.72, ny: 0.46, up: null, down: 'T1_2', left: 'T0_1', right: null },
+            T1_0: { screen: 'TOP', nx: 0.24, ny: 0.78, up: 'T0_0', down: 'B0_0', left: null, right: 'T1_1' },
+            T1_1: { screen: 'TOP', nx: 0.48, ny: 0.78, up: 'T0_1', down: 'B0_1', left: 'T1_0', right: 'T1_2' },
+            T1_2: { screen: 'TOP', nx: 0.72, ny: 0.78, up: 'T0_2', down: 'B0_2', left: 'T1_1', right: null },
+            B0_0: { screen: 'BOTTOM', nx: 0.34, ny: 0.34, up: 'T1_0', down: 'B1_0', left: null, right: 'B0_1', tentacleZone: [0, 2] },
+            B0_1: { screen: 'BOTTOM', nx: 0.56, ny: 0.34, up: 'T1_1', down: 'B1_1', left: 'B0_0', right: 'B0_2', tentacleZone: [1, 3] },
+            B0_2: { screen: 'BOTTOM', nx: 0.78, ny: 0.34, up: 'T1_2', down: 'B1_2', left: 'B0_1', right: null },
+            B1_0: { screen: 'BOTTOM', nx: 0.36, ny: 0.72, up: 'B0_0', down: null, left: null, right: 'B1_1', tentacleZone: [2, 2] },
+            B1_1: { screen: 'BOTTOM', nx: 0.58, ny: 0.72, up: 'B0_1', down: null, left: 'B1_0', right: 'B1_2', tentacleZone: [1, 2] },
+            B1_2: { screen: 'BOTTOM', nx: 0.77, ny: 0.70, up: 'B0_2', down: null, left: 'B1_1', right: null, isClamSpot: true }
+        };
+        class PearlDiverGame {
+            constructor(topC, botC) {
+                this.topCanvas = topC; this.topCtx = topC.getContext('2d'); this.bottomCanvas = botC; this.bottomCtx = botC.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(localStorage.getItem('gw_pearl_diver_hi') || '0', 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.diverSlotId = 'T0_0'; this.diverFacing = 1; this.grabTimer = 0; this.bagPearls = 0; this.oxygen = 6; this.oxygenDrainCounter = 0;
+                this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0;
+                this.tentacles = [{ len: 1, dir: 1 }, { len: 2, dir: -1 }, { len: 0, dir: 1 }];
+                this.depositFlashTimer = 0; this.captureFlashTimer = 0; this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.lastFrameTime = performance.now(); this.demoStep = 0; this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvases(); window.addEventListener('resize', () => this.resizeCanvases());
+            }
+            resizeCanvases() { const d = Math.min(window.devicePixelRatio || 1, 2); [this.topCanvas, this.bottomCanvas].forEach(c => { const r = c.parentElement.getBoundingClientRect(); c.width = Math.max(300, Math.floor(r.width * d)); c.height = Math.max(140, Math.floor(r.height * d)); }); }
+            startGame(mode) { this.sound.init(); this.mode = mode; this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.diverSlotId = 'T0_0'; this.bagPearls = 0; this.oxygen = 6; this.oxygenDrainCounter = 0; this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0; this.tentacles = [{ len: 1, dir: 1 }, { len: 2, dir: -1 }, { len: 0, dir: 1 }]; this.tickAccumulator = 0; this.tickCount = 0; this.updateModeButtonsUI(); this.sound.playStart(); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.diverSlotId = 'B0_1'; this.bagPearls = 2; this.oxygen = 4; this.clamState = 'OPEN_PEARL'; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.bagPearls = 0; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveDiver(dir) {
+                if ((this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) || this.captureFlashTimer > 0) return;
+                const tid = DIVER_SLOTS[this.diverSlotId]?.[dir]; if (!tid) return;
+                if (dir === 'left') this.diverFacing = -1; if (dir === 'right') this.diverFacing = 1;
+                this.diverSlotId = tid; this.sound.playSwim();
+                const ns = DIVER_SLOTS[this.diverSlotId];
+                if (ns.isBoat) { this.oxygen = 6; this.oxygenDrainCounter = 0; if (this.bagPearls > 0) { const g = this.bagPearls*30 + (this.bagPearls===5?50:0); this.bagPearls = 0; this.depositFlashTimer = 600; this.addScore(g); this.sound.playDeposit(); } return; }
+                this.checkHazardCollision();
+            }
+            triggerGrabPearl() {
+                if ((this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B) || this.captureFlashTimer > 0) return;
+                this.grabTimer = 240; const slot = DIVER_SLOTS[this.diverSlotId];
+                if (slot && slot.isClamSpot) {
+                    if (this.clamState === 'CLOSED') { this.handleMiss(); return; }
+                    if ((this.clamState === 'OPEN_PEARL' || this.clamState === 'WARNING') && this.bagPearls < 5) { this.bagPearls++; this.clamState = 'OPEN_EMPTY'; this.clamCycleTick = 0; this.addScore(10); this.sound.playGrabPearl(this.bagPearls); return; }
+                }
+                this.sound.playSwim();
+            }
+            addScore(pts) {
+                const prev = this.score, pH = Math.floor(prev/300), pLv = Math.min(9, 1+Math.floor(prev/100));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score/300), nLv = Math.min(9, 1+Math.floor(this.score/100)); this.level = nLv;
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; localStorage.setItem('gw_pearl_diver_hi', String(this.highScore)); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            advanceGameTick() {
+                if (this.captureFlashTimer > 0) return;
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                this.tentacles.forEach((t, idx) => {
+                    if ((this.tickCount + idx) % 2 === 0 || this.mode === MODES.GAME_B) {
+                        t.len += t.dir;
+                        if (t.len >= 3) { t.len = 3; t.dir = -1; }
+                        else if (t.len <= 0) { t.len = 0; t.dir = 1; }
+                    }
+                });
+                // 防無解衝突：確保海底通道 B0_0 / B1_0 / B1_1 至少保留一條安全通行路徑
+                if (this.tentacles[0].len >= 2 && this.tentacles[1].len >= 2 && this.tentacles[2].len >= 2) {
+                    this.tentacles[this.tickCount % 3].len = 1;
+                }
+                this.clamCycleTick++;
+                if (this.clamState === 'OPEN_PEARL' && this.clamCycleTick >= 5) { this.clamState = 'WARNING'; this.clamCycleTick = 0; }
+                else if (this.clamState === 'WARNING' && this.clamCycleTick >= 2) { this.clamState = 'CLOSED'; this.clamCycleTick = 0; if (this.diverSlotId === 'B1_2') { this.handleMiss(); return; } }
+                else if ((this.clamState === 'CLOSED' || this.clamState === 'OPEN_EMPTY') && this.clamCycleTick >= 3) { this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0; }
+                if (this.diverSlotId !== 'T0_0') {
+                    this.oxygenDrainCounter++;
+                    if (this.oxygenDrainCounter >= (this.mode === MODES.GAME_B ? 3 : 4)) { this.oxygenDrainCounter = 0; this.oxygen = Math.max(0, this.oxygen - 1); if (this.oxygen <= 2 && this.oxygen > 0) this.sound.playLowOxygen(); if (this.oxygen === 0) { this.handleMiss(); return; } }
+                }
+                this.checkHazardCollision();
+            }
+            checkHazardCollision() {
+                const slot = DIVER_SLOTS[this.diverSlotId]; if (!slot || !slot.tentacleZone) return;
+                if (this.tentacles[slot.tentacleZone[0]].len >= slot.tentacleZone[1]) this.handleMiss();
+            }
+            handleMiss() {
+                this.misses++; this.captureFlashTimer = 850; this.bagPearls = 0; this.sound.playMiss();
+                setTimeout(() => { if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); } else if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B) { this.diverSlotId = 'T0_0'; this.oxygen = 6; this.oxygenDrainCounter = 0; } }, 800);
+            }
+            update(now) {
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','grabTimer','depositFlashTimer','captureFlashTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B) {
+                    this.tickAccumulator += dt;
+                    const interval = Math.max(240, (this.mode === MODES.GAME_B ? 520 : 680) - Math.min(280, Math.floor(this.score/35)*14));
+                    if (this.tickAccumulator >= interval) { this.tickAccumulator -= interval; this.advanceGameTick(); }
+                } else if (this.mode === MODES.TIME) {
+                    this.demoTimer += dt;
+                    if (this.demoTimer >= 750) { this.demoTimer = 0; const r = ['T0_0','T1_0','B0_0','B0_1','B0_2','B1_2','B0_2','T1_2','T0_1']; this.demoStep = (this.demoStep+1)%r.length; this.diverSlotId = r[this.demoStep]; this.tentacles.forEach(t => t.len = (t.len+1)%3); }
+                }
+                this.renderTopScreen(); this.renderBottomScreen(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.085)'; ctx.strokeStyle = 'rgba(24,30,21,0.085)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2, w * 0.18), hh = h / 2;
+                const coords = [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]];
+                coords.forEach((r, i) => this.drawSegment(ctx, segs[i] === 1, c => { c.beginPath(); c.roundRect(r[0], r[1], r[2], r[3], t*0.4); c.fill(); }));
+            }
+            drawDiverSprite(ctx, x, y, W, H, act, grab, facing, pearls) {
+                const s = Math.min(W, H) * 0.0044;
+                this.drawSegment(ctx, act, c => { c.save(); c.translate(x, y); c.scale(facing*s, s); c.beginPath(); c.roundRect(-10,-5,20,10,5); c.fill(); c.beginPath(); c.arc(11,-4,6.5,0,Math.PI*2); c.fill(); c.lineWidth = 3.5; c.beginPath(); c.moveTo(-9,1); c.lineTo(-21,-3); c.moveTo(-8,4); c.lineTo(-20,8); if (grab) { c.moveTo(8,2); c.lineTo(24,5); } c.stroke(); c.restore(); if (act && pearls > 0) for (let p=0;p<pearls;p++) { c.beginPath(); c.arc(x-10+p*5, y-H*0.095, 2.2, 0, Math.PI*2); c.fill(); } });
+            }
+            renderTopScreen() {
+                const ctx = this.topCtx, W = this.topCanvas.width, H = this.topCanvas.height;
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                ctx.clearRect(0, 0, W, H);
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('GAME A', W*0.04, H*0.14); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('GAME B', W*0.04, H*0.23); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; c.fillText('TIME', W*0.22, H*0.14); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; c.fillText(`LV.${this.level}`, W*0.22, H*0.23); });
+                let disp = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const d = new Date(); disp = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`; colon = d.getSeconds()%2===0; } else if (forceAll) { disp = '8888'; colon = true; }
+                for (let i = 0; i < 4; i++) this.drawSevenSegmentDigit(ctx, W*0.39 + i*(W*0.038*1.32) + (i>=2?W*0.009:0), H*0.075, W*0.038, H*0.165, disp[i]);
+                this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.038*2.65; c.beginPath(); c.arc(cx, H*0.128, 2.2, 0, Math.PI*2); c.arc(cx, H*0.187, 2.2, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.14); });
+                for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.22, Math.min(W,H)*0.042, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, true, c => { c.font = `900 ${Math.floor(H*0.07)}px "Orbitron", sans-serif`; c.fillText('O₂', W*0.84, H*0.44); });
+                for (let o = 0; o < 6; o++) this.drawSegment(ctx, forceAll || o < this.oxygen, c => { c.beginPath(); c.arc(W*0.895, H*0.86 - o*(H*0.088), Math.min(W,H)*0.032, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.moveTo(W*0.06,H*0.47); c.lineTo(W*0.23,H*0.47); c.lineTo(W*0.20,H*0.57); c.lineTo(W*0.08,H*0.57); c.fill(); });
+                let banner = this.maxFinaleTimer>0 ? '★ 9999 MAX! ★' : (this.newRecordFlashTimer>0 ? '👑 NEW RECORD!' : (this.levelUpFlashTimer>0 ? `▲ LEVEL ${this.level}! ▲` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '👑 NEW RECORD!', W*0.52, H*0.36); c.textAlign = 'left'; });
+                Object.entries(DIVER_SLOTS).forEach(([id, sl]) => { if (sl.screen==='TOP') this.drawDiverSprite(ctx, W*sl.nx, H*sl.ny, W, H, forceAll || (this.mode!==MODES.GAME_OVER && this.diverSlotId===id), false, this.diverFacing, this.bagPearls); });
+            }
+            renderBottomScreen() {
+                const ctx = this.bottomCtx, W = this.bottomCanvas.width, H = this.bottomCanvas.height;
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                ctx.clearRect(0, 0, W, H);
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.arc(W*0.13, H*0.52, Math.min(W,H)*0.11, Math.PI*0.85, Math.PI*0.15); c.fill(); });
+                const tPaths = [[{nx:0.22,ny:0.42},{nx:0.31,ny:0.36},{nx:0.40,ny:0.31}],[{nx:0.25,ny:0.58},{nx:0.42,ny:0.64},{nx:0.56,ny:0.48}],[{nx:0.23,ny:0.76},{nx:0.35,ny:0.76},{nx:0.46,ny:0.78}]];
+                tPaths.forEach((nodes, ti) => nodes.forEach((pt, si) => this.drawSegment(ctx, forceAll || si < this.tentacles[ti].len, c => { c.beginPath(); c.arc(W*pt.nx, H*pt.ny, Math.min(W,H)*(0.048-si*0.006), 0, Math.PI*2); c.fill(); })));
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.ellipse(W*0.85, H*0.81, W*0.06, H*0.04, 0, 0, Math.PI); c.fill(); });
+                this.drawSegment(ctx, forceAll || (this.clamState==='OPEN_PEARL'||this.clamState==='WARNING'), c => { c.beginPath(); c.arc(W*0.835, H*0.76, Math.min(W,H)*0.036, 0, Math.PI*2); c.fill(); });
+                Object.entries(DIVER_SLOTS).forEach(([id, sl]) => { if (sl.screen==='BOTTOM') this.drawDiverSprite(ctx, W*sl.nx, H*sl.ny, W, H, forceAll || (this.mode!==MODES.GAME_OVER && this.diverSlotId===id), this.grabTimer>0 && this.diverSlotId===id, this.diverFacing, this.bagPearls); });
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.9)'; ctx.roundRect(W*0.22,H*0.30,W*0.56,H*0.38,8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.11)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.48); ctx.font = `700 ${Math.floor(H*0.062)}px "Noto Sans TC", sans-serif`; ctx.fillText(`最高紀錄: ${this.highScore} | 按 GAME A / B 再玩一次`, W*0.5, H*0.61); ctx.restore(); }
+            }
             bindEvents() {
                 const bp = (id, fn) => {
                     const el = document.getElementById(id);
@@ -959,14 +1623,27 @@
         function syncStageDimensions() {
             const isRotated = document.body.classList.contains('rotated-landscape');
             if (isRotated && consoleStage) {
-                const rect = consoleStage.getBoundingClientRect();
-                const availW = Math.max(260, Math.floor(rect.width));
-                const availH = Math.max(320, Math.floor(rect.height));
+                const dock = document.querySelector('.cartridge-dock');
+                const dockBottom = dock ? dock.getBoundingClientRect().bottom : 0;
+                const vvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                const vvWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+
+                const availW = Math.max(260, Math.floor(vvWidth));
+                // 扣除上方導覽列實際高度與手機瀏覽器底部工具列安全留白 (16px)，避免旋轉後的右側被底部工具列遮擋
+                const availH = Math.max(300, Math.floor(vvHeight - dockBottom - 16));
+
+                consoleStage.style.height = `${availH}px`;
+                consoleStage.style.flex = 'none';
+
                 // 旋轉 90 度後，iframe 的原始寬度對應螢幕垂直高度(availH)，原始高度對應螢幕水平寬度(availW)
                 gameFrame.style.width = `${availH}px`;
                 gameFrame.style.height = `${availW}px`;
                 gameFrame.style.transform = 'translate(-50%, -50%) rotate(90deg)';
             } else {
+                if (consoleStage) {
+                    consoleStage.style.height = '';
+                    consoleStage.style.flex = '';
+                }
                 gameFrame.style.width = '';
                 gameFrame.style.height = '';
                 gameFrame.style.transform = '';
@@ -1007,6 +1684,10 @@
         });
 
         window.addEventListener('resize', syncStageDimensions);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', syncStageDimensions);
+            window.visualViewport.addEventListener('scroll', syncStageDimensions);
+        }
         if (window.ResizeObserver && consoleStage) {
             new ResizeObserver(syncStageDimensions).observe(consoleStage);
         }
