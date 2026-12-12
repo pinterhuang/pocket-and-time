@@ -44,6 +44,48 @@
             #gameDropdown .md-menu { left: 0; right: auto; }
         }
         /* Material Design 3 Outlined Select Dropdown */
+        .md-select-wrapper { position: relative; display: inline-flex; align-items: center; }
+        .md-select-trigger {
+            display: inline-flex; align-items: center; gap: 6px;
+            height: 34px; padding: 0 10px 0 12px;
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 8px;
+            font-family: 'Noto Sans TC', sans-serif; font-size: 0.76rem; font-weight: 700;
+            cursor: pointer; touch-action: manipulation; outline: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .md-select-trigger:hover { background: var(--md-sys-color-surface-container-high); border-color: var(--md-sys-color-on-surface); }
+        .md-select-wrapper.open .md-select-trigger {
+            border-color: var(--md-sys-color-primary);
+            box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+            background: var(--md-sys-color-surface-container-high);
+        }
+        .md-select-trigger .leading-icon { font-size: 18px; color: var(--md-sys-color-primary); flex-shrink: 0; }
+        .md-select-trigger .trigger-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 24vw; }
+        #langDropdown .trigger-text { max-width: 16vw; }
+        .md-select-trigger .trailing-icon { font-size: 18px; color: var(--md-sys-color-on-surface-variant); transition: transform 0.18s ease; flex-shrink: 0; }
+        .md-select-wrapper.open .trailing-icon { transform: rotate(180deg); color: var(--md-sys-color-primary); }
+        .md-menu {
+            position: absolute; top: calc(100% + 6px); right: 0;
+            min-width: 220px; max-height: 70vh; overflow-y: auto;
+            background: var(--md-sys-color-surface-container-high);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: 12px; padding: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.55);
+            display: none; flex-direction: column; gap: 2px; z-index: 90;
+        }
+        #langDropdown .md-menu { min-width: 168px; }
+        .md-select-wrapper.open .md-menu { display: flex; }
+        .md-menu-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            width: 100%; padding: 9px 12px; border: none; border-radius: 8px;
+            background: transparent; color: var(--md-sys-color-on-surface);
+            font-family: 'Noto Sans TC', sans-serif; font-size: 0.78rem; font-weight: 700;
+            text-align: left; cursor: pointer; touch-action: manipulation;
+        }
+        .md-menu-item:hover { background: rgba(255, 255, 255, 0.08); }
         .md-menu-item.selected { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
         .md-menu-item-left { display: flex; align-items: center; gap: 10px; }
         .md-menu-item-left .material-symbols-outlined { font-size: 18px; color: var(--md-sys-color-primary); }
