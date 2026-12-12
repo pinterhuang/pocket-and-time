@@ -116,9 +116,11 @@
         .booklet-body { padding: 14px 18px 20px 18px; overflow-y: auto; font-size: 0.84rem; line-height: 1.65; user-select: text; -webkit-user-select: text; }
         .manual-section { background: rgba(255, 252, 242, 0.75); border: 1px solid rgba(117, 96, 49, 0.35); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
         .manual-section h3 { color: #591c21; font-size: 0.92rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-        .manual-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.78rem; }
-        .manual-table th, .manual-table td { border: 1px solid rgba(117, 96, 49, 0.35); padding: 6px 8px; text-align: left; }
-        .manual-table th { background: rgba(89, 28, 33, 0.12); color: #3a1014; font-weight: 900; }
+        .manual-section p { color: #261b0e; }
+        .manual-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.78rem; color: #261b0e !important; }
+        .manual-table th, .manual-table td { border: 1px solid rgba(117, 96, 49, 0.45); padding: 6px 8px; text-align: left; color: #261b0e !important; }
+        .manual-table tr:nth-child(even) td { background: rgba(117, 96, 49, 0.06); }
+        .manual-table th { background: rgba(89, 28, 33, 0.16); color: #3a1014 !important; font-weight: 900; }
         .kbd-badge { display: inline-block; background: #2b241d; color: #ffd43b; font-family: 'Orbitron', monospace; font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; margin: 0 2px; }
         .trophy-summary-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(89, 28, 33, 0.12); border: 1px solid #8c723b; border-radius: 12px; padding: 8px 14px; margin-bottom: 12px; font-weight: 900; color: #3a1014; }
         .trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
@@ -346,16 +348,106 @@
                 tab_overview: 'Controls', tab_trophies: 'Trophies', ach_unlocked: 'ACHIEVEMENT UNLOCKED!', ach_progress: 'Unlocked Trophies',
                 game_cat: 'Cat & Mouse', game_chef: 'Octo-Chef', game_fire: 'Fire Brigade', game_diver: 'Pearl Diver',
                 game_astro: 'Astro Sweeper', game_fortress: 'Star Fortress', game_maze: 'Phantom Maze', game_boxing: 'Mecha Boxing',
-                overview_html: '<div class="manual-section"><h3>Hardware Buttons &amp; Guided Demo</h3><p><b>GAME A/B</b>: Standard / High-speed mode. <b>TIME</b>: Real-time clock &amp; demo. <b>SOUND</b>: 1-bit buzzer toggle. <b>ACL</b>: Full LCD segment test &amp; reset. Click <b>30s Guided Demo</b> above to watch an AI coach press the red hardware buttons live!</p></div>',
+                overview_html: `
+                    <div class="manual-section"><h3>Hardware Buttons &amp; System Keys</h3>
+                        <table class="manual-table">
+                            <tr><th>Button</th><th>Function</th><th>Shortcut</th></tr>
+                            <tr><td><b>GAME A / B</b></td><td>Start Standard Mode (A) or High-Speed Challenge Mode (B).</td><td><span class="kbd-badge">1</span> / <span class="kbd-badge">2</span></td></tr>
+                            <tr><td><b>TIME</b></td><td>Switch to real-time digital clock standby with live auto-demo.</td><td><span class="kbd-badge">T</span></td></tr>
+                            <tr><td><b>SOUND</b></td><td>Toggle 1-bit Piezo Buzzer retro square-wave sound effects.</td><td><span class="kbd-badge">M</span></td></tr>
+                            <tr><td><b>ACL</b></td><td>All-Clear hardware LCD segment test (displays 8888 &amp; all icons) and resets score.</td><td>Top Pin</td></tr>
+                        </table>
+                    </div>
+                    <div class="manual-section"><h3>Dual-Tier Difficulty Curve &amp; 30s Guided Demo</h3>
+                        <p>• <b>0 ~ 250 pts Comfort Zone:</b> Smooth S-curve pacing for beginners. Above <b>1,000 pts</b> enters Arcade Limit speed, raising the MISS-clear milestone from every 300 pts to every <b>500 pts</b>.<br>
+                        • <b>30s Guided Demo:</b> Click the blue <b>30s Guided Demo</b> button above to watch an AI coach demonstrate optimal moves while lighting up the red physical buttons live!</p>
+                    </div>`,
                 manuals: {
-                    cat: '<div class="manual-section"><h3>01. Cat &amp; Mouse (MODEL CM-82)</h3><p>Patrol the 4 corners (<span class="kbd-badge">▲▼◀▶</span>) to catch mice before they bite the central cheese (+10 pts; Golden Crown Mouse +30 pts). 3 MISSes end the game.</p></div>',
-                    chef: '<div class="manual-section"><h3>02. Octo-Chef (MODEL OC-81)</h3><p>Move across 4 lanes (<span class="kbd-badge">◀▶</span>). Catch falling food (+5 pts) or press <b>FLIP</b> (<span class="kbd-badge">Space</span>) to high-heat sear (+10 pts). Once fully cooked (solid dark), press <b>SERVE</b> (<span class="kbd-badge">X</span>) to plate (+20 pts).</p></div>',
-                    fire: '<div class="manual-section"><h3>03. Fire Brigade (MODEL FR-81)</h3><p>Move the rescue stretcher across 3 stations (<span class="kbd-badge">◀▶</span>) to bounce jumpers into the ambulance (+10 per bounce, +50 rescue; Game B bonus cats +30/+100).</p></div>',
-                    diver: '<div class="manual-section"><h3>04. Pearl Diver (MODEL PD-82 · Dual Screen)</h3><p>Dive from the top boat into the bottom cavern (<span class="kbd-badge">▲▼◀▶</span>), dodge octopus tentacles, press <b>GRAB</b> at the open giant clam (+15 pts, max 5 pearls), and return to the boat before O₂ runs out (+30/pearl +50 full bag bonus).</p></div>',
-                    astro: '<div class="manual-section"><h3>05. Astro Sweeper (MODEL AS-83)</h3><p>Dodge meteors, collect scrap (+10), fire <b>MAGNET</b> mid-air for double pull (+20), and launch from the left recycler (+30/item +40 full load).</p></div>',
-                    fortress: '<div class="manual-section"><h3>06. Star Fortress (MODEL SF-84)</h3><p>Blast UFOs (+15) and mothership cores (+25) with <b>FIRE</b>, and reflect enemy bolts into piercing super beams with <b>SHIELD</b> (+40 pts)!</p></div>',
-                    maze: '<div class="manual-section"><h3>07. Phantom Maze (MODEL PM-85 · Dual Screen)</h3><p>Climb stairs across attic &amp; dungeon floors to collect 3 keys for the chest (+100), and seal ghosts in the central corridor on your floor with <b>TRAP</b> (+50).</p></div>',
-                    boxing: '<div class="manual-section"><h3>08. Mecha Boxing (MODEL MB-86)</h3><p>Dodge hooks (<span class="kbd-badge">◀/▶</span>) or block chest beams (<span class="kbd-badge">▼</span>), counter dizzy openings with <b>JAB</b> (+20) to charge 4 bars, and unleash <b>UPPER</b> (+60) for a K.O. (+100)!</p></div>'
+                    cat: `
+                        <div class="manual-section"><h3>01. Cat &amp; Mouse (MODEL CM-82)</h3>
+                            <p>Hungry mice emerge from all four corner burrows aiming for the central cheese! Patrol the four shelf corners and catch each mouse on the final step before it takes a bite.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>Switch guard position between Upper Shelf (Top-Left / Top-Right) and Lower Shelf.</td></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Switch guard position between Left Side and Right Side.</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>Scoring &amp; Tips</h3>
+                            <p>• <b>Regular Mouse:</b> <b>+10 pts</b> per catch.<br>• <b>Golden Crown Mouse:</b> Wears a crown before moving; awards <b>+30 pts</b>!<br>• <b>MISS Rule:</b> Reaching the cheese counts as 1 MISS (3 MISSes = Game Over).</p>
+                        </div>`,
+                    chef: `
+                        <div class="manual-section"><h3>02. Octo-Chef (MODEL OC-81)</h3>
+                            <p>The mischievous Octopus Chef tosses fish, steaks, and shrimp into the air! Slide your frying pan across 4 lanes, sear the food until well-done, and plate it on the right.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Move Chef across the 4 cooking lanes.</td></tr>
+                                <tr><td><span class="kbd-badge">FLIP</span> (<span class="kbd-badge">Space</span>)</td><td><b>High-Heat Sear!</b> Instantly cooks food to solid black well-done and launches it upward (<b>+10 pts</b>; passive catch gives <b>+5 pts</b> &amp; +1 cook stage).</td></tr>
+                                <tr><td><span class="kbd-badge">SERVE</span> (<span class="kbd-badge">X</span>)</td><td><b>Plating Action!</b> When food is solid black (well-done) in mid/low air, press <b>SERVE</b> to toss onto the serving platter for <b>+20 pts</b>.</td></tr>
+                            </table>
+                        </div>`,
+                    fire: `
+                        <div class="manual-section"><h3>03. Fire Brigade (MODEL FR-81)</h3>
+                            <p>Residents and kittens are jumping from a burning building! Move the two firefighters' rescue stretcher across 3 stations to bounce victims 3 times safely into the ambulance.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Move stretcher between Left (1), Center (2), and Right (3) bounce stations.</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>Scoring &amp; Modes</h3>
+                            <p>• <b>Residents:</b> <b>+10 pts</b> per bounce, <b>+50 pts</b> upon entering the ambulance.<br>• <b>GAME B Bonus Kittens:</b> Appear in Game B mode; award <b>+30 pts</b> per bounce and <b>+100 pts</b> on rescue!</p>
+                        </div>`,
+                    diver: `
+                        <div class="manual-section"><h3>04. Pearl Diver (MODEL PD-82 · Dual Screen)</h3>
+                            <p><b>Clamshell Dual-LCD Adventure!</b> Dive from the surface boat (top screen) into the abyssal cavern (bottom screen) to harvest pearls before your O₂ runs out.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">▲▼◀▶</span></td><td>Swim freely across the 3×4 upper sea and lower cavern grid.</td></tr>
+                                <tr><td><span class="kbd-badge">GRAB</span> (<span class="kbd-badge">Space</span>)</td><td>Reach the bottom-right Giant Clam while open to collect a pearl (<b>+15 pts</b>, up to 5 pearls in bag).</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>Oxygen &amp; Banking Rules</h3>
+                            <p>• Return to the top-left boat before the <b>O₂ gauge</b> empties to refill oxygen and bank pearls (<b>+30 pts</b> each, plus <b>+50 pts</b> full 5-pearl bonus). Watch out for the octopus tentacles!</p>
+                        </div>`,
+                    astro: `
+                        <div class="manual-section"><h3>05. Astro Sweeper (MODEL AS-83)</h3>
+                            <p>Pilot your orbital collector across 5 space lanes, dodge flaming meteors, collect scrap bolts &amp; cells, and launch from the left dock to score.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Move between the Left Recycler Dock (Lane 0) and 4 Space Lanes (Lanes 1–4).</td></tr>
+                                <tr><td><span class="kbd-badge">MAGNET</span> (<span class="kbd-badge">Space</span>)</td><td>Fire a <b>Tractor Beam</b> mid-air for double points (<b>+20 pts</b> vs +10 passive), or launch cargo at Lane 0 (<b>+30 pts/item</b> + <b>+40 pts</b> full 4-item bonus).</td></tr>
+                            </table>
+                        </div>`,
+                    fortress: `
+                        <div class="manual-section"><h3>06. Star Fortress (MODEL SF-84)</h3>
+                            <p>Defend the sector against alien UFOs and the dreadnought mothership! Destroy all 3 mothership power cores to advance waves.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Strafe across 5 space lanes to dodge enemy plasma bolts.</td></tr>
+                                <tr><td><span class="kbd-badge">FIRE</span> (<span class="kbd-badge">Space</span>)</td><td>Shoot down UFOs (<b>+15 pts</b>) and damage top mothership cores (<b>+25 pts</b>).</td></tr>
+                                <tr><td><span class="kbd-badge">SHIELD</span> (<span class="kbd-badge">X</span>)</td><td><b>Deflector Shield!</b> Time it as an enemy bolt approaches to reflect a <b>Piercing Super Beam</b> dealing double core damage (<b>+40 pts</b>)!</td></tr>
+                            </table>
+                        </div>`,
+                    maze: `
+                        <div class="manual-section"><h3>07. Phantom Maze (MODEL PM-85 · Dual Screen)</h3>
+                            <p><b>Clamshell Dual-LCD Adventure!</b> Explore the Attic (top screen) and Dungeon (bottom screen), collect 3 golden keys, and unlock the grand treasure chest.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>Move horizontally between the 4 rooms on the current floor.</td></tr>
+                                <tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>Climb stairs at stairway rooms (Left, Center-Left, Right) between floors.</td></tr>
+                                <tr><td><span class="kbd-badge">TRAP</span> (<span class="kbd-badge">Space</span>)</td><td><b>Iron Gate Seal!</b> Drop the iron portcullis when a ghost is in the central corridor on your floor to seal it (<b>+50 pts</b>). Open the Attic chest with 3 keys for <b>+100 pts</b>!</td></tr>
+                            </table>
+                        </div>`,
+                    boxing: `
+                        <div class="manual-section"><h3>08. Mecha Boxing (MODEL MB-86)</h3>
+                            <p>First-person mechanical boxing ring! Read the champion robot's windups, dodge or guard, and charge 4 bars to unleash a knockout uppercut.</p>
+                            <table class="manual-table">
+                                <tr><th>Control</th><th>Action</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td><b>Dodge:</b> Press <span class="kbd-badge">▶</span> when boss winds up its left hook; press <span class="kbd-badge">◀</span> against its right hook.</td></tr>
+                                <tr><td><span class="kbd-badge">▼ GUARD</span></td><td><b>High Guard:</b> Block when the boss charges its chest plasma beam.</td></tr>
+                                <tr><td><span class="kbd-badge">JAB</span> (<span class="kbd-badge">Space</span>)</td><td>Counter-punch dizzy openings (<b>+20 pts</b>; +10 normal) to fill 1 bar of <b>UPPER PWR</b>.</td></tr>
+                                <tr><td><span class="kbd-badge">UPPER</span> (<span class="kbd-badge">X</span>)</td><td>At 4 bars (<b>UPPER READY!</b>), deal 3 Boss HP damage (<b>+60 pts</b>; <b>+100 pts</b> on <b>K.O.</b>).</td></tr>
+                            </table>
+                        </div>`
                 },
                 ach: {
                     cat_100: { title: 'Cheese Guardian', desc: 'Score 100 pts in Cat & Mouse' }, cat_gold: { title: 'Golden Hunter', desc: 'Catch a Golden Mouse' },
@@ -369,80 +461,245 @@
                 }
             },
             'ja': {
-                manual_btn: '説明書', manual_title: 'RETROTRON POCKET & TIME · 公式オンライン説明書', training_btn: '30秒操作デモ',
+                manual_btn: '説明書', manual_title: 'RETROTRON POCKET & TIME · 八合一公式オンライン説明書', training_btn: '30秒操作デモ',
                 rotate_to_land: '横画面回転', rotate_to_port: '縦画面に戻す', haptic_on: '振動：オン', haptic_off: '振動：オフ',
                 tab_overview: '共通操作', tab_trophies: '実績トロフィー', ach_unlocked: '実績解除！', ach_progress: '解除済みトロフィー',
                 game_cat: 'キャット＆マウス', game_chef: 'オクトシェフ', game_fire: 'ファイアレスキュー', game_diver: 'パールダイバー',
                 game_astro: 'アストロスイーパー', game_fortress: 'スターフォートレス', game_maze: 'ファントムメイズ', game_boxing: 'メカボクシング',
-                overview_html: '<div class="manual-section"><h3>基本操作</h3><p><b>GAME A/B</b>で開始、<b>TIME</b>で時計表示、<b>SOUND</b>で電子音切替。上の「<b>30秒操作デモ</b>」でAI実演が見られます。</p></div>',
+                overview_html: `
+                    <div class="manual-section"><h3>本体ボタン・共通システム説明</h3>
+                        <table class="manual-table">
+                            <tr><th>ボタン名</th><th>機能説明</th><th>ショートカット</th></tr>
+                            <tr><td><b>GAME A / B</b></td><td>標準モード（A）または高速チャレンジモード（B）を開始します。</td><td><span class="kbd-badge">1</span> / <span class="kbd-badge">2</span></td></tr>
+                            <tr><td><b>TIME</b></td><td>現在時刻のデジタル時計モード（自動デモ再生付き）に切り替えます。</td><td><span class="kbd-badge">T</span></td></tr>
+                            <tr><td><b>SOUND</b></td><td>1-bit 圧電ブザーのレトロ電子音のオン／オフを切り替えます。</td><td><span class="kbd-badge">M</span></td></tr>
+                            <tr><td><b>ACL</b></td><td>全液晶セグメント点灯テスト（8888表示）を行いスコアをリセットします。</td><td>上部ピン</td></tr>
+                        </table>
+                    </div>
+                    <div class="manual-section"><h3>二段階難易度カーブと30秒操作デモ</h3>
+                        <p>• <b>0〜250点 快適ゾーン：</b>緩やかなS字カーブで初心者でも安心。<b>1,000点以上</b>でアーケード限界速度へ突入し、MISS消去条件が300点ごとから<b>500点ごと</b>に変化します。<br>
+                        • <b>30秒操作デモ：</b>上の青い「<b>30秒操作デモ</b>」を押すと、AIコーチが赤い物理ボタンを光らせながら実演します！</p>
+                    </div>`,
                 manuals: {
-                    cat: '<div class="manual-section"><h3>01. キャット＆マウス</h3><p>四隅を移動してネズミを捕獲（+10点、黄金ネズミ+30点）。</p></div>',
-                    chef: '<div class="manual-section"><h3>02. オクトシェフ</h3><p>食材を受け止め、<b>FLIP</b>で強火焼き、焼けたら<b>SERVE</b>で盛り付け（+20点）。</p></div>',
-                    fire: '<div class="manual-section"><h3>03. ファイアレスキュー</h3><p>3つの位置で救助者をバウンドさせ右の救急車へ運びます。</p></div>',
-                    diver: '<div class="manual-section"><h3>04. パールダイバー</h3><p>上下2画面連動：タコの足を避け<b>GRAB</b>で真珠を採り、酸素切れ前に船へ戻ろう。</p></div>',
-                    astro: '<div class="manual-section"><h3>05. アストロスイーパー</h3><p>隕石を避け<b>MAGNET</b>でパーツ吸引、左端から発射して精算。</p></div>',
-                    fortress: '<div class="manual-section"><h3>06. スターフォートレス</h3><p><b>FIRE</b>で母艦コアを破壊し、<b>SHIELD</b>で敵レーザーを反射！</p></div>',
-                    maze: '<div class="manual-section"><h3>07. ファントムメイズ</h3><p>2画面迷宮で鍵3つを集め宝箱を開け、同じ階の幽霊を<b>TRAP</b>で封印。</p></div>',
-                    boxing: '<div class="manual-section"><h3>08. メカボクシング</h3><p>相手の予備動作を見て回避・防御し、<b>JAB</b>連打でゲージを溜め<b>UPPER</b>でKO！</p></div>'
+                    cat: `
+                        <div class="manual-section"><h3>01. キャット＆マウス (MODEL CM-82)</h3>
+                            <p>四隅のネズミ穴から現れるネズミを中央のチーズに届く直前で捕獲しましょう！</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>上段（左上・右上）と下段（左下・右下）の守備位置を切り替えます。</td></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>左側と右側の守備位置を切り替えます。</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>スコア・攻略のコツ</h3>
+                            <p>• <b>通常ネズミ：</b>捕獲で <b>+10点</b>。<br>• <b>王冠ゴールデンネズミ：</b>捕獲で <b>+30点</b>！<br>• <b>ミス判定：</b>チーズをかじられると1 MISS（3回でゲームオーバー）。</p>
+                        </div>`,
+                    chef: `
+                        <div class="manual-section"><h3>02. オクトシェフ (MODEL OC-81)</h3>
+                            <p>タコ料理長が放り投げる魚やステーキをフライパンで受け止め、こんがり焼いて右のお皿に盛り付けよう！</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>4つのレーン間でシェフを左右に移動します。</td></tr>
+                                <tr><td><span class="kbd-badge">FLIP</span> (<span class="kbd-badge">Space</span>)</td><td><b>強火あおぎ！</b>低い位置の食材を一気に真っ黒（完熟）に焼き上げて弾き返します（<b>+10点</b>／通常受け止めは+5点）。</td></tr>
+                                <tr><td><span class="kbd-badge">SERVE</span> (<span class="kbd-badge">X</span>)</td><td><b>盛り付け！</b>真っ黒に焼けた食材を <b>SERVE</b> で右のお皿へ飛ばすと <b>+20点</b>！</td></tr>
+                            </table>
+                        </div>`,
+                    fire: `
+                        <div class="manual-section"><h3>03. ファイアレスキュー (MODEL FR-81)</h3>
+                            <p>火災ビルから飛び降りる住民を救助ネット（3か所）で3回バウンドさせ、右の救急車へ運びましょう。</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>左・中央・右の3つの救助ポジションへ移動します。</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>スコア・モード違い</h3>
+                            <p>• <b>住民救助：</b>バウンド毎に <b>+10点</b>、救急車到着で <b>+50点</b>。<br>• <b>GAME B 限定子猫：</b>バウンド <b>+30点</b>、救急車到着で <b>+100点</b>！</p>
+                        </div>`,
+                    diver: `
+                        <div class="manual-section"><h3>04. パールダイバー (MODEL PD-82 · 上下2画面連動)</h3>
+                            <p><b>上下2画面クラムシェル機！</b>上画面のボートから下画面の深海洞窟へ潜り、大シャコガイの真珠を採って酸素切れ前に船へ戻ろう。</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">▲▼◀▶</span></td><td>上画面の海面と下画面の深海（3層×4列）を自由に泳ぎます。</td></tr>
+                                <tr><td><span class="kbd-badge">GRAB</span> (<span class="kbd-badge">Space</span>)</td><td>右下の大シャコガイが開いている時に押して真珠を採取（<b>+15点</b>、最大5個まで所持可能）。</td></tr>
+                            </table>
+                        </div>
+                        <div class="manual-section"><h3>酸素と精算ルール</h3>
+                            <p>• 左上のボートへ戻ると <b>O₂ 酸素ゲージ</b>が全快し、真珠1個につき <b>+30点</b>（5個満タン帰還でさらに <b>+50点</b>ボーナス）！タコの足に注意！</p>
+                        </div>`,
+                    astro: `
+                        <div class="manual-section"><h3>05. アストロスイーパー (MODEL AS-83)</h3>
+                            <p>5つの宇宙レーンを移動して隕石を避け、ネジやバッテリーを回収して左端の回収ドックから発射精算します。</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>左端の回収ドック（0番）と4本の宇宙レーン（1〜4番）を移動します。</td></tr>
+                                <tr><td><span class="kbd-badge">MAGNET</span> (<span class="kbd-badge">Space</span>)</td><td>空中で<b>磁力トラクタービーム</b>を発射し2倍得点で吸引（<b>+20点</b>）、左端0番で押すと回収カプセル発射（1個<b>+30点</b>＋4個満タン<b>+40点</b>）。</td></tr>
+                            </table>
+                        </div>`,
+                    fortress: `
+                        <div class="manual-section"><h3>06. スターフォートレス (MODEL SF-84)</h3>
+                            <p>防衛戦闘機を操りUFO編隊と上部の巨大母艦を迎撃！母艦の3つのコアを破壊すると次のウェーブへ進みます。</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>5レーンを左右に移動して敵のレーザー弾を回避します。</td></tr>
+                                <tr><td><span class="kbd-badge">FIRE</span> (<span class="kbd-badge">Space</span>)</td><td>レーザー発射でUFO撃墜（<b>+15点</b>）・母艦コア攻撃（<b>+25点</b>）。</td></tr>
+                                <tr><td><span class="kbd-badge">SHIELD</span> (<span class="kbd-badge">X</span>)</td><td><b>反射シールド！</b>敵弾の着弾直前に展開すると<b>貫通スーパービーム</b>として跳ね返し、コアに2倍ダメージ（<b>+40点</b>）！</td></tr>
+                            </table>
+                        </div>`,
+                    maze: `
+                        <div class="manual-section"><h3>07. ファントムメイズ (MODEL PM-85 · 上下2画面連動)</h3>
+                            <p><b>上下2画面クラムシェル機！</b>屋根裏（上画面）と地下牢（下画面）を探索し、3本の黄金の鍵を集めて宝箱を開けよう。</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>同じ階の4つの部屋を左右に移動します。</td></tr>
+                                <tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>階段のある部屋（左端・中央左・右端）で上下階を移動します。</td></tr>
+                                <tr><td><span class="kbd-badge">TRAP</span> (<span class="kbd-badge">Space</span>)</td><td><b>鉄格子トラップ！</b>同じ階の中央通路にいる幽霊を鉄格子で封印（<b>+50点</b>）。鍵3本で屋根裏の宝箱を開けると <b>+100点</b>！</td></tr>
+                            </table>
+                        </div>`,
+                    boxing: `
+                        <div class="manual-section"><h3>08. メカボクシング (MODEL MB-86)</h3>
+                            <p>一人称視点のロボット拳闘リング！王者の予備動作を見極めて回避・ガードし、4ゲージ溜めて必殺アッパーを叩き込め！</p>
+                            <table class="manual-table">
+                                <tr><th>操作</th><th>説明</th></tr>
+                                <tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td><b>左右ダッキング：</b>相手が左腕を上げたら <span class="kbd-badge">▶</span>、右腕を上げたら <span class="kbd-badge">◀</span> で回避。</td></tr>
+                                <tr><td><span class="kbd-badge">▼ GUARD</span></td><td><b>ハイガード：</b>相手が胸のビーム砲をチャージしたら防御。</td></tr>
+                                <tr><td><span class="kbd-badge">JAB</span> (<span class="kbd-badge">Space</span>)</td><td>相手の空振り硬直（DIZZY）にカウンター（<b>+20点</b>／通常+10点）を当ててエネルギー蓄積。</td></tr>
+                                <tr><td><span class="kbd-badge">UPPER</span> (<span class="kbd-badge">X</span>)</td><td>4ゲージ満タン（<b>UPPER READY!</b>）で3ダメージの昇龍拳（<b>+60点</b>／<b>K.O.</b>達成でさらに <b>+100点</b>）。</td></tr>
+                            </table>
+                        </div>`
                 },
-                ach: {}
+                ach: {
+                    cat_100: { title: 'チーズの守護者', desc: 'キャット＆マウスで100点達成' }, cat_gold: { title: '黄金ハンター', desc: '王冠ゴールデンネズミを捕獲' },
+                    chef_150: { title: '五つ星オクトシェフ', desc: 'オクトシェフで150点達成' }, chef_sear: { title: '強火あおぎ達人', desc: 'FLIPで食材を一気に焼き上げる' },
+                    fire_150: { title: '奇跡の救助隊', desc: 'ファイアレスキューで150点達成' }, fire_cat: { title: '子猫の恩人', desc: 'GAME Bで子猫を救急車へ救助' },
+                    diver_150: { title: '深海トレジャー王', desc: 'パールダイバーで150点達成' }, diver_full: { title: '真珠満タン帰還', desc: '真珠を5個同時にボートへ持ち帰る' },
+                    astro_150: { title: '軌道スイーパー', desc: 'アストロスイーパーで150点達成' }, astro_magnet: { title: 'トラクター名手', desc: 'MAGNETで空中パーツを吸引' },
+                    fortress_wave: { title: '母艦撃墜王', desc: '母艦のコアを全破壊してウェーブ突破' }, fortress_deflect: { title: 'シールド反射師', desc: 'SHIELDで敵レーザーを跳ね返す' },
+                    maze_chest: { title: '古堡のトレジャーハンター', desc: '鍵を3本集めて大宝箱を開封' }, maze_seal: { title: '鉄格子エクソシスト', desc: 'TRAPで通路の幽霊を封印' },
+                    boxing_ko: { title: 'ヘビー級メカ王者', desc: 'メカボクシングでK.O.勝利' }, boxing_upper: { title: '昇龍アッパー奥義', desc: '4ゲージ消費のUPPERを命中させる' }
+                }
             },
             'ko': {
-                manual_btn: '설명서', manual_title: 'RETROTRON POCKET & TIME · 공식 온라인 설명서', training_btn: '30초 조작 시범',
+                manual_btn: '설명서', manual_title: 'RETROTRON POCKET & TIME · 8합1 공식 온라인 설명서', training_btn: '30초 조작 시범',
                 rotate_to_land: '가로 회전', rotate_to_port: '세로 복귀', haptic_on: '진동: 켜짐', haptic_off: '진동: 꺼짐',
                 tab_overview: '공통 조작', tab_trophies: '업적 트로피', ach_unlocked: '업적 달성!', ach_progress: '달성한 트로피',
                 game_cat: '고양이와 쥐', game_chef: '문어 셰프', game_fire: '소방 구조대', game_diver: '심해 다이버',
                 game_astro: '우주 청소부', game_fortress: '스타 포트리스', game_maze: '고성 유령 미로', game_boxing: '메카 복싱',
-                overview_html: '<div class="manual-section"><h3>기본 조작</h3><p><b>GAME A/B</b> 시작, <b>TIME</b> 시계, <b>SOUND</b> 사운드 토글. 상단의 <b>30초 조작 시범</b>을 눌러 AI 시연을 확인하세요.</p></div>',
+                overview_html: `
+                    <div class="manual-section"><h3>본체 버튼 및 공통 시스템</h3>
+                        <table class="manual-table">
+                            <tr><th>버튼</th><th>기능 설명</th><th>단축키</th></tr>
+                            <tr><td><b>GAME A / B</b></td><td>표준 모드(A) 또는 고속 도전 모드(B)를 시작합니다.</td><td><span class="kbd-badge">1</span> / <span class="kbd-badge">2</span></td></tr>
+                            <tr><td><b>TIME</b></td><td>현재 시각 디지털 시계 및 자동 데모 모드로 전환합니다.</td><td><span class="kbd-badge">T</span></td></tr>
+                            <tr><td><b>SOUND</b></td><td>1-bit 피에조 부저 레트로 사운드 켜기/끄기.</td><td><span class="kbd-badge">M</span></td></tr>
+                            <tr><td><b>ACL</b></td><td>전체 LCD 세그먼트 점등 테스트(8888 표시) 및 점수 초기화.</td><td>상단 핀</td></tr>
+                        </table>
+                    </div>
+                    <div class="manual-section"><h3>2단계 난이도 곡선 및 30초 조작 시범</h3>
+                        <p>• <b>0~250점 초보자 구간:</b> 완만한 S자 곡선으로 쉽게 적응할 수 있으며, <b>1,000점 이상</b>부터 아케이드 최고 속도에 돌입하고 MISS 초기화 기준이 300점에서 <b>500점마다</b>로 상향됩니다.<br>
+                        • <b>30초 조작 시범:</b> 상단의 파란색 <b>30초 조작 시범</b> 버튼을 누르면 AI 코치가 빨간 물리 버튼을 누르며 직접 시연합니다!</p>
+                    </div>`,
                 manuals: {
-                    cat: '<div class="manual-section"><h3>01. 고양이와 쥐</h3><p>네 모서리를 순찰하며 치즈에 닿기 전 쥐를 잡으세요 (+10점, 황금 쥐 +30점).</p></div>',
-                    chef: '<div class="manual-section"><h3>02. 문어 셰프</h3><p>재료를 받아 <b>FLIP</b>으로 익힌 뒤 <b>SERVE</b>로 접시에 담아 +20점을 획득하세요.</p></div>',
-                    fire: '<div class="manual-section"><h3>03. 소방 구조대</h3><p>3개 위치에서 구조대를 이동해 구급차까지 튕겨 보내세요.</p></div>',
-                    diver: '<div class="manual-section"><h3>04. 심해 다이버</h3><p>상하 듀얼 화면: 문어 다리를 피해 <b>GRAB</b>으로 진주를 채취하고 배로 귀환하세요.</p></div>',
-                    astro: '<div class="manual-section"><h3>05. 우주 청소부</h3><p>운석을 피하고 <b>MAGNET</b>으로 부품을 당겨 왼쪽 회수선에서 발사하세요.</p></div>',
-                    fortress: '<div class="manual-section"><h3>06. 스타 포트리스</h3><p><b>FIRE</b>로 모함 코어를 파괴하고 <b>SHIELD</b>로 적 레이저를 반사하세요!</p></div>',
-                    maze: '<div class="manual-section"><h3>07. 고성 유령 미로</h3><p>열쇠 3개로 보물상자를 열고 같은 층 유령을 <b>TRAP</b> 철문으로 봉인하세요.</p></div>',
-                    boxing: '<div class="manual-section"><h3>08. 메카 복싱</h3><p>회피 및 방어 후 <b>JAB</b> 연타로 게이지를 모아 <b>UPPER</b> 어퍼컷으로 KO!</p></div>'
+                    cat: `<div class="manual-section"><h3>01. 고양이와 쥐 (MODEL CM-82)</h3><p>네 모서리 쥐구멍에서 나오는 쥐들이 중앙 치즈에 닿기 전에 잡으세요!</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>위층과 아래층 수비 위치를 전환합니다.</td></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>왼쪽과 오른쪽 수비 위치를 전환합니다.</td></tr></table></div><div class="manual-section"><h3>점수 규칙</h3><p>• <b>일반 쥐:</b> +10점 / <b>황금 왕관 쥐:</b> +30점 / <b>치즈 도달:</b> 1 MISS (3회 누적 시 종료)</p></div>`,
+                    chef: `<div class="manual-section"><h3>02. 문어 셰프 (MODEL OC-81)</h3><p>문어 주방장이 던지는 재료를 프라이팬으로 받아 익힌 뒤 오른쪽 접시에 담아내세요!</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>4개 레인 사이로 셰프를 좌우 이동합니다.</td></tr><tr><td><span class="kbd-badge">FLIP</span> (<span class="kbd-badge">Space</span>)</td><td><b>센불 볶기!</b> 재료를 즉시 완전히 익혀(검은색) 위로 튕겨 올립니다 (<b>+10점</b>, 일반 받기 +5점).</td></tr><tr><td><span class="kbd-badge">SERVE</span> (<span class="kbd-badge">X</span>)</td><td>완전히 익은 재료를 오른쪽 접시로 플레이팅하여 <b>+20점</b> 획득!</td></tr></table></div>`,
+                    fire: `<div class="manual-section"><h3>03. 소방 구조대 (MODEL FR-81)</h3><p>불타는 건물에서 뛰어내리는 주민들을 구조대로 3번 튕겨 오른쪽 구급차로 안전하게 이송하세요.</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>왼쪽·중앙·오른쪽 3개 구조 지점으로 이동합니다.</td></tr></table></div><div class="manual-section"><h3>점수 규칙</h3><p>• <b>주민 구조:</b> 바운드당 +10점, 구급차 탑승 시 +50점 / <b>GAME B 보너스 고양이:</b> 바운드당 +30점, 탑승 시 +100점!</p></div>`,
+                    diver: `<div class="manual-section"><h3>04. 심해 다이버 (MODEL PD-82 · 듀얼 스크린)</h3><p>상단 보트에서 하단 심해 동굴로 잠수해 대왕조개의 진주를 채취하고 산소가 떨어지기 전에 귀환하세요.</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">▲▼◀▶</span></td><td>상하 화면의 3×4 해역 격자를 자유롭게 헤엄칩니다.</td></tr><tr><td><span class="kbd-badge">GRAB</span> (<span class="kbd-badge">Space</span>)</td><td>우측 하단 대왕조개가 열렸을 때 진주 채취 (<b>+15점</b>, 최대 5개 소지).</td></tr></table></div><div class="manual-section"><h3>산소 및 정산</h3><p>• 좌측 상단 보트로 돌아가면 <b>O₂</b>가 충전되고 진주 1개당 <b>+30점</b>(5개 만재 시 <b>+50점</b> 보너스)을 획득합니다.</p></div>`,
+                    astro: `<div class="manual-section"><h3>05. 우주 청소부 (MODEL AS-83)</h3><p>5개 우주 항로를 오가며 운석을 피하고 부품을 수집해 왼쪽 회수선에서 발사 정산하세요.</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>좌측 회수선(0번)과 4개 우주 항로(1~4번) 사이를 이동합니다.</td></tr><tr><td><span class="kbd-badge">MAGNET</span> (<span class="kbd-badge">Space</span>)</td><td>공중 부품을 2배 점수로 끌어당기거나(<b>+20점</b>), 0번 도크에서 화물을 발사 정산(개당 <b>+30점</b> + 4개 만재 <b>+40점</b>).</td></tr></table></div>`,
+                    fortress: `<div class="manual-section"><h3>06. 스타 포트리스 (MODEL SF-84)</h3><p>UFO 편대와 상단 거대 모함을 격파하세요! 모함의 3개 코어를 파괴하면 다음 웨이브로 진출합니다.</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>5개 항로에서 적 레이저를 좌우 회피합니다.</td></tr><tr><td><span class="kbd-badge">FIRE</span> (<span class="kbd-badge">Space</span>)</td><td>UFO 격추(+15점) 및 모함 코어 폭격(+25점).</td></tr><tr><td><span class="kbd-badge">SHIELD</span> (<span class="kbd-badge">X</span>)</td><td><b>반사 실드!</b> 적탄이 닿기 직전 발동 시 <b>관통 슈퍼 빔</b>으로 반사해 코어에 2배 피해(<b>+40점</b>)!</td></tr></table></div>`,
+                    maze: `<div class="manual-section"><h3>07. 고성 유령 미로 (MODEL PM-85 · 듀얼 스크린)</h3><p>다락방(상단)과 지하감옥(하단)을 탐험해 황금 열쇠 3개를 모아 보물상자를 여세요!</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>현재 층의 4개 방 사이를 좌우 이동합니다.</td></tr><tr><td><span class="kbd-badge">▲</span> / <span class="kbd-badge">▼</span></td><td>계단이 있는 방(좌측·중앙좌·우측)에서 위아래 층으로 이동합니다.</td></tr><tr><td><span class="kbd-badge">TRAP</span> (<span class="kbd-badge">Space</span>)</td><td><b>철창 봉인!</b> 같은 층 중앙 복도에 있는 유령을 철창으로 가두면 <b>+50점</b>! 열쇠 3개로 상자 개봉 시 <b>+100점</b>!</td></tr></table></div>`,
+                    boxing: `<div class="manual-section"><h3>08. 메카 복싱 (MODEL MB-86)</h3><p>1인칭 로봇 복싱 링! 챔피언의 예비 동작을 보고 회피·방어한 뒤 4칸 에너지를 모아 필살 어퍼컷을 날리세요!</p><table class="manual-table"><tr><th>조작</th><th>설명</th></tr><tr><td><span class="kbd-badge">◀</span> / <span class="kbd-badge">▶</span></td><td>상대가 왼팔을 들면 <span class="kbd-badge">▶</span>, 오른팔을 들면 <span class="kbd-badge">◀</span> 으로 회피.</td></tr><tr><td><span class="kbd-badge">▼ GUARD</span></td><td>상대가 가슴 플라즈마 빔을 충전할 때 가드 방어.</td></tr><tr><td><span class="kbd-badge">JAB</span> (<span class="kbd-badge">Space</span>)</td><td>상대 빈틈(DIZZY)에 카운터 잽(<b>+20점</b>)을 적중시켜 에너지 충전.</td></tr><tr><td><span class="kbd-badge">UPPER</span> (<span class="kbd-badge">X</span>)</td><td>4칸 완충(<b>UPPER READY!</b>) 시 3 데미지 필살 어퍼컷(<b>+60점</b> / <b>K.O.</b> 시 <b>+100점</b>).</td></tr></table></div>`
                 },
-                ach: {}
+                ach: {
+                    cat_100: { title: '치즈 수호자', desc: '고양이와 쥐 100점 달성' }, cat_gold: { title: '황금 사냥꾼', desc: '황금 왕관 쥐 포획' },
+                    chef_150: { title: '5성 문어 셰프', desc: '문어 셰프 150점 달성' }, chef_sear: { title: '센불 볶기 달인', desc: 'FLIP으로 재료 즉시 조리' },
+                    fire_150: { title: '기적의 구조대', desc: '소방 구조대 150점 달성' }, fire_cat: { title: '고양이 영웅', desc: 'GAME B에서 보너스 고양이 구조' },
+                    diver_150: { title: '심해 보물왕', desc: '심해 다이버 150점 달성' }, diver_full: { title: '진주 만선 귀환', desc: '진주 5개를 한 번에 보트로 운반' },
+                    astro_150: { title: '궤도 청소부', desc: '우주 청소부 150점 달성' }, astro_magnet: { title: '트랙터 에이스', desc: 'MAGNET으로 공중 부품 흡인' },
+                    fortress_wave: { title: '모함 격추왕', desc: '모함 코어 전체 파괴 후 웨이브 돌파' }, fortress_deflect: { title: '실드 반사 마스터', desc: 'SHIELD로 적 레이저 반사 성공' },
+                    maze_chest: { title: '고성 보물 사냥꾼', desc: '열쇠 3개로 중앙 보물상자 개봉' }, maze_seal: { title: '철창 퇴마사', desc: 'TRAP으로 복도의 유령 봉인' },
+                    boxing_ko: { title: '헤비급 메카 챔피언', desc: '메카 복싱에서 K.O. 승리 달성' }, boxing_upper: { title: '승룡 어퍼컷 오의', desc: '4칸 풀충전 UPPER 적중' }
+                }
             },
             'fr': {
-                manual_btn: 'Manuel', manual_title: 'RETROTRON POCKET & TIME · Manuel Officiel', training_btn: 'Démo 30s',
-                rotate_to_land: 'Rotation 90°', rotate_to_port: 'Portrait', haptic_on: 'Vibration: ON', haptic_off: 'Vibration: OFF',
+                manual_btn: 'Manuel', manual_title: 'RETROTRON POCKET & TIME · Manuel Officiel 8-en-1', training_btn: 'Démo 30s',
+                rotate_to_land: 'Rotation 90°', rotate_to_port: 'Portrait', haptic_on: 'Vibration : ON', haptic_off: 'Vibration : OFF',
                 tab_overview: 'Commandes', tab_trophies: 'Trophées', ach_unlocked: 'SUCCÈS DÉBLOQUÉ !', ach_progress: 'Trophées débloqués',
                 game_cat: 'Chat & Souris', game_chef: 'Octo-Chef', game_fire: 'Brigade Feu', game_diver: 'Plongeur Perles',
                 game_astro: 'Astro Nettoyeur', game_fortress: 'Forteresse Stellaire', game_maze: 'Labyrinthe Fantôme', game_boxing: 'Méca Boxe',
-                overview_html: '<div class="manual-section"><h3>Commandes</h3><p><b>GAME A/B</b> : Démarrer. <b>TIME</b> : Horloge. <b>SOUND</b> : Son 1-bit. Cliquez sur <b>Démo 30s</b> pour voir la démonstration IA.</p></div>',
+                overview_html: `
+                    <div class="manual-section"><h3>Boutons Matériels &amp; Système</h3>
+                        <table class="manual-table">
+                            <tr><th>Bouton</th><th>Fonction</th><th>Raccourci</th></tr>
+                            <tr><td><b>GAME A / B</b></td><td>Lance le mode Standard (A) ou le mode Rapide (B).</td><td><span class="kbd-badge">1</span> / <span class="kbd-badge">2</span></td></tr>
+                            <tr><td><b>TIME</b></td><td>Affiche l’horloge numérique en temps réel avec démo automatique.</td><td><span class="kbd-badge">T</span></td></tr>
+                            <tr><td><b>SOUND</b></td><td>Active ou coupe le buzzer piézoélectrique 1-bit.</td><td><span class="kbd-badge">M</span></td></tr>
+                            <tr><td><b>ACL</b></td><td>Test complet des segments LCD (8888) et réinitialisation du score.</td><td>Broche</td></tr>
+                        </table>
+                    </div>
+                    <div class="manual-section"><h3>Courbe de Difficulté &amp; Démo Guidée 30s</h3>
+                        <p>• <b>0 ~ 250 pts :</b> Progression douce en courbe en S. Au-delà de <b>1 000 pts</b>, la vitesse arcade maximale s’active et l’effacement des MISS passe de 300 à tous les <b>500 pts</b>.<br>
+                        • <b>Démo 30s :</b> Cliquez sur <b>Démo 30s</b> ci-dessus pour voir un coach IA illuminer les boutons rouges en direct !</p>
+                    </div>`,
                 manuals: {
-                    cat: '<div class="manual-section"><h3>01. Chat &amp; Souris</h3><p>Patrouillez les 4 coins pour attraper les souris (+10 pts, souris dorée +30 pts).</p></div>',
-                    chef: '<div class="manual-section"><h3>02. Octo-Chef</h3><p>Saisissez avec <b>FLIP</b> puis dressez avec <b>SERVE</b> (+20 pts).</p></div>',
-                    fire: '<div class="manual-section"><h3>03. Brigade Feu</h3><p>Déplacez le trampoline sur 3 positions jusqu’à l’ambulance.</p></div>',
-                    diver: '<div class="manual-section"><h3>04. Plongeur Perles</h3><p>Évitez la pieuvre, appuyez sur <b>GRAB</b> et remontez avant la fin de l’O₂.</p></div>',
-                    astro: '<div class="manual-section"><h3>05. Astro Nettoyeur</h3><p>Évitez les météores, attirez les pièces avec <b>MAGNET</b> et lancez à gauche.</p></div>',
-                    fortress: '<div class="manual-section"><h3>06. Forteresse Stellaire</h3><p>Tirez avec <b>FIRE</b> et renvoyez les lasers ennemis avec <b>SHIELD</b>.</p></div>',
-                    maze: '<div class="manual-section"><h3>07. Labyrinthe Fantôme</h3><p>Récupérez 3 clés pour le coffre et piégez les fantômes avec <b>TRAP</b>.</p></div>',
-                    boxing: '<div class="manual-section"><h3>08. Méca Boxe</h3><p>Esquivez, chargez 4 barres avec <b>JAB</b> et lancez <b>UPPER</b> pour le K.O. !</p></div>'
+                    cat: `<div class="manual-section"><h3>01. Chat &amp; Souris (MODEL CM-82)</h3><p>Patrouillez les 4 coins (<span class="kbd-badge">▲▼◀▶</span>) pour attraper les souris avant qu’elles ne mangent le fromage central (+10 pts ; Souris Dorée à couronne +30 pts ; 3 MISS = Fin).</p></div>`,
+                    chef: `<div class="manual-section"><h3>02. Octo-Chef (MODEL OC-81)</h3><p>Déplacez la poêle (<span class="kbd-badge">◀▶</span>), saisissez à feu vif avec <b>FLIP</b> (<span class="kbd-badge">Space</span>, +10 pts) puis dressez les plats cuits (noirs) avec <b>SERVE</b> (<span class="kbd-badge">X</span>, +20 pts).</p></div>`,
+                    fire: `<div class="manual-section"><h3>03. Brigade Feu (MODEL FR-81)</h3><p>Déplacez le brancard sur 3 positions (<span class="kbd-badge">◀▶</span>) pour faire rebondir les rescapés 3 fois jusqu’à l’ambulance (+10/rebond, +50 sauvetage ; chatons bonus Game B +30/+100).</p></div>`,
+                    diver: `<div class="manual-section"><h3>04. Plongeur Perles (MODEL PD-82 · Double Écran)</h3><p>Plongez du bateau supérieur vers la grotte inférieure (<span class="kbd-badge">▲▼◀▶</span>), évitez la pieuvre, appuyez sur <b>GRAB</b> devant la palourde ouverte (+15 pts, max 5) et remontez avant la fin de l’O₂ (+30/perle + 50 bonus).</p></div>`,
+                    astro: `<div class="manual-section"><h3>05. Astro Nettoyeur (MODEL AS-83)</h3><p>Évitez les météores sur 4 voies (<span class="kbd-badge">◀▶</span>), attirez les débris en plein vol avec <b>MAGNET</b> (+20 pts) et éjectez votre cargaison au quai gauche (+30/pièce + 40 bonus).</p></div>`,
+                    fortress: `<div class="manual-section"><h3>06. Forteresse Stellaire (MODEL SF-84)</h3><p>Abattez les ovnis (+15) et les 3 cœurs du vaisseau-mère (+25) avec <b>FIRE</b>, et renvoyez les tirs ennemis en super rayon perforant avec <b>SHIELD</b> (+40 pts) !</p></div>`,
+                    maze: `<div class="manual-section"><h3>07. Labyrinthe Fantôme (MODEL PM-85 · Double Écran)</h3><p>Explorez le grenier et le donjon (<span class="kbd-badge">▲▼◀▶</span>), collectez 3 clés pour le coffre (+100 pts) et abaissez la herse avec <b>TRAP</b> sur les fantômes du couloir central (+50 pts).</p></div>`,
+                    boxing: `<div class="manual-section"><h3>08. Méca Boxe (MODEL MB-86)</h3><p>Esquivez les crochets (<span class="kbd-badge">◀/▶</span>) ou bloquez le rayon (<span class="kbd-badge">▼</span>), contre-attaquez avec <b>JAB</b> (+20 pts) pour charger 4 barres et lancez l’uppercut <b>UPPER</b> (+60 pts / <b>K.O.</b> +100 pts) !</p></div>`
                 },
-                ach: {}
+                ach: {
+                    cat_100: { title: 'Gardien du Fromage', desc: '100 pts dans Chat & Souris' }, cat_gold: { title: 'Chasseur d’Or', desc: 'Attraper une Souris Dorée' },
+                    chef_150: { title: 'Maître Octo-Chef', desc: '150 pts dans Octo-Chef' }, chef_sear: { title: 'Saisie Vive', desc: 'Cuire d’un coup avec FLIP' },
+                    fire_150: { title: 'Sauveteur Miracle', desc: '150 pts dans Brigade Feu' }, fire_cat: { title: 'Héros Félin', desc: 'Sauver un chaton bonus' },
+                    diver_150: { title: 'Explorateur des Abysses', desc: '150 pts dans Plongeur Perles' }, diver_full: { title: 'Pleine Cargaison', desc: 'Rapporter 5 perles d’un coup' },
+                    astro_150: { title: 'Nettoyeur Orbital', desc: '150 pts dans Astro Nettoyeur' }, astro_magnet: { title: 'As du Rayon', desc: 'Attirer un débris avec MAGNET' },
+                    fortress_wave: { title: 'Briseur de Forteresse', desc: 'Détruire un vaisseau-mère' }, fortress_deflect: { title: 'Maître Réflecteur', desc: 'Renvoyer un tir avec SHIELD' },
+                    maze_chest: { title: 'Chasseur de Trésors', desc: 'Ouvrir le grand coffre' }, maze_seal: { title: 'Exorciste de la Herse', desc: 'Piéger un fantôme avec TRAP' },
+                    boxing_ko: { title: 'Champion Poids Lourd', desc: 'Mettre K.O. le boss Méca' }, boxing_upper: { title: 'Uppercut Dragon', desc: 'Placer un UPPER à 4 barres' }
+                }
             },
             'it': {
-                manual_btn: 'Manuale', manual_title: 'RETROTRON POCKET & TIME · Manuale Ufficiale', training_btn: 'Demo 30s',
+                manual_btn: 'Manuale', manual_title: 'RETROTRON POCKET & TIME · Manuale Ufficiale 8-in-1', training_btn: 'Demo 30s',
                 rotate_to_land: 'Ruota 90°', rotate_to_port: 'Verticale', haptic_on: 'Vibrazione: ON', haptic_off: 'Vibrazione: OFF',
                 tab_overview: 'Comandi', tab_trophies: 'Trofei', ach_unlocked: 'TROFEO SBLOCCATO!', ach_progress: 'Trofei sbloccati',
                 game_cat: 'Gatto e Topo', game_chef: 'Octo-Chef', game_fire: 'Vigili del Fuoco', game_diver: 'Subacqueo Perle',
                 game_astro: 'Spazzino Spaziale', game_fortress: 'Fortezza Stellare', game_maze: 'Labirinto Fantasma', game_boxing: 'Mecha Boxe',
-                overview_html: '<div class="manual-section"><h3>Comandi</h3><p><b>GAME A/B</b>: Avvia. <b>TIME</b>: Orologio. <b>SOUND</b>: Audio 1-bit. Premi <b>Demo 30s</b> per la dimostrazione IA.</p></div>',
+                overview_html: `
+                    <div class="manual-section"><h3>Tasti Hardware &amp; Sistema</h3>
+                        <table class="manual-table">
+                            <tr><th>Tasto</th><th>Funzione</th><th>Scorciatoia</th></tr>
+                            <tr><td><b>GAME A / B</b></td><td>Avvia la modalità Standard (A) o Sfida Veloce (B).</td><td><span class="kbd-badge">1</span> / <span class="kbd-badge">2</span></td></tr>
+                            <tr><td><b>TIME</b></td><td>Passa all’orologio digitale in tempo reale con demo automatica.</td><td><span class="kbd-badge">T</span></td></tr>
+                            <tr><td><b>SOUND</b></td><td>Attiva o disattiva il cicalino piezoelettrico retrò a 1-bit.</td><td><span class="kbd-badge">M</span></td></tr>
+                            <tr><td><b>ACL</b></td><td>Test completo dei segmenti LCD (8888) e azzeramento punteggio.</td><td>Pin Alto</td></tr>
+                        </table>
+                    </div>
+                    <div class="manual-section"><h3>Curva di Difficoltà &amp; Demo Guidata 30s</h3>
+                        <p>• <b>0 ~ 250 pt:</b> Curva a S morbida per principianti. Oltre <b>1.000 pt</b> inizia la velocità limite arcade e l’azzeramento MISS passa da 300 a ogni <b>500 pt</b>.<br>
+                        • <b>Demo 30s:</b> Premi <b>Demo 30s</b> qui sopra per vedere un istruttore IA illuminare i tasti rossi in diretta!</p>
+                    </div>`,
                 manuals: {
-                    cat: '<div class="manual-section"><h3>01. Gatto e Topo</h3><p>Pattuglia i 4 angoli per catturare i topi (+10 pt, topo d’oro +30 pt).</p></div>',
-                    chef: '<div class="manual-section"><h3>02. Octo-Chef</h3><p>Cuoci con <b>FLIP</b> e impiatta con <b>SERVE</b> (+20 pt).</p></div>',
-                    fire: '<div class="manual-section"><h3>03. Vigili del Fuoco</h3><p>Sposta il trampolino su 3 postazioni fino all’ambulanza.</p></div>',
-                    diver: '<div class="manual-section"><h3>04. Subacqueo Perle</h3><p>Evita il polpo, premi <b>GRAB</b> e risali prima che finisca l’O₂.</p></div>',
-                    astro: '<div class="manual-section"><h3>05. Spazzino Spaziale</h3><p>Schiva le meteore, attira i rottami con <b>MAGNET</b> e lancia a sinistra.</p></div>',
-                    fortress: '<div class="manual-section"><h3>06. Fortezza Stellare</h3><p>Spara con <b>FIRE</b> e rifletti i raggi nemici con <b>SHIELD</b>.</p></div>',
-                    maze: '<div class="manual-section"><h3>07. Labirinto Fantasma</h3><p>Raccogli 3 chiavi per lo scrigno e sigilla i fantasmi con <b>TRAP</b>.</p></div>',
-                    boxing: '<div class="manual-section"><h3>08. Mecha Boxe</h3><p>Schiva, carica 4 tacche con <b>JAB</b> e colpisci con <b>UPPER</b> per il K.O.!</p></div>'
+                    cat: `<div class="manual-section"><h3>01. Gatto e Topo (MODEL CM-82)</h3><p>Pattuglia i 4 angoli (<span class="kbd-badge">▲▼◀▶</span>) per catturare i topi prima che mordano il formaggio centrale (+10 pt; Topo d’Oro con corona +30 pt; 3 MISS = Fine).</p></div>`,
+                    chef: `<div class="manual-section"><h3>02. Octo-Chef (MODEL OC-81)</h3><p>Muovi la padella (<span class="kbd-badge">◀▶</span>), rosola a fuoco vivo con <b>FLIP</b> (<span class="kbd-badge">Space</span>, +10 pt) e impiatta i cibi ben cotti (neri) con <b>SERVE</b> (<span class="kbd-badge">X</span>, +20 pt).</p></div>`,
+                    fire: `<div class="manual-section"><h3>03. Vigili del Fuoco (MODEL FR-81)</h3><p>Sposta il telo su 3 postazioni (<span class="kbd-badge">◀▶</span>) per far rimbalzare 3 volte i residenti fino all’ambulanza (+10/rimbalzo, +50 salvataggio; gattini bonus Game B +30/+100).</p></div>`,
+                    diver: `<div class="manual-section"><h3>04. Subacqueo Perle (MODEL PD-82 · Doppio Schermo)</h3><p>Immergiti dalla barca superiore alla grotta inferiore (<span class="kbd-badge">▲▼◀▶</span>), evita il polpo, premi <b>GRAB</b> sulla vongola aperta (+15 pt, max 5) e risali prima che finisca l’O₂ (+30/perla + 50 bonus).</p></div>`,
+                    astro: `<div class="manual-section"><h3>05. Spazzino Spaziale (MODEL AS-83)</h3><p>Evita le meteore su 4 corsie (<span class="kbd-badge">◀▶</span>), attira i rottami a mezz’aria con <b>MAGNET</b> (+20 pt) e lancia il carico dal molo sinistro (+30/pezzo + 40 bonus).</p></div>`,
+                    fortress: `<div class="manual-section"><h3>06. Fortezza Stellare (MODEL SF-84)</h3><p>Abbatti gli UFO (+15) e i 3 nuclei dell’astronave madre (+25) con <b>FIRE</b>, e rifletti i raggi nemici in super raggio perforante con <b>SHIELD</b> (+40 pt)!</p></div>`,
+                    maze: `<div class="manual-section"><h3>07. Labirinto Fantasma (MODEL PM-85 · Doppio Schermo)</h3><p>Esplora soffitta e segrete (<span class="kbd-badge">▲▼◀▶</span>), raccogli 3 chiavi per lo scrigno (+100 pt) e cala la grata con <b>TRAP</b> sui fantasmi nel corridoio centrale (+50 pt).</p></div>`,
+                    boxing: `<div class="manual-section"><h3>08. Mecha Boxe (MODEL MB-86)</h3><p>Schiva i ganci (<span class="kbd-badge">◀/▶</span>) o para il raggio (<span class="kbd-badge">▼</span>), contrattacca con <b>JAB</b> (+20 pt) per caricare 4 tacche e lancia il montante <b>UPPER</b> (+60 pt / <b>K.O.</b> +100 pt)!</p></div>`
                 },
-                ach: {}
+                ach: {
+                    cat_100: { title: 'Guardiano del Formaggio', desc: '100 pt in Gatto e Topo' }, cat_gold: { title: 'Cacciatore d’Oro', desc: 'Cattura un Topo d’Oro' },
+                    chef_150: { title: 'Maestro Octo-Chef', desc: '150 pt in Octo-Chef' }, chef_sear: { title: 'Scottatura Rapida', desc: 'Cuoci subito con FLIP' },
+                    fire_150: { title: 'Soccorritore Miracoloso', desc: '150 pt in Vigili del Fuoco' }, fire_cat: { title: 'Eroe Felino', desc: 'Salva un gattino bonus' },
+                    diver_150: { title: 'Esploratore Abissale', desc: '150 pt in Subacqueo Perle' }, diver_full: { title: 'Pieno Carico', desc: 'Riporta 5 perle insieme' },
+                    astro_150: { title: 'Spazzino Orbitale', desc: '150 pt in Spazzino Spaziale' }, astro_magnet: { title: 'Asso del Raggio', desc: 'Attira rottami con MAGNET' },
+                    fortress_wave: { title: 'Distruttore di Fortezze', desc: 'Distruggi un’astronave madre' }, fortress_deflect: { title: 'Maestro Deflettore', desc: 'Rifletti un raggio con SHIELD' },
+                    maze_chest: { title: 'Cacciatore di Tesori', desc: 'Apri lo scrigno centrale' }, maze_seal: { title: 'Esorcista della Grata', desc: 'Sigilla un fantasma con TRAP' },
+                    boxing_ko: { title: 'Campione Pesi Massimi', desc: 'Vinci per K.O. in Mecha Boxe' }, boxing_upper: { title: 'Montante del Drago', desc: 'Colpisci con UPPER a 4 tacche' }
+                }
             }
         };
         let currentLang = safeHostStore.get('gw_lang', 'zh-Hant');
