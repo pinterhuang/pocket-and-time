@@ -1,0 +1,301 @@
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 深海潛水夫 (PEARL DIVER)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root { --shell-blue: #102a4c; --shell-blue-light: #1f487e; --shell-blue-dark: #081629; --gold-light: #f4e7c5; --gold-mid: #dec996; --gold-dark: #b39b62; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.2vw, 10px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #192638 0%, #0b1017 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4e7c5; overflow: hidden; }
+        .clamshell-unit { width: 100%; max-width: 780px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 20px 38px rgba(0,0,0,0.8)); }
+        .shell-half { position: relative; width: 100%; background: linear-gradient(145deg, var(--shell-blue-light) 0%, var(--shell-blue) 40%, var(--shell-blue-dark) 100%); padding: clamp(5px, 1.3vw, 12px); border: 2px solid #050d1a; }
+        .shell-top { border-radius: clamp(14px, 2.8vw, 24px) clamp(14px, 2.8vw, 24px) 10px 10px; }
+        .shell-bottom { border-radius: 10px 10px clamp(14px, 2.8vw, 24px) clamp(14px, 2.8vw, 24px); }
+        .clamshell-hinge { width: 96%; height: clamp(10px, 2vw, 16px); background: linear-gradient(180deg, #091526 0%, #1d3f6e 45%, #0a182b 100%); border-left: 2px solid #050d1a; border-right: 2px solid #050d1a; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+        .hinge-knuckle { width: clamp(32px, 6vw, 52px); height: 80%; border-radius: 4px; background: linear-gradient(180deg, #e9d8a6, #9c8650); border: 1px solid #3a2e14; }
+        .hinge-ribbon { font-family: 'Orbitron', sans-serif; font-size: clamp(0.36rem, 0.85vw, 0.54rem); font-weight: 900; color: rgba(244,231,197,0.65); letter-spacing: 1.5px; }
+        .gold-faceplate { position: relative; background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%); border-radius: clamp(8px, 1.8vw, 14px); padding: clamp(6px, 1.3vw, 10px) clamp(8px, 1.6vw, 14px); border: 2px solid #756031; }
+        .top-plate-grid { display: grid; grid-template-columns: clamp(66px, 15vw, 128px) 1fr clamp(66px, 15vw, 128px); gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+        .bottom-plate-grid { display: grid; grid-template-columns: clamp(72px, 16vw, 138px) 1fr clamp(72px, 16vw, 138px); gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+        .brand-box { text-align: center; }
+        .brand-pill { display: inline-block; border: 1.5px solid var(--shell-blue); color: var(--shell-blue); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.85vw, 0.58rem); padding: 1px 6px; border-radius: 999px; margin-bottom: 2px; }
+        .pt-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.45rem, 1.1vw, 0.82rem); color: #16263d; line-height: 1.08; }
+        .pt-sub { font-size: clamp(0.36rem, 0.85vw, 0.6rem); font-weight: 900; color: var(--shell-blue); margin-top: 2px; }
+        .lcd-bezel { background: linear-gradient(180deg, #102a4c 0%, #09182c 100%); border-radius: clamp(7px, 1.5vw, 12px); padding: clamp(4px, 0.9vw, 7px) clamp(5px, 1.2vw, 10px); border: 2px solid #756031; min-width: 0; }
+        .lcd-strip { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.38rem, 0.85vw, 0.66rem); font-weight: 900; color: #f4e7c5; padding: 0 2px 3px 2px; }
+        .lcd-strip-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #ffd43b; font-size: clamp(0.42rem, 1vw, 0.76rem); white-space: nowrap; }
+        .lcd-glass { position: relative; width: 100%; aspect-ratio: 16 / 7.8; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
+        canvas.lcd-canvas { width: 100%; height: 100%; display: block; }
+        .sys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.7vw, 5px) clamp(3px, 0.8vw, 6px); background: rgba(16,42,76,0.08); padding: clamp(3px, 0.7vw, 6px); border-radius: 8px; border: 1px solid rgba(16,42,76,0.25); }
+        .sys-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { position: relative; width: clamp(24px, 5vw, 42px); height: clamp(12px, 2.2vw, 15px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1px solid #2b2416; box-shadow: 0 2px 0 #4d4026; cursor: pointer; padding: 0; touch-action: manipulation; }
+        .metal-pill-btn::before { content: ''; position: absolute; inset: -7px; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { position: relative; width: clamp(12px, 2.2vw, 16px); height: clamp(12px, 2.2vw, 16px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #8c7744, #332914); border: 1px solid #241c0d; cursor: pointer; padding: 0; touch-action: manipulation; }
+        .acl-pin-btn::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.3rem, 0.68vw, 0.48rem); font-weight: 900; color: #1c2b45; }
+        .dpad-pod { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .cross-pad { width: clamp(58px, 13vw, 100px); height: clamp(58px, 13vw, 100px); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+        .dpad-arm { position: relative; background: linear-gradient(180deg, #3c4047 0%, #1f2226 100%); border: 1.5px solid #0d0f12; color: #dce2eb; font-size: clamp(0.5rem, 1.1vw, 0.78rem); font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 0; }
+        .dpad-arm::before { content: ''; position: absolute; inset: -8px; }
+        .dpad-arm:active, .dpad-arm.pressed { transform: translateY(1.5px); background: #141619; }
+        .dpad-up { grid-column: 2; grid-row: 1; border-radius: 5px 5px 0 0; }
+        .dpad-left { grid-column: 1; grid-row: 2; border-radius: 5px 0 0 5px; }
+        .dpad-center { grid-column: 2; grid-row: 2; background: #25282e; }
+        .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 5px 5px 0; }
+        .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 5px 5px; }
+        .action-pod { display: flex; flex-direction: column; align-items: center; gap: 3px; background: rgba(16,42,76,0.08); border: 1.5px solid rgba(16,42,76,0.25); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px); }
+        .red-rubber-btn { position: relative; width: clamp(38px, 8vw, 62px); height: clamp(38px, 8vw, 62px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #2b1414; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #4a0d0d; cursor: pointer; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.45rem, 1.05vw, 0.76rem); display: flex; align-items: center; justify-content: center; touch-action: manipulation; padding: 0; }
+        .red-rubber-btn::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #4a0d0d; }
+        .ctrl-caption { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.75vw, 0.56rem); font-weight: 900; color: #1c2b45; }
+    </style>
+
+
+    <main class="clamshell-unit">
+        <section class="shell-half shell-top">
+            <div class="gold-faceplate">
+                <div class="top-plate-grid">
+                    <div class="brand-box"><div class="brand-pill">RETROTRON</div><div class="pt-title">POCKET &amp; TIME</div><div class="pt-sub">MULTI SCREEN · 深海潛水夫</div></div>
+                    <div class="lcd-bezel"><div class="lcd-strip"><span>UPPER DECK · 海面</span><span class="lcd-strip-banner">★ PEARL DIVER ★</span><span id="soundIndicator">♪ ON</span></div><div class="lcd-glass"><canvas id="topLcdCanvas" class="lcd-canvas"></canvas></div></div>
+                    <div class="sys-grid">
+                        <div class="sys-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                        <div class="sys-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                        <div class="sys-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                        <div class="sys-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                        <div class="sys-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clamshell-hinge"><div class="hinge-knuckle"></div><div class="hinge-ribbon">DUAL LCD FLEX CONNECTOR · MODEL PD-82</div><div class="hinge-knuckle"></div></div>
+        <section class="shell-half shell-bottom">
+            <div class="gold-faceplate">
+                <div class="bottom-plate-grid">
+                    <div class="dpad-pod"><div class="cross-pad"><button id="btnUp" class="dpad-arm dpad-up">▲</button><button id="btnLeft" class="dpad-arm dpad-left">◀</button><div class="dpad-center"></div><button id="btnRight" class="dpad-arm dpad-right">▶</button><button id="btnDown" class="dpad-arm dpad-down">▼</button></div><span class="ctrl-caption">+ CONTROL PAD</span></div>
+                    <div class="lcd-bezel"><div class="lcd-strip"><span>ABYSS CAVE · 深海洞穴</span><span>O₂ &amp; TREASURE</span></div><div class="lcd-glass"><canvas id="bottomLcdCanvas" class="lcd-canvas"></canvas></div></div>
+                    <div class="action-pod"><button id="btnGrab" class="red-rubber-btn">GRAB</button><span class="ctrl-caption">GRAB 撈珍珠</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const safeStore = { get(k, d='0'){ try{ return localStorage.getItem(k) || d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} } };
+        function sendHostEvent(type, payload) { try { window.parent.postMessage({ source: 'RETRO_CARTRIDGE', game: 'diver', type, payload }, '*'); } catch(e){} }
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?440:370, 0.032, 'square', 0.045); }
+            playSwim() { this.playTone(980, 0.03, 'square', 0.055); }
+            playGrabPearl(cnt) { const b = 1175 + cnt*120; this.playTone(b, 0.045, 'square', 0.09, 0); this.playTone(b*1.33, 0.06, 'square', 0.09, 0.045); }
+            playDeposit() { [1046,1318,1568,2093].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.09, i*0.05)); }
+            playLowOxygen() { this.playTone(1760, 0.03, 'square', 0.06, 0); this.playTone(1760, 0.03, 'square', 0.06, 0.06); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { this.playTone(300, 0.12, 'sawtooth', 0.11, 0); this.playTone(190, 0.25, 'sawtooth', 0.12, 0.13); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,294].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', TRAINING: 'TRAINING', GAME_OVER: 'GAME_OVER' };
+        const DIVER_SLOTS = {
+            T0_0: { screen: 'TOP', nx: 0.22, ny: 0.44, up: null, down: 'T1_0', left: null, right: 'T0_1', isBoat: true },
+            T0_1: { screen: 'TOP', nx: 0.46, ny: 0.46, up: null, down: 'T1_1', left: 'T0_0', right: 'T0_2' },
+            T0_2: { screen: 'TOP', nx: 0.72, ny: 0.46, up: null, down: 'T1_2', left: 'T0_1', right: null },
+            T1_0: { screen: 'TOP', nx: 0.24, ny: 0.78, up: 'T0_0', down: 'B0_0', left: null, right: 'T1_1' },
+            T1_1: { screen: 'TOP', nx: 0.48, ny: 0.78, up: 'T0_1', down: 'B0_1', left: 'T1_0', right: 'T1_2' },
+            T1_2: { screen: 'TOP', nx: 0.72, ny: 0.78, up: 'T0_2', down: 'B0_2', left: 'T1_1', right: null },
+            B0_0: { screen: 'BOTTOM', nx: 0.34, ny: 0.34, up: 'T1_0', down: 'B1_0', left: null, right: 'B0_1', tentacleZone: [0, 2] },
+            B0_1: { screen: 'BOTTOM', nx: 0.56, ny: 0.34, up: 'T1_1', down: 'B1_1', left: 'B0_0', right: 'B0_2', tentacleZone: [1, 3] },
+            B0_2: { screen: 'BOTTOM', nx: 0.78, ny: 0.34, up: 'T1_2', down: 'B1_2', left: 'B0_1', right: null },
+            B1_0: { screen: 'BOTTOM', nx: 0.36, ny: 0.72, up: 'B0_0', down: null, left: null, right: 'B1_1', tentacleZone: [2, 2] },
+            B1_1: { screen: 'BOTTOM', nx: 0.58, ny: 0.72, up: 'B0_1', down: null, left: 'B1_0', right: 'B1_2', tentacleZone: [1, 2] },
+            B1_2: { screen: 'BOTTOM', nx: 0.77, ny: 0.70, up: 'B0_2', down: null, left: 'B1_1', right: null, isClamSpot: true }
+        };
+        class PearlDiverGame {
+            constructor(tc, bc) {
+                this.topCanvas = tc; this.topCtx = tc.getContext('2d'); this.bottomCanvas = bc; this.bottomCtx = bc.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(safeStore.get('gw_pearl_diver_hi', '0'), 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.diverSlotId = 'T0_0'; this.diverFacing = 1; this.grabTimer = 0; this.bagPearls = 0; this.oxygen = 6; this.oxygenDrainCounter = 0;
+                this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0;
+                this.tentacles = [{ len: 1, dir: 1 }, { len: 2, dir: -1 }, { len: 0, dir: 1 }];
+                this.depositFlashTimer = 0; this.captureFlashTimer = 0; this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.lastFrameTime = performance.now(); this.demoStep = 0; this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvases(); window.addEventListener('resize', () => this.resizeCanvases());
+            }
+            resizeCanvases() { const d = Math.min(window.devicePixelRatio || 1, 2); [this.topCanvas, this.bottomCanvas].forEach(c => { const r = c.parentElement.getBoundingClientRect(); c.width = Math.max(300, Math.floor(r.width * d)); c.height = Math.max(140, Math.floor(r.height * d)); }); }
+            startGame(mode) { this.sound.init(); this.mode = mode; if (mode !== MODES.TRAINING) this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.diverSlotId = 'T0_0'; this.bagPearls = 0; this.oxygen = 6; this.oxygenDrainCounter = 0; this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0; this.tentacles = [{ len: 1, dir: 1 }, { len: 2, dir: -1 }, { len: 0, dir: 1 }]; this.tickAccumulator = 0; this.tickCount = 0; this.updateModeButtonsUI(); this.sound.playStart(); sendHostEvent('HAPTIC', 'medium'); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.diverSlotId = 'B0_1'; this.bagPearls = 2; this.oxygen = 4; this.clamState = 'OPEN_PEARL'; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.bagPearls = 0; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); sendHostEvent('HAPTIC', 'medium'); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveDiver(dir) {
+                if ((this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) || this.captureFlashTimer > 0) return;
+                const cur = DIVER_SLOTS[this.diverSlotId], tgt = cur ? cur[dir] : null;
+                if (!tgt) return;
+                sendHostEvent('HAPTIC', 'light');
+                if (dir === 'left') this.diverFacing = -1; if (dir === 'right') this.diverFacing = 1;
+                this.diverSlotId = tgt; this.sound.playSwim();
+                const ns = DIVER_SLOTS[this.diverSlotId];
+                if (ns.isBoat) { this.oxygen = 6; this.oxygenDrainCounter = 0; if (this.bagPearls > 0) { const wasFull = this.bagPearls === 5; const g = this.bagPearls * 30 + (wasFull ? 50 : 0); this.bagPearls = 0; this.depositFlashTimer = 600; sendHostEvent('HAPTIC', 'success'); this.addScore(g, { full_bag: wasFull }); this.sound.playDeposit(); } return; }
+                this.checkHazardCollision();
+            }
+            triggerGrabPearl() {
+                if ((this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) || this.captureFlashTimer > 0) return;
+                this.grabTimer = 240; const s = DIVER_SLOTS[this.diverSlotId];
+                if (s && s.isClamSpot) {
+                    if (this.clamState === 'CLOSED') { this.handleMiss(); return; }
+                    if ((this.clamState === 'OPEN_PEARL' || this.clamState === 'WARNING') && this.bagPearls < 5) { this.bagPearls++; this.clamState = 'OPEN_EMPTY'; this.clamCycleTick = 0; sendHostEvent('HAPTIC', 'medium'); this.addScore(10); this.sound.playGrabPearl(this.bagPearls); return; }
+                }
+                this.sound.playSwim();
+            }
+            addScore(pts, flags = {}) {
+                const clearStep = this.score >= 1000 ? 500 : 300;
+                const prev = this.score, pH = Math.floor(prev / clearStep), pLv = Math.min(9, 1 + Math.floor(prev / 150));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score / clearStep), nLv = Math.min(9, 1 + Math.floor(this.score / 150)); this.level = nLv;
+                sendHostEvent('SCORE', { score: this.score, ...flags });
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; safeStore.set('gw_pearl_diver_hi', this.highScore); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            advanceGameTick() {
+                if (this.captureFlashTimer > 0) return;
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                this.tentacles.forEach((t, idx) => {
+                    if ((this.tickCount + idx) % 2 === 0 || this.mode === MODES.GAME_B) {
+                        t.len += t.dir;
+                        if (t.len >= 3) { t.len = 3; t.dir = -1; } else if (t.len <= 0) { t.len = 0; t.dir = 1; }
+                    }
+                });
+                if (this.tentacles[0].len >= 2 && this.tentacles[1].len >= 2 && this.tentacles[2].len >= 2) {
+                    this.tentacles[1].len = 1; this.tentacles[1].dir = -1;
+                }
+                this.clamCycleTick++;
+                if (this.clamState === 'OPEN_PEARL' && this.clamCycleTick >= 5) { this.clamState = 'WARNING'; this.clamCycleTick = 0; }
+                else if (this.clamState === 'WARNING' && this.clamCycleTick >= 2) { this.clamState = 'CLOSED'; this.clamCycleTick = 0; if (this.diverSlotId === 'B1_2') { this.handleMiss(); return; } }
+                else if (this.clamState === 'CLOSED' && this.clamCycleTick >= 3) { this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0; }
+                else if (this.clamState === 'OPEN_EMPTY' && this.clamCycleTick >= 3) { this.clamState = 'OPEN_PEARL'; this.clamCycleTick = 0; }
+                if (this.diverSlotId !== 'T0_0' && this.mode !== MODES.TRAINING) {
+                    this.oxygenDrainCounter++;
+                    if (this.oxygenDrainCounter >= (this.mode === MODES.GAME_B ? 3 : 4)) {
+                        this.oxygenDrainCounter = 0; this.oxygen = Math.max(0, this.oxygen - 1);
+                        if (this.oxygen <= 2 && this.oxygen > 0) this.sound.playLowOxygen();
+                        if (this.oxygen === 0) { this.handleMiss(); return; }
+                    }
+                }
+                this.checkHazardCollision();
+            }
+            checkHazardCollision() {
+                if (this.mode === MODES.TRAINING) return;
+                const s = DIVER_SLOTS[this.diverSlotId];
+                if (s && s.tentacleZone && this.tentacles[s.tentacleZone[0]].len >= s.tentacleZone[1]) this.handleMiss();
+            }
+            handleMiss() {
+                this.misses++; this.captureFlashTimer = 850; this.bagPearls = 0; this.sound.playMiss(); sendHostEvent('HAPTIC', 'error');
+                setTimeout(() => {
+                    if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); }
+                    else if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B) { this.diverSlotId = 'T0_0'; this.oxygen = 6; this.oxygenDrainCounter = 0; }
+                }, 800);
+            }
+            update(now) {
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','grabTimer','depositFlashTimer','captureFlashTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B || this.mode === MODES.TRAINING) {
+                    this.tickAccumulator += dt;
+                    const startMs = this.mode === MODES.GAME_B ? 620 : 780, floorMs = this.mode === MODES.GAME_B ? 210 : 250;
+                    const p = Math.min(1, this.score / 1600), eased = p * p * (3 - 2 * p);
+                    const interval = this.mode === MODES.TRAINING ? 650 : Math.round(startMs - (startMs - floorMs) * eased);
+                    if (this.tickAccumulator >= interval) {
+                        this.tickAccumulator -= interval; this.advanceGameTick();
+                        if (this.mode === MODES.TRAINING) {
+                            const r = ['T0_0','T1_0','B0_0','B0_1','B0_2','B1_2','B0_2','T1_2','T0_1'];
+                            this.demoStep = (this.demoStep + 1) % r.length; this.diverSlotId = r[this.demoStep];
+                            if (this.diverSlotId === 'B1_2') this.triggerGrabPearl();
+                        }
+                    }
+                } else if (this.mode === MODES.TIME) {
+                    this.demoTimer += dt;
+                    if (this.demoTimer >= 750) { this.demoTimer = 0; const r = ['T0_0','T1_0','B0_0','B0_1','B0_2','B1_2','B0_2','T1_2','T0_1']; this.demoStep = (this.demoStep + 1) % r.length; this.diverSlotId = r[this.demoStep]; this.tentacles.forEach(t => { t.len = (t.len + 1) % 3; }); }
+                }
+                this.renderTopScreen(); this.renderBottomScreen(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.085)'; ctx.strokeStyle = 'rgba(24,30,21,0.085)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2, w * 0.18), hh = h / 2;
+                const coords = [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]];
+                coords.forEach((r, i) => this.drawSegment(ctx, segs[i] === 1, c => { c.beginPath(); c.roundRect(r[0], r[1], r[2], r[3], t*0.4); c.fill(); }));
+            }
+            drawDiverSprite(ctx, x, y, W, H, act, grb, fac, pearls) {
+                const s = Math.min(W, H) * 0.0044;
+                this.drawSegment(ctx, act, c => {
+                    c.save(); c.translate(x, y); c.scale(fac * s, s);
+                    c.beginPath(); c.roundRect(-10, -5, 20, 10, 5); c.fill(); c.fillRect(-8, -10, 13, 4);
+                    c.beginPath(); c.arc(11, -4, 6.5, 0, Math.PI*2); c.fill();
+                    c.lineWidth = 3.5; c.beginPath(); c.moveTo(-9,1); c.lineTo(-21,-3); c.moveTo(-8,4); c.lineTo(-20,8);
+                    if (grb) { c.moveTo(8,2); c.lineTo(25,5); } else { c.moveTo(6,3); c.lineTo(14,8); }
+                    c.stroke(); c.restore();
+                    if (act && pearls > 0) { for (let p = 0; p < pearls; p++) { c.beginPath(); c.arc(x - 10 + p*5, y - H*0.095, 2.2, 0, Math.PI*2); c.fill(); } }
+                });
+            }
+            renderTopScreen() {
+                const ctx = this.topCtx, W = this.topCanvas.width, H = this.topCanvas.height;
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                ctx.clearRect(0, 0, W, H);
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.42)'; ctx.lineWidth = Math.max(2, W*0.0038);
+                ctx.beginPath(); for (let wx = W*0.04; wx <= W*0.96; wx += W*0.04) { ctx.moveTo(wx, H*0.56); ctx.quadraticCurveTo(wx+W*0.02, H*0.52, wx+W*0.04, H*0.56); } ctx.stroke(); ctx.restore();
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('GAME A', W*0.04, H*0.14); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('GAME B', W*0.04, H*0.23); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; c.fillText('TIME', W*0.22, H*0.14); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; c.fillText(`LV.${this.level}`, W*0.22, H*0.23); });
+                let disp = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const d = new Date(); disp = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`; colon = d.getSeconds()%2===0; } else if (forceAll) { disp = '8888'; colon = true; }
+                for (let i = 0; i < 4; i++) this.drawSevenSegmentDigit(ctx, W*0.39 + i*(W*0.038*1.32) + (i>=2?W*0.009:0), H*0.075, W*0.038, H*0.165, disp[i]);
+                this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.038*2.65; c.beginPath(); c.arc(cx, H*0.128, 2.5, 0, Math.PI*2); c.arc(cx, H*0.188, 2.5, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.14); });
+                for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.22, Math.min(W,H)*0.042, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, true, c => { c.font = `900 ${Math.floor(H*0.07)}px "Orbitron", sans-serif`; c.fillText('O₂', W*0.84, H*0.44); });
+                for (let o = 0; o < 6; o++) this.drawSegment(ctx, forceAll || o < this.oxygen, c => { c.beginPath(); c.arc(W*0.895, H*0.86 - o*H*0.088, Math.min(W,H)*0.032, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, true, c => { const bx = W*0.14, by = H*0.51; c.beginPath(); c.moveTo(bx-W*0.08,by-H*0.04); c.lineTo(bx+W*0.09,by-H*0.04); c.lineTo(bx+W*0.06,by+H*0.06); c.lineTo(bx-W*0.06,by+H*0.06); c.fill(); c.fillRect(bx-W*0.05,by-H*0.14,W*0.06,H*0.10); });
+                this.drawSegment(ctx, forceAll || this.depositFlashTimer > 0 || this.bonusFlashTimer > 0, c => { c.font = `900 ${Math.floor(H*0.08)}px "Orbitron", sans-serif`; c.fillText('* +PEARL! *', W*0.185, H*0.38); });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : ''));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron", sans-serif`; c.textAlign = 'center'; c.fillText(banner || '* NEW RECORD *', W*0.52, H*0.36); c.textAlign = 'left'; });
+                Object.entries(DIVER_SLOTS).forEach(([id, s]) => { if (s.screen === 'TOP') this.drawDiverSprite(ctx, W*s.nx, H*s.ny, W, H, forceAll || (this.mode !== MODES.GAME_OVER && this.diverSlotId === id), false, this.diverFacing, this.bagPearls); });
+            }
+            renderBottomScreen() {
+                const ctx = this.bottomCtx, W = this.bottomCanvas.width, H = this.bottomCanvas.height;
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                ctx.clearRect(0, 0, W, H);
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.42)'; ctx.lineWidth = Math.max(2, W*0.0038); ctx.beginPath(); ctx.moveTo(W*0.03, H*0.90); ctx.lineTo(W*0.97, H*0.90); ctx.stroke(); ctx.restore();
+                this.drawSegment(ctx, true, c => { c.save(); c.translate(W*0.13, H*0.56); const s = Math.min(W,H)*0.0052; c.scale(s,s); c.beginPath(); c.arc(0,-10,20,Math.PI*0.85,Math.PI*0.15); c.lineTo(14,14); c.lineTo(-14,14); c.fill(); c.restore(); });
+                const tPaths = [[{nx:0.22,ny:0.42},{nx:0.31,ny:0.36},{nx:0.40,ny:0.31}],[{nx:0.25,ny:0.58},{nx:0.42,ny:0.64},{nx:0.56,ny:0.48}],[{nx:0.23,ny:0.76},{nx:0.35,ny:0.76},{nx:0.46,ny:0.78}]];
+                tPaths.forEach((nodes, ti) => nodes.forEach((pt, si) => this.drawSegment(ctx, forceAll || si < this.tentacles[ti].len, c => { c.beginPath(); c.arc(W*pt.nx, H*pt.ny, Math.min(W,H)*(0.048 - si*0.006), 0, Math.PI*2); c.fill(); })));
+                const cx = W*0.85, cy = H*0.78, cs = Math.min(W,H)*0.005, closed = this.clamState === 'CLOSED' && !forceAll;
+                this.drawSegment(ctx, true, c => { c.save(); c.translate(cx, cy); c.scale(cs,cs); c.beginPath(); c.ellipse(0,6,20,8,0,0,Math.PI); c.fill(); c.beginPath(); if (closed) c.ellipse(0,1,20,9,0,Math.PI,0); else { c.translate(18,2); c.rotate(0.8); c.ellipse(-18,-4,20,8,0,Math.PI,0); } c.fill(); c.restore(); });
+                this.drawSegment(ctx, forceAll || this.clamState === 'OPEN_PEARL' || this.clamState === 'WARNING', c => { c.beginPath(); c.arc(cx - W*0.015, cy - H*0.02, Math.min(W,H)*0.036, 0, Math.PI*2); c.fill(); });
+                Object.entries(DIVER_SLOTS).forEach(([id, s]) => { if (s.screen === 'BOTTOM') { const act = forceAll || (this.mode !== MODES.GAME_OVER && this.diverSlotId === id); this.drawDiverSprite(ctx, W*s.nx, H*s.ny, W, H, act, this.grabTimer > 0 && act, this.diverFacing, this.bagPearls); } });
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.90)'; ctx.roundRect(W*0.22,H*0.30,W*0.56,H*0.38,8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.11)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.48); ctx.font = `700 ${Math.floor(H*0.062)}px "Noto Sans TC", sans-serif`; ctx.fillText(`HIGH SCORE: ${this.highScore}`, W*0.5, H*0.61); ctx.restore(); }
+            }
+            bindEvents() {
+                const bp = (id, fn) => { const el = document.getElementById(id); if (!el) return; let lastFire = 0; const fire = (e) => { if (e) e.preventDefault(); const now = performance.now(); if (now - lastFire < 45) return; lastFire = now; el.classList.add('pressed'); fn(); setTimeout(() => el.classList.remove('pressed'), 95); }; el.addEventListener('pointerdown', fire, { passive: false }); el.addEventListener('touchstart', fire, { passive: false }); };
+                bp('btnUp', () => this.moveDiver('up')); bp('btnDown', () => this.moveDiver('down')); bp('btnLeft', () => this.moveDiver('left')); bp('btnRight', () => this.moveDiver('right')); bp('btnGrab', () => this.triggerGrabPearl());
+                bp('btnGameA', () => this.startGame(MODES.GAME_A)); bp('btnGameB', () => this.startGame(MODES.GAME_B)); bp('btnTime', () => this.enterTimeMode()); bp('btnAcl', () => this.aclReset());
+                bp('btnSound', () => { this.sound.muted = !this.sound.muted; document.getElementById('soundIndicator').textContent = this.sound.muted ? '♪ OFF' : '♪ ON'; });
+                window.addEventListener('message', e => { if (e.data && e.data.type === 'START_TRAINING') this.startGame(MODES.TRAINING); });
+                window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault(); if (k==='arrowup'||k==='w') this.moveDiver('up'); else if (k==='arrowdown'||k==='s') this.moveDiver('down'); else if (k==='arrowleft'||k==='a') this.moveDiver('left'); else if (k==='arrowright'||k==='d') this.moveDiver('right'); else if (k===' '||k==='z') { if (this.mode===MODES.TIME||this.mode===MODES.GAME_OVER) this.startGame(this.lastPlayMode); else this.triggerGrabPearl(); } });
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => { const g = new PearlDiverGame(document.getElementById('topLcdCanvas'), document.getElementById('bottomLcdCanvas')); g.enterTimeMode(); requestAnimationFrame(t => g.update(t)); });
+    </script>

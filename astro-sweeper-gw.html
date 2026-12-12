@@ -1,0 +1,319 @@
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 太空垃圾工 (ASTRO SWEEPER)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root { --casing-space: #1c222d; --casing-space-dark: #0e1218; --panel-silver: #d4dce6; --panel-silver-light: #edf2f7; --panel-silver-dark: #9aa6b5; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.4vw, 12px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #1e2430 0%, #0b0e14 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #edf2f7; overflow: hidden; }
+        .handheld-casing { position: relative; width: 100%; max-width: 900px; background: linear-gradient(145deg, #2d3647 0%, var(--casing-space) 40%, var(--casing-space-dark) 100%); border-radius: clamp(14px, 3.2vw, 28px); padding: clamp(6px, 1.6vw, 16px); box-shadow: 0 24px 55px rgba(0,0,0,0.82); border: 2px solid #070a0f; }
+        .faceplate { position: relative; background: linear-gradient(180deg, var(--panel-silver-light) 0%, var(--panel-silver) 50%, var(--panel-silver-dark) 100%); border-radius: clamp(10px, 2.2vw, 18px); padding: clamp(8px, 1.6vw, 16px); border: 2px solid #526073; display: grid; grid-template-columns: clamp(72px, 17vw, 152px) 1fr clamp(72px, 17vw, 152px); gap: clamp(6px, 1.5vw, 14px); align-items: center; }
+        .screw { position: absolute; width: clamp(6px, 1.2vw, 11px); height: clamp(6px, 1.2vw, 11px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #7b8899); }
+        .screw.tl { top: 5px; left: 5px; } .screw.tr { top: 5px; right: 5px; } .screw.bl { bottom: 5px; left: 5px; } .screw.br { bottom: 5px; right: 5px; }
+        .left-panel, .right-panel { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 2px 0; gap: clamp(4px, 1.2vw, 10px); }
+        .brand-logo { text-align: center; }
+        .nintendo-pill { display: inline-block; border: 1.5px solid #1c222d; color: #1c222d; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.36rem, 0.9vw, 0.62rem); padding: 1px clamp(4px, 0.9vw, 8px); border-radius: 999px; margin-bottom: 2px; }
+        .gw-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.46rem, 1.15vw, 0.84rem); color: #162238; line-height: 1.08; }
+        .gw-sub { font-size: clamp(0.38rem, 0.9vw, 0.64rem); font-weight: 900; color: #1c222d; margin-top: 1px; }
+        .control-pod { background: rgba(28,34,45,0.09); border: 1.5px solid rgba(28,34,45,0.28); border-radius: clamp(8px, 1.8vw, 16px); padding: clamp(5px, 1.2vw, 10px) clamp(3px, 0.8vw, 8px); display: flex; flex-direction: row; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 10px); width: 100%; }
+        .tactile-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .btn-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.34rem, 0.8vw, 0.58rem); font-weight: 900; color: #1c2b45; }
+        .red-rubber-btn { position: relative; width: clamp(32px, 7vw, 56px); height: clamp(32px, 7vw, 56px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #261616; box-shadow: 0 clamp(3px, 0.7vw, 6px) 0 #471010; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.42rem, 0.98vw, 0.78rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 #471010; }
+        .screen-bezel { background: linear-gradient(180deg, #1b2432 0%, #0e131b 100%); border-radius: clamp(8px, 1.6vw, 14px); padding: clamp(5px, 1.2vw, 10px) clamp(6px, 1.4vw, 12px); border: 2px solid #526073; display: flex; flex-direction: column; min-width: 0; }
+        .screen-header-strip { display: flex; justify-content: space-between; align-items: center; padding: 0 2px clamp(3px, 0.7vw, 6px) 2px; color: #dce4ec; font-size: clamp(0.42rem, 0.95vw, 0.72rem); font-weight: 900; }
+        .game-title-banner { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; color: #74c0fc; font-size: clamp(0.46rem, 1.1vw, 0.84rem); white-space: nowrap; }
+        .lcd-glass-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.5; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
+        canvas#lcdCanvas { width: 100%; height: 100%; display: block; }
+        .system-buttons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.8vw, 7px) clamp(3px, 0.9vw, 8px); width: 100%; background: rgba(28,34,45,0.08); padding: clamp(4px, 0.8vw, 7px); border-radius: 8px; border: 1px solid rgba(28,34,45,0.25); }
+        .sys-btn-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { position: relative; width: clamp(26px, 5.4vw, 44px); height: clamp(13px, 2.4vw, 17px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #c8d0d8 55%, #8d97a1 100%); border: 1px solid #243042; box-shadow: 0 2px 0 #3a4659; cursor: pointer; padding: 0; touch-action: manipulation; }
+        .metal-pill-btn::before { content: ''; position: absolute; inset: -7px; }
+        .metal-pill-btn:active, .metal-pill-btn.active-mode { transform: translateY(1.5px); background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { position: relative; width: clamp(13px, 2.4vw, 18px); height: clamp(13px, 2.4vw, 17px); border-radius: 50%; background: radial-gradient(circle at 40% 40%, #7d8792, #2b323b); border: 1px solid #18202c; cursor: pointer; padding: 0; touch-action: manipulation; }
+        .acl-pin-btn::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.32rem, 0.72vw, 0.52rem); font-weight: 900; color: #1c2b45; }
+    </style>
+
+
+    <main class="handheld-casing">
+        <div class="faceplate">
+            <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+            <section class="left-panel">
+                <div class="brand-logo"><div class="nintendo-pill">RETROTRON</div><div class="gw-title">POCKET &amp; TIME</div><div class="gw-sub">WIDE SCREEN · 太空垃圾工</div></div>
+                <div class="control-pod">
+                    <div class="tactile-btn-wrap"><button id="btnLeft" class="red-rubber-btn">◀</button><span class="btn-label">LEFT</span></div>
+                    <div class="tactile-btn-wrap"><button id="btnRight" class="red-rubber-btn">▶</button><span class="btn-label">RIGHT</span></div>
+                </div>
+            </section>
+            <section class="screen-bezel">
+                <div class="screen-header-strip"><span>MODEL AS-83</span><span class="game-title-banner">★ ASTRO SWEEPER ★ 太空垃圾工</span><span id="soundIndicator">♪ ON</span></div>
+                <div class="lcd-glass-frame"><canvas id="lcdCanvas"></canvas></div>
+            </section>
+            <section class="right-panel">
+                <div class="system-buttons-grid">
+                    <div class="sys-btn-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                    <div class="sys-btn-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                    <div class="sys-btn-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                    <div class="sys-btn-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                    <div class="sys-btn-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                </div>
+                <div class="control-pod">
+                    <div class="tactile-btn-wrap"><button id="btnMagnet" class="red-rubber-btn">MAGNET</button><span class="btn-label">MAGNET 磁吸</span></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        const safeStore = { get(k, d='0'){ try{ return localStorage.getItem(k) || d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} } };
+        function sendHostEvent(type, payload) { try { window.parent.postMessage({ source: 'RETRO_CARTRIDGE', game: 'astro', type, payload }, '*'); } catch(e){} }
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?660:550, 0.025, 'square', 0.04); }
+            playMove() { this.playTone(1240, 0.028, 'square', 0.055); }
+            playMagnet() { this.playTone(1480, 0.045, 'square', 0.075, 0); this.playTone(1960, 0.055, 'square', 0.075, 0.045); }
+            playCollect(cnt) { const b = 1100 + cnt*140; this.playTone(b, 0.045, 'square', 0.09, 0); this.playTone(b*1.25, 0.06, 'square', 0.09, 0.045); }
+            playRecycle() { [1046,1318,1568,2093].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.09, i*0.05)); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { this.playTone(280, 0.12, 'sawtooth', 0.11, 0); this.playTone(170, 0.25, 'sawtooth', 0.12, 0.14); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,294].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', TRAINING: 'TRAINING', GAME_OVER: 'GAME_OVER' };
+        const ITEM_TYPES = ['BOLT', 'BATTERY', 'METEOR'];
+        class AstroSweeperGame {
+            constructor(canvas) {
+                this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(safeStore.get('gw_astro_sweeper_hi', '0'), 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.station = 2; this.bag = 0; this.magnetTimer = 0; this.recycleFlashTimer = 0;
+                this.items = [];
+                this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.lastFrameTime = performance.now(); this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvas(); window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            resizeCanvas() { const r = this.canvas.parentElement.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); this.canvas.width = Math.max(320, Math.floor(r.width * d)); this.canvas.height = Math.max(200, Math.floor(r.height * d)); }
+            startGame(mode) { this.sound.init(); this.mode = mode; if (mode !== MODES.TRAINING) this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.station = 2; this.bag = 0; this.items = mode === MODES.TRAINING ? [{ lane: 2, y: 1, type: 'BATTERY' }] : []; this.tickAccumulator = 0; this.tickCount = 0; this.spawnCooldown = 0; this.updateModeButtonsUI(); this.sound.playStart(); sendHostEvent('HAPTIC', 'medium'); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.station = 2; this.bag = 2; this.items = [{ lane: 1, y: 1, type: 'BOLT' }, { lane: 3, y: 2, type: 'BATTERY' }]; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.bag = 0; this.items = []; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); sendHostEvent('HAPTIC', 'medium'); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveAstro(d) {
+                if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) return;
+                sendHostEvent('HAPTIC', 'light');
+                const n = Math.max(0, Math.min(4, this.station + d));
+                if (n !== this.station) { this.station = n; this.sound.playMove(); this.checkStationLanding(); }
+            }
+            triggerMagnet() {
+                if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) return;
+                this.magnetTimer = 240;
+                if (this.station === 0) {
+                    if (this.bag > 0) {
+                        const bonus = this.bag === 4 ? 40 : 0;
+                        const gained = this.bag * 25 + bonus;
+                        this.bag = 0; this.recycleFlashTimer = 550;
+                        sendHostEvent('HAPTIC', 'success');
+                        this.addScore(gained); this.sound.playRecycle();
+                    } else this.sound.playMagnet();
+                    return;
+                }
+                let pulled = false;
+                for (let i = this.items.length - 1; i >= 0; i--) {
+                    const it = this.items[i];
+                    if (it.lane === this.station && it.type !== 'METEOR' && (it.y === 2 || it.y === 3)) {
+                        if (this.bag < 4) {
+                            this.items.splice(i, 1); this.bag++;
+                            sendHostEvent('HAPTIC', 'medium');
+                            this.addScore(it.type === 'BATTERY' ? 30 : 20, { magnet_pull: true });
+                            this.sound.playCollect(this.bag); pulled = true;
+                        }
+                    }
+                }
+                if (!pulled) this.sound.playMagnet();
+            }
+            checkStationLanding() {
+                for (let i = this.items.length - 1; i >= 0; i--) {
+                    const it = this.items[i];
+                    if (it.lane === this.station && it.y === 3) {
+                        if (it.type === 'METEOR') { this.items.splice(i, 1); this.handleMiss(); return; }
+                        else if (this.bag < 4) { this.items.splice(i, 1); this.bag++; this.addScore(it.type === 'BATTERY' ? 15 : 10); this.sound.playCollect(this.bag); }
+                    }
+                }
+            }
+            addScore(pts, flags = {}) {
+                const clearStep = this.score >= 1000 ? 500 : 300;
+                const prev = this.score, pH = Math.floor(prev / clearStep), pLv = Math.min(9, 1 + Math.floor(prev / 120));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score / clearStep), nLv = Math.min(9, 1 + Math.floor(this.score / 120)); this.level = nLv;
+                sendHostEvent('SCORE', { score: this.score, ...flags });
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; safeStore.set('gw_astro_sweeper_hi', this.highScore); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            handleMiss() {
+                if (this.mode === MODES.TRAINING) return;
+                this.misses++; this.bag = 0; this.sound.playMiss(); sendHostEvent('HAPTIC', 'error');
+                if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); }
+            }
+            advanceGameTick() {
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                for (let i = this.items.length - 1; i >= 0; i--) {
+                    const it = this.items[i]; it.y++;
+                    if (it.y === 3 && it.lane === this.station) {
+                        if (it.type === 'METEOR') { this.items.splice(i, 1); this.handleMiss(); if (this.mode === MODES.GAME_OVER) return; continue; }
+                        else if (this.bag < 4) { this.items.splice(i, 1); this.bag++; this.addScore(it.type === 'BATTERY' ? 15 : 10); this.sound.playCollect(this.bag); continue; }
+                    }
+                    if (it.y >= 4) {
+                        const tp = it.type; this.items.splice(i, 1);
+                        if (tp !== 'METEOR') { this.handleMiss(); if (this.mode === MODES.GAME_OVER) return; }
+                    }
+                }
+                if (this.spawnCooldown > 0) this.spawnCooldown--;
+                else {
+                    const maxItems = this.mode === MODES.GAME_B ? Math.min(5, 2 + Math.floor(this.score / 110)) : Math.min(3, 1 + Math.floor(this.score / 100));
+                    if (this.items.length < maxItems) {
+                        const targetTick = this.tickCount + 3;
+                        const landingConflict = this.items.some(it => {
+                            const rem = 3 - it.y;
+                            return rem >= 0 && Math.abs(targetTick - (this.tickCount + rem)) <= 1;
+                        });
+                        const activeMeteorsAtTarget = this.items.filter(it => it.type === 'METEOR' && (3 - it.y) === 3).length;
+                        const freeLanes = landingConflict ? [] : [1,2,3,4].filter(l => !this.items.some(it => it.lane === l && it.y <= 1));
+                        if (freeLanes.length > 0) {
+                            const cl = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+                            let tp = ITEM_TYPES[Math.floor(Math.random() * ITEM_TYPES.length)];
+                            if (tp === 'METEOR' && activeMeteorsAtTarget >= 2) tp = 'BOLT';
+                            this.items.push({ lane: cl, y: 0, type: tp });
+                            this.spawnCooldown = (this.mode === MODES.GAME_B ? 1 : 2) + (Math.random() < 0.35 ? 1 : 0);
+                        }
+                    }
+                }
+            }
+            update(now) {
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','magnetTimer','recycleFlashTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B || this.mode === MODES.TRAINING) {
+                    this.tickAccumulator += dt;
+                    const startMs = this.mode === MODES.GAME_B ? 560 : 700, floorMs = this.mode === MODES.GAME_B ? 165 : 190;
+                    const p = Math.min(1, this.score / 1600), eased = p * p * (3 - 2 * p);
+                    const interval = this.mode === MODES.TRAINING ? 650 : Math.round(startMs - (startMs - floorMs) * eased);
+                    if (this.tickAccumulator >= interval) {
+                        this.tickAccumulator -= interval; this.advanceGameTick();
+                        if (this.mode === MODES.TRAINING) {
+                            const target = this.items.find(it => it.type !== 'METEOR');
+                            if (this.bag >= 3) { if (this.station > 0) this.moveAstro(-1); else this.triggerMagnet(); }
+                            else if (target) { if (this.station !== target.lane) this.moveAstro(target.lane > this.station ? 1 : -1); else if (target.y >= 2) this.triggerMagnet(); }
+                        }
+                    }
+                } else if (this.mode === MODES.TIME) {
+                    this.demoTimer += dt;
+                    if (this.demoTimer >= 720) { this.demoTimer = 0; this.items.forEach(it => { it.y = (it.y + 1) % 4; if (it.y === 3) { this.station = it.lane; this.magnetTimer = 220; } }); }
+                }
+                this.render(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.08)'; ctx.strokeStyle = 'rgba(24,30,21,0.08)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2.2, w * 0.18), hh = h / 2;
+                const coords = [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]];
+                coords.forEach((r, i) => this.drawSegment(ctx, segs[i] === 1, c => { c.beginPath(); c.roundRect(r[0], r[1], r[2], r[3], t*0.4); c.fill(); }));
+            }
+            getStationX(W, st) { return W * 0.14 + st * W * 0.185; }
+            render() {
+                const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.40)'; ctx.lineWidth = Math.max(2, W*0.0038);
+                ctx.beginPath(); ctx.moveTo(W*0.04, H*0.91); ctx.quadraticCurveTo(W*0.5, H*0.86, W*0.96, H*0.91); ctx.stroke(); ctx.restore();
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer/140)%2===0);
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME A', W*0.045, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('GAME B', W*0.045, H*0.147); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText('TIME', W*0.22, H*0.095); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.042)}px "Orbitron", sans-serif`; c.fillText(`LV.${this.level}`, W*0.22, H*0.147); });
+                let disp = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const d = new Date(); disp = `${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`; colon = d.getSeconds()%2===0; } else if (forceAll) { disp = '8888'; colon = true; }
+                for (let i = 0; i < 4; i++) this.drawSevenSegmentDigit(ctx, W*0.39 + i*(W*0.04*1.32) + (i>=2?W*0.01:0), H*0.055, W*0.04, H*0.098, disp[i]);
+                this.drawSegment(ctx, colon, c => { const cx = W*0.39 + W*0.04*2.65; c.beginPath(); c.arc(cx, H*0.086, 2.5, 0, Math.PI*2); c.arc(cx, H*0.122, 2.5, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText('MISS', W*0.72, H*0.095); });
+                for (let m = 0; m < 3; m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735 + m*W*0.068, H*0.148, Math.min(W,H)*0.024, 0, Math.PI*2); c.fill(); });
+                let banner = this.maxFinaleTimer>0 ? '* 9999 MAX! *' : (this.newRecordFlashTimer>0 ? '* NEW RECORD *' : (this.levelUpFlashTimer>0 ? `^ LEVEL ${this.level}! ^` : (this.recycleFlashTimer>0 ? '* RECYCLED! *' : '')));
+                this.drawSegment(ctx, forceAll || banner !== '', c => { c.font = `900 ${Math.floor(H*0.044)}px "Orbitron", sans-serif`; c.fillText(banner || '* NEW RECORD *', W*0.64, H*0.23); });
+
+                this.drawSegment(ctx, true, c => {
+                    const rx = this.getStationX(W, 0), ry = H * 0.68, s = Math.min(W,H)*0.0032;
+                    c.save(); c.translate(rx, ry); c.scale(s, s);
+                    c.beginPath(); c.moveTo(-16, 24); c.lineTo(-12, -12); c.lineTo(12, -12); c.lineTo(16, 24); c.closePath(); c.fill();
+                    c.fillRect(-15, -18, 30, 5);
+                    c.restore();
+                });
+
+                for (let l = 1; l <= 4; l++) {
+                    const lx = this.getStationX(W, l);
+                    for (let ys = 0; ys < 4; ys++) {
+                        const it = this.items.find(x => x.lane === l && x.y === ys);
+                        const act = forceAll || Boolean(it);
+                        const tp = it ? it.type : ITEM_TYPES[(l + ys) % 3];
+                        this.drawSegment(ctx, act, c => {
+                            c.save(); c.translate(lx, [H*0.28, H*0.41, H*0.54, H*0.67][ys]); c.scale(Math.min(W,H)*0.0029, Math.min(W,H)*0.0029);
+                            if (tp === 'BOLT') {
+                                c.fillRect(-10, -8, 20, 6); c.fillRect(-4, -2, 8, 14);
+                            } else if (tp === 'BATTERY') {
+                                c.beginPath(); c.roundRect(-8, -10, 16, 22, 3); c.fill(); c.fillRect(-4, -14, 8, 4);
+                            } else {
+                                c.beginPath(); c.arc(0, 3, 11, 0, Math.PI*2); c.fill();
+                                c.beginPath(); c.moveTo(-10, -2); c.lineTo(0, -18); c.lineTo(10, -2); c.fill();
+                            }
+                            c.restore();
+                        });
+                    }
+                }
+
+                for (let st = 0; st < 5; st++) {
+                    const act = forceAll || (this.mode !== MODES.GAME_OVER && this.station === st);
+                    const mag = forceAll || (this.magnetTimer > 0 && this.station === st);
+                    const sx = this.getStationX(W, st), sy = H * 0.79;
+                    this.drawSegment(ctx, act, c => {
+                        c.save(); c.translate(sx, sy); const s = Math.min(W,H)*0.0031; c.scale(s, s);
+                        c.beginPath(); c.roundRect(-10, -4, 20, 22, 6); c.fill();
+                        c.beginPath(); c.arc(0, -14, 10, 0, Math.PI*2); c.fill();
+                        c.fillStyle = '#97a086'; c.beginPath(); c.roundRect(-6, -17, 12, 7, 3); c.fill();
+                        c.restore();
+                        if (act && this.bag > 0) {
+                            for (let b = 0; b < this.bag; b++) { c.beginPath(); c.arc(sx - 12 + b*8, sy - H*0.095, 2.5, 0, Math.PI*2); c.fill(); }
+                        }
+                    });
+                    this.drawSegment(ctx, mag, c => {
+                        c.save(); c.translate(sx, sy - H*0.08); c.lineWidth = 2.5;
+                        c.beginPath(); c.arc(0, 0, 12, Math.PI*1.15, Math.PI*1.85); c.stroke();
+                        c.beginPath(); c.arc(0, 0, 19, Math.PI*1.15, Math.PI*1.85); c.stroke();
+                        c.restore();
+                    });
+                }
+
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.90)'; ctx.roundRect(W*0.22,H*0.42,W*0.56,H*0.26,8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.072)}px "Orbitron", sans-serif`; ctx.fillText('GAME OVER', W*0.5, H*0.53); ctx.font = `700 ${Math.floor(H*0.04)}px "Noto Sans TC", sans-serif`; ctx.fillText(`HIGH SCORE: ${this.highScore}`, W*0.5, H*0.62); ctx.restore(); }
+            }
+            bindEvents() {
+                const bp = (id, fn) => { const el = document.getElementById(id); if (!el) return; let lastFire = 0; const fire = (e) => { if (e) e.preventDefault(); const now = performance.now(); if (now - lastFire < 45) return; lastFire = now; el.classList.add('pressed'); fn(); setTimeout(() => el.classList.remove('pressed'), 95); }; el.addEventListener('pointerdown', fire, { passive: false }); el.addEventListener('touchstart', fire, { passive: false }); };
+                bp('btnLeft', () => this.moveAstro(-1)); bp('btnRight', () => this.moveAstro(1)); bp('btnMagnet', () => this.triggerMagnet());
+                bp('btnGameA', () => this.startGame(MODES.GAME_A)); bp('btnGameB', () => this.startGame(MODES.GAME_B)); bp('btnTime', () => this.enterTimeMode()); bp('btnAcl', () => this.aclReset());
+                bp('btnSound', () => { this.sound.muted = !this.sound.muted; document.getElementById('soundIndicator').textContent = this.sound.muted ? '♪ OFF' : '♪ ON'; });
+                window.addEventListener('message', e => { if (e.data && e.data.type === 'START_TRAINING') this.startGame(MODES.TRAINING); });
+                window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (['arrowleft','arrowright',' '].includes(k)) e.preventDefault(); if (k==='arrowleft'||k==='a') this.moveAstro(-1); else if (k==='arrowright'||k==='d') this.moveAstro(1); else if (k===' '||k==='z') { if (this.mode===MODES.TIME||this.mode===MODES.GAME_OVER) this.startGame(this.lastPlayMode); else this.triggerMagnet(); } });
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => { const g = new AstroSweeperGame(document.getElementById('lcdCanvas')); g.enterTimeMode(); requestAnimationFrame(t => g.update(t)); });
+    </script>

@@ -1,0 +1,289 @@
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>POCKET &amp; TIME - 古堡幽靈迷宮 (PHANTOM MAZE)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        :root { --shell-plum: #2c1638; --shell-plum-light: #472459; --shell-plum-dark: #160a1c; --gold-light: #f4e7c5; --gold-mid: #dec996; --gold-dark: #b39b62; --lcd-bg: #9ca58b; --lcd-bg-dark: #879176; --btn-red: #c92a2a; --btn-red-light: #e63939; --btn-red-dark: #7a1212; }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { margin: 0; padding: clamp(4px, 1.2vw, 10px); min-height: 100vh; background: radial-gradient(circle at 50% 35%, #23162b 0%, #0d0810 100%); font-family: 'Noto Sans TC', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+        .clamshell-unit { width: 100%; max-width: 780px; display: flex; flex-direction: column; align-items: center; }
+        .shell-half { position: relative; width: 100%; background: linear-gradient(145deg, var(--shell-plum-light) 0%, var(--shell-plum) 40%, var(--shell-plum-dark) 100%); padding: clamp(5px, 1.2vw, 11px); border: 2px solid #0d0512; }
+        .shell-top { border-radius: clamp(12px, 2.4vw, 22px) clamp(12px, 2.4vw, 22px) 8px 8px; }
+        .shell-bottom { border-radius: 8px 8px clamp(12px, 2.4vw, 22px) clamp(12px, 2.4vw, 22px); }
+        .clamshell-hinge { width: 96%; height: clamp(8px, 1.6vw, 14px); background: linear-gradient(180deg, #120717 0%, #3d1e4d 45%, #120717 100%); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+        .hinge-knuckle { width: 42px; height: 9px; border-radius: 3px; background: linear-gradient(180deg, #e9d8a6, #9c8650); }
+        .gold-faceplate { position: relative; background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-dark) 100%); border-radius: clamp(8px, 1.6vw, 14px); padding: clamp(5px, 1.1vw, 10px) clamp(7px, 1.4vw, 12px); border: 2px solid #756031; }
+        .top-plate-grid { display: grid; grid-template-columns: clamp(72px, 15vw, 126px) 1fr clamp(72px, 15vw, 126px); gap: clamp(5px, 1.2vw, 12px); align-items: center; }
+        .bottom-plate-grid { display: grid; grid-template-columns: clamp(80px, 17vw, 138px) 1fr clamp(80px, 17vw, 138px); gap: clamp(5px, 1.2vw, 12px); align-items: center; }
+        .brand-box { text-align: center; }
+        .brand-pill { display: inline-block; border: 1.5px solid var(--shell-plum); color: var(--shell-plum); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.35rem, 0.85vw, 0.58rem); padding: 1px 6px; border-radius: 999px; }
+        .pt-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.45rem, 1.1vw, 0.8rem); color: #241030; }
+        .pt-sub { font-size: clamp(0.35rem, 0.82vw, 0.58rem); font-weight: 900; color: var(--shell-plum); }
+        .lcd-bezel { background: linear-gradient(180deg, #271233 0%, #14081c 100%); border-radius: 10px; padding: clamp(4px, 0.9vw, 7px) clamp(5px, 1.1vw, 9px); border: 2px solid #756031; }
+        .lcd-strip { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.4rem, 0.88vw, 0.65rem); font-weight: 900; color: #f4e7c5; padding-bottom: 3px; }
+        .lcd-glass { position: relative; width: 100%; aspect-ratio: 16 / 7.4; background: linear-gradient(135deg, #a7b096 0%, var(--lcd-bg) 55%, var(--lcd-bg-dark) 100%); border-radius: 6px; overflow: hidden; border: 2px solid #181c16; }
+        canvas.lcd-canvas { width: 100%; height: 100%; display: block; }
+        .sys-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(3px, 0.7vw, 5px); background: rgba(44,22,56,0.08); padding: 5px; border-radius: 8px; }
+        .sys-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .metal-pill-btn { width: clamp(24px, 5vw, 40px); height: clamp(12px, 2.1vw, 15px); border-radius: 999px; background: linear-gradient(180deg, #fff 0%, #d4d8dc 55%, #9aa1a8 100%); border: 1px solid #2b2416; cursor: pointer; padding: 0; }
+        .metal-pill-btn.active-mode { background: linear-gradient(180deg, #ffe066 0%, #fcc419 100%); }
+        .acl-pin-btn { width: 15px; height: 15px; border-radius: 50%; background: #4a3d24; border: 1px solid #241c0d; cursor: pointer; padding: 0; }
+        .sys-label { font-family: 'Orbitron', sans-serif; font-size: clamp(0.3rem, 0.68vw, 0.48rem); font-weight: 900; color: #241030; }
+        .cross-pad { width: clamp(64px, 13vw, 96px); height: clamp(64px, 13vw, 96px); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); margin: 0 auto; }
+        .dpad-arm { background: linear-gradient(180deg, #3c4047 0%, #1f2226 100%); border: 1.5px solid #0d0f12; color: #dce2eb; font-size: clamp(0.55rem, 1.2vw, 0.8rem); display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 0; }
+        .dpad-arm.pressed { background: #ffd43b; color: #111; }
+        .dpad-up { grid-column: 2; grid-row: 1; border-radius: 5px 5px 0 0; }
+        .dpad-left { grid-column: 1; grid-row: 2; border-radius: 5px 0 0 5px; }
+        .dpad-center { grid-column: 2; grid-row: 2; background: #25282e; }
+        .dpad-right { grid-column: 3; grid-row: 2; border-radius: 0 5px 5px 0; }
+        .dpad-down { grid-column: 2; grid-row: 3; border-radius: 0 0 5px 5px; }
+        .action-pod { display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(44,22,56,0.08); border-radius: 14px; padding: clamp(5px, 1.2vw, 10px); }
+        .red-rubber-btn { position: relative; width: clamp(44px, 9vw, 64px); height: clamp(44px, 9vw, 64px); border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--btn-red-light), var(--btn-red) 65%, var(--btn-red-dark) 100%); border: 2px solid #2b1414; box-shadow: 0 5px 0 #4a0d0d; cursor: pointer; color: #fff; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(0.52rem, 1.2vw, 0.78rem); touch-action: manipulation; padding: 0; }
+        .red-rubber-btn:active, .red-rubber-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #4a0d0d; }
+        .ctrl-caption { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; font-size: clamp(0.34rem, 0.8vw, 0.56rem); font-weight: 900; color: #241030; }
+    </style>
+
+
+    <main class="clamshell-unit">
+        <section class="shell-half shell-top">
+            <div class="gold-faceplate">
+                <div class="top-plate-grid">
+                    <div class="brand-box"><div class="brand-pill">RETROTRON</div><div class="pt-title">POCKET &amp; TIME</div><div class="pt-sub">MULTI SCREEN · 古堡幽靈迷宮</div></div>
+                    <div class="lcd-bezel">
+                        <div class="lcd-strip"><span>ATTIC · 古堡閣樓</span><span style="color:#ffd43b;font-family:'Orbitron'">★ PHANTOM MAZE ★</span><span id="soundIndicator">♪ ON</span></div>
+                        <div class="lcd-glass"><canvas id="topLcdCanvas" class="lcd-canvas"></canvas></div>
+                    </div>
+                    <div class="sys-grid">
+                        <div class="sys-item"><button id="btnGameA" class="metal-pill-btn"></button><span class="sys-label">GAME A</span></div>
+                        <div class="sys-item"><button id="btnGameB" class="metal-pill-btn"></button><span class="sys-label">GAME B</span></div>
+                        <div class="sys-item"><button id="btnTime" class="metal-pill-btn"></button><span class="sys-label">TIME</span></div>
+                        <div class="sys-item"><button id="btnSound" class="metal-pill-btn"></button><span class="sys-label">SOUND</span></div>
+                        <div class="sys-item" style="grid-column: span 2;"><button id="btnAcl" class="acl-pin-btn"></button><span class="sys-label">ACL</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="clamshell-hinge"><div class="hinge-knuckle"></div><span style="font-family:'Orbitron';font-size:0.5rem;color:#f4e7c5">DUAL LCD FLEX CONNECTOR · MODEL PM-85</span><div class="hinge-knuckle"></div></div>
+        <section class="shell-half shell-bottom">
+            <div class="gold-faceplate">
+                <div class="bottom-plate-grid">
+                    <div>
+                        <div class="cross-pad">
+                            <button id="btnUp" class="dpad-arm dpad-up">▲</button>
+                            <button id="btnLeft" class="dpad-arm dpad-left">◀</button>
+                            <div class="dpad-center"></div>
+                            <button id="btnRight" class="dpad-arm dpad-right">▶</button>
+                            <button id="btnDown" class="dpad-arm dpad-down">▼</button>
+                        </div>
+                        <div class="ctrl-caption" style="text-align:center;margin-top:3px;">+ CONTROL PAD</div>
+                    </div>
+                    <div class="lcd-bezel">
+                        <div class="lcd-strip"><span>DUNGEON · 地下迷宮</span><span>KEYS &amp; IRON GATE</span></div>
+                        <div class="lcd-glass"><canvas id="bottomLcdCanvas" class="lcd-canvas"></canvas></div>
+                    </div>
+                    <div class="action-pod"><button id="btnTrap" class="red-rubber-btn">TRAP</button><span class="ctrl-caption">TRAP 鐵閘封印</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const safeStore = { get(k, d='0'){ try{ return localStorage.getItem(k) || d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} } };
+        function sendHostEvent(type, payload) { try { window.parent.postMessage({ source: 'RETRO_CARTRIDGE', game: 'maze', type, payload }, '*'); } catch(e){} }
+        class PiezoSoundEngine {
+            constructor() { this.ctx = null; this.muted = false; }
+            init() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) this.ctx = new A(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+            playTone(freq, dur = 0.05, type = 'square', vol = 0.08, delay = 0) {
+                if (this.muted) return; this.init(); if (!this.ctx) return;
+                try { const now = this.ctx.currentTime + delay, o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, now); g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + dur); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur); } catch(e){}
+            }
+            playTick(p) { this.playTone(p%2===0?520:440, 0.025, 'square', 0.038); }
+            playStep() { this.playTone(920, 0.028, 'square', 0.055); }
+            playKey() { [1318, 1760].forEach((n,i) => this.playTone(n, 0.05, 'square', 0.09, i*0.045)); }
+            playTrap() { this.playTone(320, 0.06, 'square', 0.09, 0); this.playTone(180, 0.08, 'square', 0.1, 0.05); }
+            playChest() { [1046, 1318, 1568, 2093, 2637].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.095, i*0.055)); }
+            playBonus() { [1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.09, i*0.06)); }
+            playNewRecord() { [1046,1046,1318,1568,2093,1568,2093].forEach((n,i) => this.playTone(n, i===6?0.16:0.055, 'square', 0.095, i*0.065)); }
+            playLevelUp() { [784,988,1175,1568].forEach((n,i) => this.playTone(n, 0.055, 'square', 0.085, i*0.055)); }
+            playMaxFinale() { [1046,1318,1568,2093,2637,2093,1568,2093,2637].forEach((n,i) => this.playTone(n, 0.07, 'square', 0.1, i*0.07)); }
+            playMiss() { this.playTone(250, 0.12, 'sawtooth', 0.11, 0); this.playTone(155, 0.25, 'sawtooth', 0.12, 0.13); }
+            playStart() { [523,659,784,1046].forEach((n,i) => this.playTone(n, 0.06, 'square', 0.08, i*0.065)); }
+            playGameOver() { [784,659,523,392,294].forEach((n,i) => this.playTone(n, 0.11, 'square', 0.09, i*0.11)); }
+        }
+        const MODES = { TIME: 'TIME', GAME_A: 'GAME_A', GAME_B: 'GAME_B', TRAINING: 'TRAINING', GAME_OVER: 'GAME_OVER' };
+        class PhantomMazeGame {
+            constructor(tc, bc) {
+                this.topCanvas = tc; this.topCtx = tc.getContext('2d'); this.bottomCanvas = bc; this.bottomCtx = bc.getContext('2d'); this.sound = new PiezoSoundEngine();
+                this.mode = MODES.TIME; this.lastPlayMode = MODES.GAME_A; this.score = 0;
+                this.highScore = parseInt(safeStore.get('gw_phantom_maze_hi', '0'), 10);
+                this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0;
+                this.playerFloor = 0; this.playerX = 0; this.facing = 1;
+                this.keys = [true, true, true]; this.ghosts = []; this.gateTimer = 0; this.trapCooldownTicks = 0;
+                this.chestFlashTimer = 0; this.bonusFlashTimer = 0; this.levelUpFlashTimer = 0; this.newRecordFlashTimer = 0; this.maxFinaleTimer = 0; this.aclFlashTimer = 0;
+                this.tickAccumulator = 0; this.tickCount = 0; this.lastFrameTime = performance.now(); this.demoTimer = 0;
+                this.bindEvents(); this.resizeCanvases(); window.addEventListener('resize', () => this.resizeCanvases());
+            }
+            resizeCanvases() { const d = Math.min(window.devicePixelRatio || 1, 2); [this.topCanvas, this.bottomCanvas].forEach(c => { const r = c.parentElement.getBoundingClientRect(); c.width = Math.max(300, Math.floor(r.width * d)); c.height = Math.max(140, Math.floor(r.height * d)); }); }
+            startGame(mode) { this.sound.init(); this.mode = mode; if (mode !== MODES.TRAINING) this.lastPlayMode = mode; this.score = 0; this.level = 1; this.newRecordBrokenThisRun = false; this.misses = 0; this.playerFloor = 0; this.playerX = 0; this.facing = 1; this.keys = [true, true, true]; this.ghosts = [{ floor: 0, x: 3, dir: -1, stunnedTicks: 0 }, { floor: 1, x: 2, dir: -1, stunnedTicks: 0 }]; if (mode === MODES.GAME_B) this.ghosts.push({ floor: 1, x: 0, dir: 1, stunnedTicks: 0 }); this.gateTimer = 0; this.trapCooldownTicks = 0; this.tickAccumulator = 0; this.tickCount = 0; this.updateModeButtonsUI(); this.sound.playStart(); sendHostEvent('HAPTIC', 'medium'); }
+            enterTimeMode() { this.sound.init(); this.mode = MODES.TIME; this.misses = 0; this.playerFloor = 0; this.playerX = 1; this.keys = [true, false, true]; this.ghosts = [{ floor: 0, x: 3, dir: -1, stunnedTicks: 0 }, { floor: 1, x: 1, dir: 1, stunnedTicks: 0 }]; this.updateModeButtonsUI(); }
+            aclReset() { this.sound.init(); this.score = 0; this.misses = 0; this.mode = MODES.TIME; this.aclFlashTimer = 450; this.updateModeButtonsUI(); this.sound.playTone(1046, 0.15, 'square', 0.08); sendHostEvent('HAPTIC', 'medium'); }
+            updateModeButtonsUI() { document.getElementById('btnGameA').classList.toggle('active-mode', this.mode === MODES.GAME_A); document.getElementById('btnGameB').classList.toggle('active-mode', this.mode === MODES.GAME_B); document.getElementById('btnTime').classList.toggle('active-mode', this.mode === MODES.TIME); }
+            moveExplorer(dx, dy) {
+                if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) return;
+                if (dx !== 0) { const nx = Math.max(0, Math.min(3, this.playerX + dx)); if (nx !== this.playerX) { sendHostEvent('HAPTIC', 'light'); this.playerX = nx; this.facing = dx; this.sound.playStep(); } }
+                else if (dy !== 0) { if (this.playerX === 0 || this.playerX === 1 || this.playerX === 3) { const nf = dy < 0 ? 0 : 1; if (nf !== this.playerFloor) { sendHostEvent('HAPTIC', 'light'); this.playerFloor = nf; this.sound.playStep(); } } }
+                this.checkRoomInteractions();
+            }
+            triggerTrap() {
+                if (this.mode !== MODES.GAME_A && this.mode !== MODES.GAME_B && this.mode !== MODES.TRAINING) return;
+                if (this.trapCooldownTicks > 0) { this.sound.playStep(); return; }
+                this.trapCooldownTicks = 6; this.gateTimer = 520; let sealedCount = 0;
+                this.ghosts.forEach(g => { if (g.stunnedTicks <= 0 && g.floor === this.playerFloor && (g.x === 1 || g.x === 2)) { g.stunnedTicks = 6; sealedCount++; } });
+                this.sound.playTrap();
+                if (sealedCount > 0) { sendHostEvent('HAPTIC', 'success'); this.addScore(50 * sealedCount, { seal_ghost: true }); }
+            }
+            checkRoomInteractions() {
+                if (this.playerFloor === 0 && this.playerX === 3 && this.keys[0]) { this.keys[0] = false; this.addScore(25); this.sound.playKey(); }
+                if (this.playerFloor === 1 && this.playerX === 0 && this.keys[1]) { this.keys[1] = false; this.addScore(25); this.sound.playKey(); }
+                if (this.playerFloor === 1 && this.playerX === 3 && this.keys[2]) { this.keys[2] = false; this.addScore(25); this.sound.playKey(); }
+                if (this.playerFloor === 0 && this.playerX === 2 && this.keys.every(k => !k)) { this.keys = [true, true, true]; this.chestFlashTimer = 850; sendHostEvent('HAPTIC', 'success'); this.addScore(100, { chest: true }); this.sound.playChest(); }
+                const hitGhost = this.ghosts.find(g => g.stunnedTicks <= 0 && g.floor === this.playerFloor && g.x === this.playerX);
+                if (hitGhost) this.handleMiss();
+            }
+            addScore(pts, flags = {}) {
+                const clearStep = this.score >= 1000 ? 500 : 300;
+                const prev = this.score, pH = Math.floor(prev / clearStep), pLv = Math.min(9, 1 + Math.floor(prev / 150));
+                this.score = Math.min(9999, this.score + pts);
+                const nH = Math.floor(this.score / clearStep), nLv = Math.min(9, 1 + Math.floor(this.score / 150)); this.level = nLv;
+                sendHostEvent('SCORE', { score: this.score, ...flags });
+                if (this.score === 9999 && prev < 9999) { this.maxFinaleTimer = 2600; this.sound.playMaxFinale(); }
+                if (this.score > this.highScore) { const had = this.highScore > 0; this.highScore = this.score; safeStore.set('gw_phantom_maze_hi', this.highScore); if (had && !this.newRecordBrokenThisRun) { this.newRecordBrokenThisRun = true; this.newRecordFlashTimer = 1400; this.sound.playNewRecord(); } }
+                if (nLv > pLv) { this.levelUpFlashTimer = 1100; if (this.newRecordFlashTimer <= 0 && this.maxFinaleTimer <= 0) this.sound.playLevelUp(); }
+                if (nH > pH && this.misses > 0) { this.misses = 0; this.bonusFlashTimer = 1000; this.sound.playBonus(); }
+            }
+            getBalancedTickInterval() {
+                if (this.mode === MODES.TRAINING) return 680;
+                const startMs = this.mode === MODES.GAME_B ? 620 : 780, floorMs = this.mode === MODES.GAME_B ? 210 : 250;
+                const p = Math.min(1, this.score / 1600), eased = p * p * (3 - 2 * p);
+                return Math.round(startMs - (startMs - floorMs) * eased);
+            }
+            advanceGameTick() {
+                this.tickCount++; this.sound.playTick(this.tickCount);
+                if (this.trapCooldownTicks > 0) this.trapCooldownTicks--;
+                this.ghosts.forEach((g, idx) => {
+                    if (g.stunnedTicks > 0) { g.stunnedTicks--; return; }
+                    if ((g.x === 0 || g.x === 1 || g.x === 3) && g.floor !== this.playerFloor && (this.tickCount + idx) % 3 === 0) g.floor = this.playerFloor;
+                    else { g.x += g.dir; if (g.x >= 3) { g.x = 3; g.dir = -1; } else if (g.x <= 0) { g.x = 0; g.dir = 1; } }
+                });
+                const hitGhost = this.ghosts.find(g => g.stunnedTicks <= 0 && g.floor === this.playerFloor && g.x === this.playerX);
+                if (hitGhost) this.handleMiss();
+            }
+            handleMiss() { if (this.mode === MODES.TRAINING) return; this.misses++; this.sound.playMiss(); sendHostEvent('HAPTIC', 'error'); this.playerFloor = 0; this.playerX = 0; if (this.misses >= 3) { this.mode = MODES.GAME_OVER; this.updateModeButtonsUI(); this.sound.playGameOver(); } }
+            update(now) {
+                const dt = Math.min(100, now - this.lastFrameTime); this.lastFrameTime = now;
+                ['aclFlashTimer','gateTimer','chestFlashTimer','bonusFlashTimer','levelUpFlashTimer','newRecordFlashTimer','maxFinaleTimer'].forEach(k => { if (this[k] > 0) this[k] = Math.max(0, this[k] - dt); });
+                if (this.mode === MODES.GAME_A || this.mode === MODES.GAME_B || this.mode === MODES.TRAINING) {
+                    this.tickAccumulator += dt; const interval = this.getBalancedTickInterval();
+                    if (this.tickAccumulator >= interval) {
+                        this.tickAccumulator -= interval; this.advanceGameTick();
+                        if (this.mode === MODES.TRAINING) {
+                            const inCenter = this.ghosts.some(g => g.stunnedTicks <= 0 && g.floor === this.playerFloor && (g.x === 1 || g.x === 2));
+                            if (inCenter) this.triggerTrap();
+                            else if (this.keys[0]) { if (this.playerFloor !== 0) this.moveExplorer(0, -1); else if (this.playerX !== 3) this.moveExplorer(1, 0); }
+                            else if (this.keys[1]) { if (this.playerFloor !== 1) this.moveExplorer(0, 1); else if (this.playerX !== 0) this.moveExplorer(-1, 0); }
+                            else if (this.keys[2]) { if (this.playerFloor !== 1) this.moveExplorer(0, 1); else if (this.playerX !== 3) this.moveExplorer(1, 0); }
+                            else { if (this.playerFloor !== 0) this.moveExplorer(0, -1); else if (this.playerX !== 2) this.moveExplorer(this.playerX < 2 ? 1 : -1, 0); }
+                        }
+                    }
+                } else if (this.mode === MODES.TIME) { this.demoTimer += dt; if (this.demoTimer >= 720) { this.demoTimer = 0; this.ghosts.forEach(g => { g.x += g.dir; if (g.x >= 3 || g.x <= 0) g.dir *= -1; }); } }
+                this.renderTopScreen(); this.renderBottomScreen(); requestAnimationFrame(t => this.update(t));
+            }
+            drawSegment(ctx, act, fn) {
+                ctx.save();
+                if (act) { ctx.save(); ctx.translate(2, 2.5); ctx.fillStyle = 'rgba(20,26,17,0.23)'; ctx.strokeStyle = 'rgba(20,26,17,0.23)'; fn(ctx); ctx.restore(); ctx.fillStyle = '#181e15'; ctx.strokeStyle = '#181e15'; }
+                else { ctx.fillStyle = 'rgba(24,30,21,0.08)'; ctx.strokeStyle = 'rgba(24,30,21,0.08)'; }
+                fn(ctx); ctx.restore();
+            }
+            drawSevenSegmentDigit(ctx, x, y, w, h, ch) {
+                const map = { '0':[1,1,1,1,1,1,0],'1':[0,1,1,0,0,0,0],'2':[1,1,0,1,1,0,1],'3':[1,1,1,1,0,0,1],'4':[0,1,1,0,0,1,1],'5':[1,0,1,1,0,1,1],'6':[1,0,1,1,1,1,1],'7':[1,1,1,0,0,0,0],'8':[1,1,1,1,1,1,1],'9':[1,1,1,1,0,1,1],' ':[0,0,0,0,0,0,0] };
+                const segs = map[ch] || map[' '], t = Math.max(2, w * 0.18), hh = h / 2;
+                [[x+t,y,w-2*t,t],[x+w-t,y+t,t,hh-1.5*t],[x+w-t,y+hh+0.5*t,t,hh-1.5*t],[x+t,y+h-t,w-2*t,t],[x,y+hh+0.5*t,t,hh-1.5*t],[x,y+t,t,hh-1.5*t],[x+t,y+hh-t/2,w-2*t,t]].forEach((r, i) => this.drawSegment(ctx, segs[i]===1, c => { c.beginPath(); c.roundRect(r[0],r[1],r[2],r[3],t*0.4); c.fill(); }));
+            }
+            drawExplorer(ctx, x, y, scale, facing) {
+                ctx.save(); ctx.translate(x, y); if (facing < 0) ctx.scale(-1, 1); ctx.scale(scale, scale);
+                ctx.fillRect(-10, -24, 20, 3); ctx.beginPath(); ctx.arc(0, -24, 6, Math.PI, 0); ctx.fill();
+                ctx.beginPath(); ctx.arc(0, -16, 5.5, 0, Math.PI*2); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(-8, -9); ctx.lineTo(7, -9); ctx.lineTo(10, 12); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill();
+                ctx.fillRect(8, -6, 8, 3); ctx.beginPath(); ctx.roundRect(13, -3, 6, 9, 2); ctx.fill();
+                ctx.restore();
+            }
+            drawPhantom(ctx, x, y, scale, isStunned) {
+                ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+                ctx.beginPath(); ctx.arc(0, -12, 11, Math.PI, 0); ctx.lineTo(11, 10); ctx.lineTo(5.5, 4); ctx.lineTo(0, 10); ctx.lineTo(-5.5, 4); ctx.lineTo(-11, 10); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#97a086'; ctx.beginPath(); ctx.arc(-4, -12, 2.5, 0, Math.PI*2); ctx.arc(4, -12, 2.5, 0, Math.PI*2); ctx.fill();
+                if (isStunned) { ctx.fillStyle = '#181e15'; ctx.fillRect(-13, -26, 26, 3); ctx.fillRect(-8, -30, 16, 2.5); }
+                ctx.restore();
+            }
+            drawAntiqueKey(ctx, x, y, scale) {
+                ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+                ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-7, 0, 5.5, 0, Math.PI*2); ctx.stroke();
+                ctx.fillRect(-1, -1.8, 15, 3.6); ctx.fillRect(7, 1.8, 3, 5); ctx.fillRect(11, 1.8, 3, 5);
+                ctx.restore();
+            }
+            drawFloorRooms(ctx, W, H, floorIdx, forceAll) {
+                ctx.save(); ctx.strokeStyle = 'rgba(32,38,28,0.4)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(W*0.05, H*0.86); ctx.lineTo(W*0.95, H*0.86); ctx.stroke();
+                [0, 1, 3].forEach(col => { const sx = W * (0.14 + col * 0.24); ctx.beginPath(); for (let s=0; s<4; s++) { ctx.moveTo(sx-13, H*(0.46+s*0.1)); ctx.lineTo(sx+13, H*(0.46+s*0.1)); } ctx.stroke(); });
+                ctx.restore();
+                const sc = Math.min(W/760, H/240) * 0.92;
+                [0, 1, 2, 3].forEach(col => {
+                    const rx = W * (0.14 + col * 0.24), ry = H * 0.68;
+                    if (col === 1 || col === 2) {
+                        const gateDown = forceAll || this.gateTimer > 0 || this.ghosts.some(g => g.stunnedTicks > 0 && g.floor === floorIdx && (g.x === 1 || g.x === 2));
+                        this.drawSegment(ctx, gateDown, c => { c.fillRect(rx-13, H*0.36, 3.5, H*0.48); c.fillRect(rx-4, H*0.36, 3.5, H*0.48); c.fillRect(rx+5, H*0.36, 3.5, H*0.48); c.fillRect(rx+12, H*0.36, 3.5, H*0.48); c.fillRect(rx-14, H*0.48, 30, 3.5); c.fillRect(rx-14, H*0.64, 30, 3.5); });
+                    }
+                    const hasExplorer = forceAll || (this.mode !== MODES.GAME_OVER && this.playerFloor === floorIdx && this.playerX === col);
+                    this.drawSegment(ctx, hasExplorer, c => this.drawExplorer(c, rx, ry, sc, this.facing));
+                    const ghost = this.ghosts.find(g => g.floor === floorIdx && g.x === col);
+                    this.drawSegment(ctx, forceAll || Boolean(ghost), c => this.drawPhantom(c, rx, ry, sc, ghost && ghost.stunnedTicks > 0));
+                });
+            }
+            renderTopScreen() {
+                const ctx = this.topCtx, W = this.topCanvas.width, H = this.topCanvas.height; ctx.clearRect(0, 0, W, H);
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer / 140) % 2 === 0);
+                const labelY = H * 0.15;
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron"`; c.fillText('GAME A', W*0.04, labelY); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron"`; c.fillText('GAME B', W*0.04, labelY+H*0.09); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.TIME, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron"`; c.fillText('TIME', W*0.22, labelY); });
+                this.drawSegment(ctx, forceAll || this.mode === MODES.GAME_A || this.mode === MODES.GAME_B, c => { c.font = `900 ${Math.floor(H*0.072)}px "Orbitron"`; c.fillText(`LV.${this.level}`, W*0.22, labelY+H*0.09); });
+                let str = String(this.score).padStart(4, ' '), colon = false;
+                if (this.mode === MODES.TIME && !forceAll) { const n = new Date(); str = `${String(n.getHours()).padStart(2,'0')}${String(n.getMinutes()).padStart(2,'0')}`; colon = n.getSeconds()%2===0; } else if (forceAll) { str = '8888'; colon = true; }
+                const dW = W*0.038, dH = H*0.165, sX = W*0.39, sY = H*0.075;
+                for (let i=0;i<4;i++) this.drawSevenSegmentDigit(ctx, sX+i*(dW*1.32)+(i>=2?dW*0.24:0), sY, dW, dH, str[i]);
+                this.drawSegment(ctx, colon, c => { const cx = sX+dW*2.65; c.beginPath(); c.arc(cx, sY+dH*0.32, dW*0.11, 0, Math.PI*2); c.arc(cx, sY+dH*0.68, dW*0.11, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, forceAll || this.misses > 0, c => { c.font = `900 ${Math.floor(H*0.075)}px "Orbitron"`; c.fillText('MISS', W*0.72, labelY); });
+                for (let m=0;m<3;m++) this.drawSegment(ctx, forceAll || m < this.misses, c => { c.beginPath(); c.arc(W*0.735+m*W*0.068, H*0.22, Math.min(W,H)*0.042, 0, Math.PI*2); c.fill(); });
+                this.drawSegment(ctx, true, c => { c.beginPath(); c.roundRect(W*0.58, H*0.66, 30, 18, 3); c.fill(); c.fillStyle = '#97a086'; c.fillRect(W*0.58, H*0.71, 30, 2.5); c.beginPath(); c.arc(W*0.58 + 15, H*0.72, 2.8, 0, Math.PI*2); c.fill(); });
+                const sc = Math.min(W/760, H/240) * 0.92;
+                this.drawSegment(ctx, forceAll || this.keys[0], c => this.drawAntiqueKey(c, W*0.87, H*0.68, sc));
+                this.drawFloorRooms(ctx, W, H, 0, forceAll);
+            }
+            renderBottomScreen() {
+                const ctx = this.bottomCtx, W = this.bottomCanvas.width, H = this.bottomCanvas.height; ctx.clearRect(0, 0, W, H);
+                const forceAll = this.aclFlashTimer > 0 || (this.maxFinaleTimer > 0 && Math.floor(this.maxFinaleTimer / 140) % 2 === 0);
+                const sc = Math.min(W/760, H/240) * 0.92;
+                this.drawSegment(ctx, forceAll || this.keys[1], c => this.drawAntiqueKey(c, W*0.14, H*0.68, sc));
+                this.drawSegment(ctx, forceAll || this.keys[2], c => this.drawAntiqueKey(c, W*0.87, H*0.68, sc));
+                this.drawFloorRooms(ctx, W, H, 1, forceAll);
+                if (this.mode === MODES.GAME_OVER) { ctx.save(); ctx.fillStyle = 'rgba(156,165,139,0.9)'; ctx.roundRect(W*0.22, H*0.30, W*0.56, H*0.38, 8); ctx.fill(); ctx.strokeStyle = '#181e15'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#181e15'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.floor(H*0.11)}px "Orbitron"`; ctx.fillText('GAME OVER', W*0.5, H*0.48); ctx.font = `700 ${Math.floor(H*0.062)}px "Noto Sans TC"`; ctx.fillText(`HIGH SCORE: ${this.highScore}`, W*0.5, H*0.61); ctx.restore(); }
+            }
+            bindEvents() {
+                const bp = (id, fn) => { const el = document.getElementById(id); if (!el) return; el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('pressed'); fn(); setTimeout(() => el.classList.remove('pressed'), 110); }); };
+                bp('btnUp', () => this.moveExplorer(0, -1)); bp('btnDown', () => this.moveExplorer(0, 1)); bp('btnLeft', () => this.moveExplorer(-1, 0)); bp('btnRight', () => this.moveExplorer(1, 0)); bp('btnTrap', () => this.triggerTrap());
+                bp('btnGameA', () => this.startGame(MODES.GAME_A)); bp('btnGameB', () => this.startGame(MODES.GAME_B)); bp('btnTime', () => this.enterTimeMode()); bp('btnAcl', () => this.aclReset());
+                bp('btnSound', () => { this.sound.muted = !this.sound.muted; document.getElementById('soundIndicator').textContent = this.sound.muted ? '♪ OFF' : '♪ ON'; });
+                window.addEventListener('message', e => { if (e.data && e.data.type === 'START_TRAINING') this.startGame(MODES.TRAINING); });
+                window.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault(); if (k==='arrowup'||k==='w') this.moveExplorer(0,-1); else if (k==='arrowdown'||k==='s') this.moveExplorer(0,1); else if (k==='arrowleft'||k==='a') this.moveExplorer(-1,0); else if (k==='arrowright'||k==='d') this.moveExplorer(1,0); else if (k===' '||k==='z') { if (this.mode===MODES.TIME||this.mode===MODES.GAME_OVER) this.startGame(this.lastPlayMode); else this.triggerTrap(); } });
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => { const g = new PhantomMazeGame(document.getElementById('topLcdCanvas'), document.getElementById('bottomLcdCanvas')); g.enterTimeMode(); requestAnimationFrame(t => g.update(t)); });
+    </script>

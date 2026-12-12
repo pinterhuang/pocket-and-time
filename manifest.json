@@ -1,0 +1,9 @@
+{
+  "name": "Pocket & Time 8-in-1",
+  "short_name": "Pocket&Time",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#121110",
+  "theme_color": "#1c1917"
+}
