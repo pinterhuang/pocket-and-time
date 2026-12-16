@@ -15,10 +15,7 @@ class AppConfig {
   /// Every game in this app has a single leaderboard called `main` (both play modes share it).
   static const board = 'main';
 
-  // RevenueCat public SDK keys (empty = store disabled). Pass with --dart-define.
-  static const rcKeyIos = String.fromEnvironment('RC_KEY_IOS');
-  static const rcKeyAndroid = String.fromEnvironment('RC_KEY_ANDROID');
 
-  /// Entitlement id configured in RevenueCat for the one-time "remove ads" product (NT$30 / US$1).
-  static const removeAdsEntitlement = 'remove_ads';
+  /// Product id of the one-time "remove ads" purchase (same id in App Store Connect and Google Play).
+  static const removeAdsProductId = 'remove_ads';
 }

@@ -135,6 +135,36 @@ class _ProfilePageState extends State<ProfilePage> {
     if (mounted) setState(() => busy = false);
   }
 
+  Future<void> _deleteData() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('delete_data')),
+        content: Text(tr('delete_confirm')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('cancel'))),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: Colors.redAccent, foregroundColor: Colors.white), onPressed: () => Navigator.pop(c, true), child: Text(tr('delete_data'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await ApiClient.instance.deleteAccount();
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      Navigator.of(context).pop(); // a fresh anonymous account is created only if the player uses online features again
+      messenger.showSnackBar(SnackBar(content: Text(tr('delete_done'))));
+      return;
+    } on ApiException catch (e) {
+      error = _transferError(e);
+    }
+    if (mounted) setState(() => busy = false);
+  }
+
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xFFE9DCB4);
@@ -152,6 +182,10 @@ class _ProfilePageState extends State<ProfilePage> {
                 controller: nick, maxLength: 16, style: const TextStyle(color: ink),
                 decoration: InputDecoration(labelText: tr('nickname'), border: const OutlineInputBorder()),
               ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SelectableText('${tr('player_id')}: ${ApiClient.instance.profile?.userId ?? '-'}', style: TextStyle(color: ink.withValues(alpha: .6), fontSize: 13)),
+              ),
               if (error != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(error!, style: const TextStyle(color: Colors.redAccent))),
               FilledButton(onPressed: busy ? null : _save, child: Text(tr('save'))),
               const SizedBox(height: 32),
@@ -164,6 +198,15 @@ class _ProfilePageState extends State<ProfilePage> {
               OutlinedButton.icon(onPressed: busy ? null : _makeCode, icon: const Icon(Icons.phone_android), label: Text(tr('transfer_make'))),
               const SizedBox(height: 8),
               OutlinedButton.icon(onPressed: busy ? null : _enterCode, icon: const Icon(Icons.login), label: Text(tr('transfer_enter'))),
+              const SizedBox(height: 32),
+              const Divider(),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: busy ? null : _deleteData,
+                style: OutlinedButton.styleFrom(foregroundColor: Colors.redAccent, side: const BorderSide(color: Colors.redAccent)),
+                icon: const Icon(Icons.delete_forever_outlined),
+                label: Text(tr('delete_data')),
+              ),
             ]),
     );
   }

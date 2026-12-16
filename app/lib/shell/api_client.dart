@@ -78,7 +78,7 @@ class ApiClient extends ChangeNotifier {
     http.Response r;
     try {
       final uri = _u(path, query);
-      r = await (method == 'GET' ? http.get(uri, headers: headers) : http.post(uri, headers: headers, body: jsonEncode(body ?? {}))).timeout(const Duration(seconds: 12));
+      r = await (switch (method) { 'GET' => http.get(uri, headers: headers), 'DELETE' => http.delete(uri, headers: headers), _ => http.post(uri, headers: headers, body: jsonEncode(body ?? {})) }).timeout(const Duration(seconds: 12));
     } catch (_) {
       throw ApiException(0, 'network');
     }
@@ -188,6 +188,17 @@ class ApiClient extends ChangeNotifier {
     } finally {
       _achSyncing = false;
     }
+  }
+
+  /// Permanently deletes this player's account and all server-side data, then forgets the token and pending runs.
+  /// Data stored on the device (settings, local achievements) is not touched.
+  Future<void> deleteAccount() async {
+    await _send('DELETE', '/account');
+    _token = null;
+    profile = null;
+    await _saveToken(null);
+    _queue.clear();
+    _persist();
   }
 
   Future<void> reportUser(int userId, String reason) => _send('POST', '/reports/user', body: {'user_id': userId, 'reason': reason});

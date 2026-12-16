@@ -3,14 +3,14 @@ import 'dart:io';
 
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
 
-/// Ads + "remove ads" entitlement. The entitlement is cached locally and refreshed from RevenueCat.
+/// Ads + "remove ads" entitlement. Uses the official in_app_purchase plugin; the store (Apple/Google) is the source of truth
+/// and the entitlement is cached locally so ads stay off when offline.
 class AdsService extends ChangeNotifier {
   AdsService._(this._prefs, this.adsRemoved);
   static late AdsService instance;
@@ -19,7 +19,8 @@ class AdsService extends ChangeNotifier {
   bool adsRemoved;
   bool storeReady = false;
   String? price; // localized price string from the store
-  Package? _package;
+  ProductDetails? _product;
+  StreamSubscription<List<PurchaseDetails>>? _sub;
   bool busy = false;
   bool _adsStarted = false;
 
@@ -76,44 +77,65 @@ class AdsService extends ChangeNotifier {
   }
 
   Future<void> _startStore() async {
-    final key = Platform.isIOS ? AppConfig.rcKeyIos : (Platform.isAndroid ? AppConfig.rcKeyAndroid : '');
-    if (key.isEmpty) return; // store not configured yet
+    if (!(Platform.isIOS || Platform.isAndroid)) return;
     try {
-      await Purchases.configure(PurchasesConfiguration(key));
-      Purchases.addCustomerInfoUpdateListener(_apply);
-      _apply(await Purchases.getCustomerInfo());
-      final offerings = await Purchases.getOfferings();
-      _package = offerings.current?.availablePackages.firstOrNull;
-      price = _package?.storeProduct.priceString;
-      storeReady = _package != null;
+      final iap = InAppPurchase.instance;
+      _sub?.cancel();
+      _sub = iap.purchaseStream.listen(_onPurchases, onError: (Object e) => debugPrint('purchase stream: $e'));
+      if (!await iap.isAvailable()) return;
+      final res = await iap.queryProductDetails({AppConfig.removeAdsProductId});
+      _product = res.productDetails.firstOrNull;
+      price = _product?.price;
+      storeReady = _product != null;
       notifyListeners();
+      // Silent restore so a reinstall / new device picks up an existing purchase without user action.
+      if (!adsRemoved) await iap.restorePurchases();
     } catch (e) {
       debugPrint('store init failed: $e');
     }
   }
 
-  void _apply(CustomerInfo info) {
-    final active = info.entitlements.active.containsKey(AppConfig.removeAdsEntitlement);
-    if (active != adsRemoved) {
-      adsRemoved = active;
-      _prefs.setBool('ads_removed', active);
-      notifyListeners();
+  Future<void> _onPurchases(List<PurchaseDetails> list) async {
+    for (final p in list) {
+      if (p.productID != AppConfig.removeAdsProductId) continue;
+      switch (p.status) {
+        case PurchaseStatus.purchased:
+        case PurchaseStatus.restored:
+          _setRemoved(true);
+        case PurchaseStatus.error:
+        case PurchaseStatus.canceled:
+        case PurchaseStatus.pending:
+          break;
+      }
+      // Must be acknowledged/finished or Google refunds after 3 days and Apple keeps re-delivering it.
+      if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
+      if (p.status != PurchaseStatus.pending) {
+        busy = false;
+        notifyListeners();
+      }
     }
   }
 
-  /// Returns null on success, or a short error message.
+  void _setRemoved(bool v) {
+    if (v == adsRemoved) return;
+    adsRemoved = v;
+    _prefs.setBool('ads_removed', v);
+    notifyListeners();
+  }
+
+  /// Returns null when the purchase flow was started (the result arrives via the purchase stream), or a short error message.
   Future<String?> buy() async {
-    if (_package == null) return 'store unavailable';
+    if (_product == null) return 'store unavailable';
     busy = true;
     notifyListeners();
     try {
-      _apply((await Purchases.purchase(PurchaseParams.package(_package!))).customerInfo);
+      final started = await InAppPurchase.instance.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: _product!));
+      if (!started) busy = false;
       return null;
-    } on PlatformException catch (e) {
-      final code = PurchasesErrorHelper.getErrorCode(e);
-      return code == PurchasesErrorCode.purchaseCancelledError ? null : (e.message ?? 'purchase failed');
-    } finally {
+    } catch (e) {
       busy = false;
+      return e.toString();
+    } finally {
       notifyListeners();
     }
   }
@@ -123,10 +145,10 @@ class AdsService extends ChangeNotifier {
     busy = true;
     notifyListeners();
     try {
-      _apply(await Purchases.restorePurchases());
+      await InAppPurchase.instance.restorePurchases();
       return null;
-    } on PlatformException catch (e) {
-      return e.message ?? 'restore failed';
+    } catch (e) {
+      return e.toString();
     } finally {
       busy = false;
       notifyListeners();
