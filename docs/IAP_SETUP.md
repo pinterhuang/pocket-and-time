@@ -43,7 +43,7 @@ flutter build appbundle --release --dart-define=RC_KEY_ANDROID=goog_xxx --dart-d
 
 ### Google Play（開發人員帳戶 ID 8356446909954375295，個人帳戶）
 - 已建立 App「Pocket & Time」（App ID 4972603860989428849，套件 `com.retrotron.pocket_and_time`，遊戲、免費）。
-- 已上傳簽署 AAB（版本 1 / 1.0.0，API 24+）到內部測試軌道，**僅存草稿，尚未送出發布**；草稿內的 1.0.0+1 連的是 127.0.0.1，需改傳 1.0.0+2（已用正式 Game Center 網址建置）。
+- 已上傳簽署 AAB（版本 1 / 1.0.0，API 24+）到內部測試軌道，**僅存草稿，尚未送出發布**；草稿已換成 1.0.0+2（連正式 Game Center 網址）；仍未送出發布。
 - 已建立一次性產品 `remove_ads`（購買選項 `remove-ads`，已啟用，174 個國家/地區）：基準價 US$0.99、台灣手動設為 NT$30（自動換算會是 NT$35）。
 - 上傳金鑰在 `~/.pocket_and_time_signing/`（務必備份）。
 
