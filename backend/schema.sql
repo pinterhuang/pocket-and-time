@@ -1,0 +1,82 @@
+-- Pocket & Time backend schema (MySQL 5.7+ / MariaDB 10.3+, InnoDB, utf8mb4)
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  token_hash CHAR(64) NOT NULL UNIQUE,
+  nickname VARCHAR(48) NOT NULL,
+  nickname_lc VARCHAR(48) NOT NULL UNIQUE,
+  avatar_id VARCHAR(16) NOT NULL,
+  nick_changed_at DATETIME NULL,
+  banned TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS score_runs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  run_id CHAR(36) NOT NULL UNIQUE,
+  user_id BIGINT UNSIGNED NOT NULL,
+  game_id VARCHAR(12) NOT NULL,
+  mode VARCHAR(8) NOT NULL,
+  score SMALLINT UNSIGNED NOT NULL,
+  duration_ms INT UNSIGNED NOT NULL,
+  client_ver VARCHAR(16) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_user_time (user_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS lb_entries (
+  user_id BIGINT UNSIGNED NOT NULL,
+  game_id VARCHAR(12) NOT NULL,
+  period ENUM('week','month','all') NOT NULL,
+  period_key VARCHAR(8) NOT NULL,
+  best SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  total INT UNSIGNED NOT NULL DEFAULT 0,
+  plays INT UNSIGNED NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (user_id, game_id, period, period_key),
+  KEY idx_best (game_id, period, period_key, best),
+  KEY idx_total (game_id, period, period_key, total)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_reports (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  reporter BIGINT UNSIGNED NOT NULL,
+  target BIGINT UNSIGNED NOT NULL,
+  reason VARCHAR(40) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_report (reporter, target)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  k VARCHAR(80) PRIMARY KEY,
+  n INT NOT NULL,
+  reset_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS bug_reports (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  message TEXT NOT NULL,
+  contact VARCHAR(100) NOT NULL DEFAULT '',
+  game VARCHAR(20) NOT NULL DEFAULT '',
+  app_ver VARCHAR(20) NOT NULL DEFAULT '',
+  platform VARCHAR(120) NOT NULL DEFAULT '',
+  lang VARCHAR(10) NOT NULL DEFAULT '',
+  files TEXT NOT NULL,
+  status ENUM('new','seen','done') NOT NULL DEFAULT 'new',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_status (status, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS transfer_codes (
+  code_hash CHAR(64) PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_achievements (
+  user_id BIGINT UNSIGNED NOT NULL,
+  ach_id VARCHAR(24) NOT NULL,
+  unlocked_at BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (user_id, ach_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

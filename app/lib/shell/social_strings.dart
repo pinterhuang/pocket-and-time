@@ -1,0 +1,83 @@
+import 'app_settings.dart';
+
+// Order: zh-Hant, en, ja, ko, fr, it
+const _langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'it'];
+const _t = <String, List<String>>{
+  'leaderboard': ['排行榜', 'Leaderboard', 'ランキング', '랭킹', 'Classement', 'Classifica'],
+  'week': ['本週', 'Week', '今週', '이번 주', 'Semaine', 'Settimana'],
+  'month': ['本月', 'Month', '今月', '이번 달', 'Mois', 'Mese'],
+  'all': ['總榜', 'All-time', '総合', '전체', 'Global', 'Sempre'],
+  'best': ['最高紀錄', 'Best score', 'ベスト', '최고 기록', 'Meilleur', 'Migliore'],
+  'total': ['累積分數', 'Total score', '累計', '누적 점수', 'Cumulé', 'Totale'],
+  'my_rank': ['我的名次', 'My rank', '自分の順位', '내 순위', 'Mon rang', 'Mia posizione'],
+  'not_ranked': ['尚無紀錄', 'No record yet', '記録なし', '기록 없음', 'Aucun score', 'Nessun record'],
+  'empty': ['還沒有人上榜，來搶第一！', 'No entries yet — be the first!', 'まだ誰もいません', '아직 기록이 없습니다', 'Personne pour l’instant', 'Ancora nessuno'],
+  'retry': ['重試', 'Retry', '再試行', '재시도', 'Réessayer', 'Riprova'],
+  'profile': ['個人檔案', 'Profile', 'プロフィール', '프로필', 'Profil', 'Profilo'],
+  'nickname': ['暱稱', 'Nickname', 'ニックネーム', '닉네임', 'Pseudo', 'Soprannome'],
+  'reroll': ['換一個頭像', 'New avatar', 'アバター変更', '아바타 변경', 'Autre avatar', 'Nuovo avatar'],
+  'save': ['儲存', 'Save', '保存', '저장', 'Enregistrer', 'Salva'],
+  'saved': ['已儲存', 'Saved', '保存しました', '저장되었습니다', 'Enregistré', 'Salvato'],
+  'pending': ['待上傳紀錄', 'Runs waiting to upload', '送信待ち', '업로드 대기', 'En attente d’envoi', 'In attesa di invio'],
+  'report': ['檢舉此暱稱', 'Report this nickname', 'このニックネームを報告', '이 닉네임 신고', 'Signaler ce pseudo', 'Segnala questo nome'],
+  'reported': ['已送出檢舉', 'Report sent', '報告しました', '신고했습니다', 'Signalement envoyé', 'Segnalazione inviata'],
+  'e_network': ['連線失敗，請稍後再試', 'Network error, please try again', '通信エラー', '네트워크 오류', 'Erreur réseau', 'Errore di rete'],
+  'e_nickname_taken': ['這個暱稱已被使用', 'Nickname already taken', 'そのニックネームは使用中です', '이미 사용 중인 닉네임', 'Pseudo déjà pris', 'Nome già in uso'],
+  'e_nickname_cooldown': ['暱稱 7 天內只能修改一次', 'Nickname can be changed once every 7 days', '変更は7日に1回です', '7일에 한 번만 변경 가능', 'Une fois tous les 7 jours', 'Una volta ogni 7 giorni'],
+  'e_nickname_length': ['暱稱需 2–16 個字', 'Nickname must be 2–16 characters', '2〜16文字', '2–16자', '2–16 caractères', '2–16 caratteri'],
+  'e_nickname_chars': ['只能使用文字、數字、空格、_ 與 -', 'Letters, digits, space, _ and - only', '使用できない文字があります', '사용할 수 없는 문자', 'Caractères non autorisés', 'Caratteri non consentiti'],
+  'e_nickname_forbidden': ['暱稱含有不允許的字詞', 'Nickname contains a forbidden word', '禁止語句が含まれます', '금지된 단어 포함', 'Mot interdit', 'Parola vietata'],
+  'controls': ['按鍵設定', 'Controls', 'キー設定', '키 설정', 'Commandes', 'Controlli'],
+  'controls_hint': ['可用外接鍵盤或藍牙手把操作；點「＋」後按下想綁定的鍵或手把按鈕。', 'Use a keyboard or Bluetooth gamepad. Tap “+”, then press the key or button to bind.', '外付けキーボード／Bluetoothゲームパッドが使えます。「＋」を押してから割り当てたいキーを押してください。', '외장 키보드나 블루투스 게임패드를 사용할 수 있습니다. “+”를 누른 뒤 지정할 키를 누르세요.', 'Clavier ou manette Bluetooth : touchez « + » puis appuyez sur la touche à lier.', 'Tastiera o gamepad Bluetooth: tocca “+” e premi il tasto da assegnare.'],
+  'press_any': ['請按下鍵盤按鍵或手把按鈕…', 'Press a key or gamepad button…', 'キーまたはボタンを押してください…', '키나 버튼을 누르세요…', 'Appuyez sur une touche ou un bouton…', 'Premi un tasto o un pulsante…'],
+  'cancel': ['取消', 'Cancel', 'キャンセル', '취소', 'Annuler', 'Annulla'],
+  'skip': ['略過', 'Skip', 'スキップ', '건너뛰기', 'Passer', 'Salta'],
+  'quick_setup': ['依序設定全部', 'Set up all in order', '順番に設定', '순서대로 설정', 'Tout configurer', 'Configura tutto'],
+  'reset_game': ['恢復預設', 'Reset to default', '初期値に戻す', '기본값 복원', 'Réinitialiser', 'Ripristina'],
+  'unbound': ['未設定', 'Not set', '未設定', '미설정', 'Non défini', 'Non impostato'],
+  'moved_from': ['已從「%s」移到這裡', 'Moved from “%s”', '「%s」から移動しました', '“%s”에서 이동됨', 'Retiré de « %s »', 'Spostato da “%s”'],
+  'a_LEFT': ['向左', 'Left', '左', '왼쪽', 'Gauche', 'Sinistra'],
+  'a_RIGHT': ['向右', 'Right', '右', '오른쪽', 'Droite', 'Destra'],
+  'a_UP': ['向上', 'Up', '上', '위', 'Haut', 'Su'],
+  'a_DOWN': ['向下', 'Down', '下', '아래', 'Bas', 'Giù'],
+  'a_ACTION': ['主要動作（開始遊戲）', 'Main action (also starts a game)', 'メインアクション（開始）', '주 동작 (게임 시작)', 'Action principale (démarre)', 'Azione principale (avvia)'],
+  'a_ACTION2': ['次要動作', 'Second action', 'サブアクション', '보조 동작', 'Action secondaire', 'Azione secondaria'],
+  'a_GAME_A': ['GAME A', 'GAME A', 'GAME A', 'GAME A', 'GAME A', 'GAME A'],
+  'a_GAME_B': ['GAME B', 'GAME B', 'GAME B', 'GAME B', 'GAME B', 'GAME B'],
+  'a_TIME': ['TIME 時鐘', 'TIME (clock)', 'TIME（時計）', 'TIME (시계)', 'TIME (horloge)', 'TIME (orologio)'],
+  'bug_title': ['問題回報', 'Report a problem', '不具合を報告', '문제 보고', 'Signaler un problème', 'Segnala un problema'],
+  'bug_hint': ['請描述發生了什麼事、在哪一款遊戲、怎麼重現（至少 5 個字）', 'Describe what happened, in which game and how to reproduce it (5+ characters)', '何が起きたか、どのゲームか、再現方法を書いてください（5文字以上）', '어떤 일이 있었는지, 어느 게임인지, 재현 방법을 적어 주세요 (5자 이상)', 'Décrivez le problème, le jeu et comment le reproduire (5+ caractères)', 'Descrivi cosa è successo, in quale gioco e come riprodurlo (min. 5 caratteri)'],
+  'bug_contact': ['聯絡方式（選填，Email）', 'Contact (optional, email)', '連絡先（任意・メール）', '연락처 (선택, 이메일)', 'Contact (facultatif, e-mail)', 'Contatto (facoltativo, e-mail)'],
+  'bug_game': ['相關遊戲', 'Related game', '関連ゲーム', '관련 게임', 'Jeu concerné', 'Gioco interessato'],
+  'bug_none': ['不指定', 'Not specific', '指定なし', '지정 안 함', 'Aucun', 'Nessuno'],
+  'bug_add_shot': ['加入截圖（最多 3 張）', 'Add screenshot (max 3)', 'スクリーンショットを追加（最大3枚）', '스크린샷 추가 (최대 3장)', 'Ajouter une capture (3 max)', 'Aggiungi screenshot (max 3)'],
+  'bug_send': ['送出回報', 'Send report', '送信', '보내기', 'Envoyer', 'Invia'],
+  'bug_sent': ['已送出，謝謝你的回報！', 'Sent — thank you!', '送信しました。ありがとうございます！', '전송되었습니다. 감사합니다!', 'Envoyé, merci !', 'Inviato, grazie!'],
+  'bug_privacy': ['會一併送出：App 版本、系統版本、語言與你的匿名帳號 ID。', 'Also sent: app version, OS version, language and your anonymous account ID.', '一緒に送信：アプリ／OSバージョン、言語、匿名アカウントID。', '함께 전송: 앱·OS 버전, 언어, 익명 계정 ID.', 'Également envoyés : versions de l’app et du système, langue, ID de compte anonyme.', 'Inviati anche: versione app e sistema, lingua, ID account anonimo.'],
+  'e_invalid_message': ['說明需 5–2000 字', 'Message must be 5–2000 characters', '5〜2000文字で入力してください', '5–2000자로 입력하세요', 'Message de 5 à 2000 caractères', 'Messaggio da 5 a 2000 caratteri'],
+  'e_invalid_screenshot': ['截圖格式或大小不符', 'Screenshot format or size not accepted', 'スクリーンショットが無効です', '스크린샷 형식/크기 오류', 'Capture non acceptée', 'Screenshot non accettato'],
+  'e_rate_limited': ['今天送太多了，請明天再試', 'Too many reports today, try tomorrow', '本日の送信上限です', '오늘 전송 한도 초과', 'Trop de signalements aujourd’hui', 'Troppe segnalazioni oggi'],
+  'transfer_title': ['換機轉移', 'Move to a new device', '機種変更の引き継ぎ', '기기 변경 이전', 'Changer d’appareil', 'Cambio dispositivo'],
+  'transfer_intro': ['排行榜紀錄、暱稱、頭像與成就可以帶到新手機；遊戲設定與按鍵對應不會轉移。', 'Your leaderboard records, nickname, avatar and achievements move to the new phone. Settings and key mappings do not.', 'ランキング記録・ニックネーム・アバター・実績を新しい端末に引き継げます。設定とキー割り当ては引き継がれません。', '랭킹 기록, 닉네임, 아바타, 업적을 새 기기로 옮길 수 있습니다. 설정과 키 설정은 옮겨지지 않습니다.', 'Vos scores, pseudo, avatar et succès passent sur le nouvel appareil. Les réglages et les commandes ne sont pas transférés.', 'Record, nome, avatar e obiettivi passano al nuovo dispositivo. Impostazioni e controlli non vengono trasferiti.'],
+  'transfer_make': ['在舊手機產生轉移碼', 'Create a code on the old phone', '旧端末で引き継ぎコードを作成', '이전 기기에서 코드 만들기', 'Créer un code sur l’ancien appareil', 'Crea un codice sul vecchio dispositivo'],
+  'transfer_code_note': ['10 分鐘內有效、只能使用一次。在新手機輸入後，這支手機會登出此帳號。', 'Valid for 10 minutes, single use. Once entered on the new phone, this phone is signed out of this account.', '10分間有効・1回のみ使用できます。新しい端末で入力すると、この端末はこのアカウントからログアウトされます。', '10분간 유효하며 한 번만 사용할 수 있습니다. 새 기기에서 입력하면 이 기기는 계정에서 로그아웃됩니다.', 'Valable 10 minutes, usage unique. Une fois saisi sur le nouvel appareil, celui-ci est déconnecté du compte.', 'Valido 10 minuti, monouso. Dopo l’inserimento sul nuovo dispositivo, questo viene scollegato dall’account.'],
+  'transfer_copy': ['複製', 'Copy', 'コピー', '복사', 'Copier', 'Copia'],
+  'transfer_copied': ['已複製', 'Copied', 'コピーしました', '복사됨', 'Copié', 'Copiato'],
+  'transfer_enter': ['在新手機輸入轉移碼', 'Enter the code on the new phone', '新しい端末でコードを入力', '새 기기에서 코드 입력', 'Saisir le code sur le nouvel appareil', 'Inserisci il codice sul nuovo dispositivo'],
+  'transfer_code_label': ['轉移碼', 'Transfer code', '引き継ぎコード', '이전 코드', 'Code de transfert', 'Codice di trasferimento'],
+  'transfer_apply': ['轉移帳號', 'Transfer account', 'アカウントを引き継ぐ', '계정 이전', 'Transférer le compte', 'Trasferisci account'],
+  'transfer_confirm': ['這支手機目前的暱稱與紀錄將被轉移的帳號取代，確定嗎？', 'This phone’s current nickname and records will be replaced by the transferred account. Continue?', 'この端末の現在のニックネームと記録は、引き継ぐアカウントに置き換えられます。続行しますか？', '이 기기의 현재 닉네임과 기록이 이전된 계정으로 대체됩니다. 계속할까요?', 'Le pseudo et les scores actuels de cet appareil seront remplacés par le compte transféré. Continuer ?', 'Nome e record attuali di questo dispositivo saranno sostituiti dall’account trasferito. Continuare?'],
+  'transfer_done': ['轉移完成', 'Transfer complete', '引き継ぎが完了しました', '이전 완료', 'Transfert terminé', 'Trasferimento completato'],
+  'e_invalid_code': ['轉移碼無效或已過期', 'Code is invalid or expired', 'コードが無効か期限切れです', '코드가 잘못되었거나 만료되었습니다', 'Code invalide ou expiré', 'Codice non valido o scaduto'],
+  'e_transfer_limited': ['嘗試次數過多，請稍後再試', 'Too many attempts, try again later', '試行回数が多すぎます。しばらくしてからお試しください', '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요', 'Trop de tentatives, réessayez plus tard', 'Troppi tentativi, riprova più tardi'],
+  'e_generic': ['發生錯誤', 'Something went wrong', 'エラーが発生しました', '오류가 발생했습니다', 'Une erreur est survenue', 'Si è verificato un errore'],
+};
+
+String tr(String key) {
+  final l = _t[key];
+  if (l == null) return key;
+  final i = _langs.indexOf(AppSettings.instance.lang);
+  return l[i < 0 ? 1 : i];
+}
+
+String apiErrorText(String code) => _t.containsKey('e_$code') ? tr('e_$code') : tr('e_generic');

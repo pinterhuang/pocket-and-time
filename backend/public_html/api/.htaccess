@@ -1,0 +1,7 @@
+# Route everything to the single entry point; keep config/lib private.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+<FilesMatch "\.(sql|md|log)$">
+  Require all denied
+</FilesMatch>
