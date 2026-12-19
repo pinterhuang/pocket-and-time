@@ -229,8 +229,8 @@ tool/run_game.sh <cat|chef|fire|diver|astro|fortress|maze|boxing>   # 產生腳�
 - 待你確認：主機 PHP/MySQL 版本、HTTPS、cron、mail。
 
 ## 15. AdMob 設定（2026-12-14 建立）
-- iOS App ID `ca-app-pub-2798162236413648~5985553216`；橫幅單元 `…/9729357109`（TopBanner）
-- Android App ID `ca-app-pub-2798162236413648~3637098185`；橫幅單元 `…/9863274389`（TopBanner）
+- iOS App ID `ca-app-pub-5204735071453866~8519374295`；橫幅單元 `…/9383055946`（TopBanner）
+- Android App ID `ca-app-pub-5204735071453866~3445021916`；橫幅單元 `…/3458619306`（TopBanner）
 - Release 版自動使用正式單元，debug/profile 一律用 Google 測試單元（`lib/config/app_config.dart`）。
 - 待辦：AdMob 付款資料未完成（帳戶頁有紅色警示）；App 上架商店並關聯後才會開始審核／出廣告；iOS 需補 ATT 提示；`app-ads.txt` 放到開發者網站。
 

@@ -4,7 +4,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- Google's public test AdMob app id; replace with the real one before release. -->
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-2798162236413648~3637098185"/>
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5204735071453866~3445021916"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
